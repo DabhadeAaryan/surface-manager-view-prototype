@@ -9,7 +9,7 @@
 @media(max-width:1200px){.shell{grid-template-columns:183px 1fr}.page{padding:20px 22px 35px}.sidebar{padding:22px 11px}.brand{font-size:14px;gap:7px}.brandmark{width:26px;height:26px}.kpi{padding:12px 11px 10px}.kpi.active,.kpi.risk{padding-top:10px}.kpi-value{font-size:24px}.kpi-title{font-size:11.5px}.kpi-title svg{display:none}.stage-line{grid-template-columns:80px minmax(20px,1fr) 62px;gap:6px}}
 @media(max-width:960px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;display:flex;flex-direction:row;align-items:center;padding:10px 16px;gap:6px}.brand{padding:0 10px 0 0;margin:0;font-size:14px}.sidebar-label,.sidebar .smalllabel,.profile{display:none}.navitem{font-size:12px;padding:6px 8px;margin:0;gap:4px}.navitem svg{width:14px;height:14px}.page{padding:16px 18px 26px}.kpi-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.period{margin-left:0}.kpi-value{font-size:23px}.header-actions .btn:not(:first-child){display:none}}
 @media(max-width:700px){.sidebar .navitem:not(.active){display:none}.sidebar{justify-content:space-between;padding:10px 14px}.page{padding:13px 13px 22px}.crumbs{margin-bottom:12px}.header-row{align-items:flex-start;gap:5px;margin-bottom:12px}h1{font-size:22px}.header-actions .btn{padding:6px 8px;font-size:11px}.top-tabs{margin-bottom:15px}.top-tabs button{padding:8px 13px;font-size:12px}.intro{display:block}.intro h2{font-size:19px}.segmented{margin-top:12px;width:100%;justify-content:center}.segmented button{flex:1;padding:8px 5px;font-size:12px}.demo-banner{margin-bottom:12px;font-size:11px}.filterbar{gap:8px;margin-bottom:13px}.filter{flex:1 1 calc(33% - 8px);min-width:105px}.period{flex-basis:100%;padding:2px 0}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi:last-child{grid-column:1/-1}.kpi-value{font-size:24px}.grid2{grid-template-columns:1fr;gap:10px}.panel{padding:13px}.people-panel{padding:0}.people-head{display:block;padding:12px}.table-actions{margin-top:10px;justify-content:space-between}.search{flex:1}.search input{width:100%;max-width:180px}.queue-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.health-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.health-grid .kpi:last-child{grid-column:auto}.drawer-body{padding:15px}.drawer-header{padding:13px 15px}.drawer-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.mini:last-child{grid-column:1/-1}.method{flex-wrap:wrap}}
-</style>
+.pace{background:white;border:1px solid #dde3ef;border-radius:14px;padding:18px;margin:16px 0;font-size:13px;line-height:1.6}.paceFlex,.paceTabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.paceFlex{justify-content:space-between;font-size:15px}.paceNum{font-weight:700;font-size:22px}.pace details{margin:8px 0 14px;border-bottom:1px solid #dde3ef;padding-bottom:12px}.pace summary,.paceRow button{cursor:pointer;color:var(--blue);font-weight:600}.pace p,.pace details{color:#48576c}.paceTabs{gap:3px}.pace button,.pace select{border:1px solid #dae1ef;background:white;border-radius:7px;padding:7px}.pace button[aria-pressed=true]{background:var(--blue);color:white}.paceRow{display:grid;grid-template-columns:2fr 1fr 2fr 1.5fr;align-items:center;border-top:1px solid #e5eaf2;padding:10px 0;gap:6px}.paceRow button{border:none;padding:0}.paceRow strong{font-size:18px}@media(max-width:800px){.paceRow{grid-template-columns:1.5fr 1fr}.pace{padding:12px}.paceTabs button{font-size:12px;padding:7px 5px}.paceNum{font-size:19px}}</style>
 </head>
 <body>
 <div class="shell">
@@ -47,7 +47,7 @@
     <div id="period" class="period">16–29 Dec 2026</div>
   </section>
   <p class="scope-note"><strong>Filter scope:</strong> Workflow role narrows stage work, people and queue only. Unique audio output and project QA first-pass remain project/team/date/difficulty measures.</p>
-  <div id="content" aria-live="polite"></div>
+  <button id="executive" style="background:var(--blue);color:white;border:none;border-radius:8px;padding:10px 15px;margin:0 0 14px;font-weight:600">Download executive summary (PDF)</button><div id="content" aria-live="polite"></div>
   <div class="method"><span>ⓘ</span><span>Tracked work is an estimate, not payable hours. Inactive gaps over 3 minutes are excluded. Tie-break time is available from 29 Dec; earlier sessions are not backfilled, and manager Decide is excluded. Queue status is a current snapshot.</span><button id="definitions">Metric definitions</button></div>
 </main>
 </div>
@@ -172,11 +172,86 @@ function chartHTML(cs){
  return '<div class="chart" aria-label="Daily unique audio hours"><span class="axis-max">'+(max/60).toFixed(1)+'h</span><span class="axis-zero">0</span>'+plotted.map(x=>'<div class="bar-group" title="'+dayStr(x.d)+': '+fmtH(x.a)+' annotated, '+fmtH(x.b)+' approved"><div class="bar ann" style="height:'+Math.max(x.a?3:0,100*x.a/max)+'%"></div><div class="bar appr" style="height:'+Math.max(x.b?3:0,100*x.b/max)+'%"></div></div>').join("")+'</div><div class="chart-labels"><span>'+dayStr(days[0])+'</span><span>'+dayStr(days[Math.floor(days.length/2)])+'</span><span>29 Dec</span></div><div class="chart-legend"><span><span class="legend-dot" style="background:#5270e8"></span>Annotated audio</span><span><span class="legend-dot" style="background:#609e77"></span>Approved audio</span><span class="dim">Unique clip hours · not checker hours</span></div>';
 }
 function stageBreakdown(t){const m=Object.fromEntries(STAGES.map(s=>[s,stageInfo(t,s)])),max=Math.max(1,...STAGES.map(s=>m[s].minutes));return '<div class="stage-breakdown">'+STAGES.map(s=>'<div class="stage-line"><span>'+ABB[s]+'</span><div class="stage-track" title="'+fmtH(m[s].minutes)+' of tracked time"><span class="stage-bar" style="background:'+COL[s]+';width:'+100*m[s].minutes/max+'%"></span></div><span class="metric">'+(m[s].known?fmtH(m[s].minutes):"—")+'</span></div>').join("")+'</div><p class="stage-desc">'+(coverage(t)?coverage(t)+' completed historical tie-break(s) have no tracked minutes. ':'')+'Only recorded active time is shown.</p>'}
+let paceOrder=0, paceStage="Annotation";
+function executive(){
+ const f=filtered(),{approved,complete,audio,effort,delta,stage,ranked,hours}=pacePanel(f,true);
+ const ann=f.clips.filter(c=>inPeriod(c.annotatedDay)),alerts=f.queue.filter(risk).sort((a,b)=>statusRank[a.state]-statusRank[b.state]||age(b)-age(a));
+ const team=state.scope==="vendor"?"Team A":teams[state.team]||"All teams";
+ let y=798,stream="";
+ function line(value,size=11){
+  const safe=String(value).replace(/[–—]/g,"-").replace(/[^\x20-\x7e]/g," ").replace(/[()\\]/g,"\\$&");
+  stream+="BT /"+(size>11?"B":"R")+" "+size+" Tf "+(size===14?"0.13 0.26 0.78":"0.09 0.16 0.28")+" rg 40 "+y+" Td ("+safe+") Tj ET\n";
+  y-=size+7;
+ }
+ function section(value){y-=13;line(value,14)}
+ line("SURFACE    /    MANAGER OVERVIEW                                          DEMO DATA    /    01",11);
+ y-=10;line("Executive summary",24);
+ line(el("period").textContent+"   |   "+team+"   |   "+state.scope+"   |   "+(state.difficulty==="all"?"All levels":state.difficulty)+"   |   "+(state.role==="all"?"All roles":state.role));
+ line("Generated "+new Date().toISOString().slice(0,10)+" UTC    /    Fictional contributors and estimated active time",10);
+ section("01    Output and quality");
+ line(hours(sum(ann,c=>c.minutes))+" annotated     /     "+hours(sum(approved,c=>c.minutes))+" approved     /     "+approved.length+" approved clips",13);
+ line("Unique audio by milestone. First-pass QA on approvals: "+fmtPct(approved.filter(c=>c.firstPass).length,approved.length)+"   |   Word accuracy: "+fmtPct(sum(approved,c=>c.correctWords),sum(approved,c=>c.knownWords)));
+ section("02    Full workflow    /    1:4 (audio hours : human hours)");
+ line(audio?"1:"+(effort/audio).toFixed(2)+"    "+(delta>0?"Over target":delta<0?"Ahead of target":"On target")+"    /    "+hours(Math.abs(delta))+(delta>0?" over budget":delta<0?" under budget":" variance"):"No fully timed approvals",16);
+ line(hours(effort)+" active vs "+hours(audio*4)+" budget   |   "+hours(audio)+" unique audio   |   "+complete.length+"/"+approved.length+" approvals fully timed");
+ line("All roles, including earlier work on these approvals. Open and incompletely timed clips excluded.",10);
+ line("Includes annotation, two independent emotion checks, any tie-break and QA.",10);
+ section("03    Contributor pace    /    "+stage);
+ ranked.sort((a,b)=>a.x-b.x);
+ function person(label,r){line(label+"    "+r.p.name+"    1:"+r.x.toFixed(2)+"    |    "+hours(r.h)+" active / "+hours(r.a)+" audio    |    "+r.n+" tasks    |    QA "+r.quality)}
+ if(ranked.length>=2){person("Fastest",ranked[0]);person("Slowest",ranked.at(-1))}else line("Too few eligible contributors for comparison.");
+ line("Completed stage tasks only. Minimum 3 tasks, 1 audio hour and complete timing. Difficulty mix varies.",10);
+ line("Lower is faster. QA is shared clip first-pass in the window. The 1:4 target applies to the whole workflow.",10);
+ section("04    Workflow alerts    /    current snapshot");
+ line(alerts.length+" blocked or stalled   |   "+f.queue.length+" open   |   "+(state.role==="all"?"All roles":state.role),13);
+ alerts.slice(0,3).forEach(t=>line(t.state+"   /   "+t.stage+"   /   "+t.clip+"   /   "+age(t)+" days since assignment"));
+ line("Blocked first, then oldest within each status. Person search and queue tabs only affect on-screen lists.",10);
+ const objects=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>","<< /Length "+stream.length+" >>\nstream\n"+stream+"endstream"];
+ let pdf="%PDF-1.4\n",xref="xref\n0 7\n0000000000 65535 f \n";
+ objects.forEach((o,i)=>{xref+=String(pdf.length).padStart(10,"0")+" 00000 n \n";pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
+ pdf+=xref+"trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n"+pdf.length+"\n%%EOF";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="Surface-Executive-"+team.replaceAll(" ","-")+"-"+state.range+"d.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+el("executive").onclick=executive;
+function pacePanel(f,report=false){
+ const approved=f.clips.filter(c=>inPeriod(c.approvedDay));
+ const timed=t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0;
+ const complete=approved.filter(c=>c.minutes>0&&c.tasks.every(timed)&&["Annotation","QA review"].every(s=>c.tasks.some(t=>t.stage===s))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2);
+ const audio=sum(complete,c=>c.minutes), effort=sum(complete,c=>sum(c.tasks,t=>t.active)), delta=effort-4*audio;
+ const hours=m=>(m/60).toFixed(2)+" h";
+ const stage=state.role==="all"?paceStage:state.role;
+ const goal=[2,.5,.25,.75][STAGES.indexOf(stage)];
+ const rows=PEOPLE.filter(p=>scopeTeam(p.team)&&p.roles.includes(stage)).map(p=>{
+  const work=f.tasks.filter(t=>t.person===p.id&&t.stage===stage&&t.state==="Done");
+  const a=sum(work,t=>t.minutes),h=sum(work,t=>t.active),qa=work.map(t=>CLIP[t.clip]).filter(c=>inPeriod(c.firstDecisionDay)&&c.firstPass!==null);
+  return {p,a,h,n:work.length,x:h/a,ok:work.every(timed)&&a>=60&&work.length>=3,quality:qa.length?qa.filter(c=>c.firstPass).length+"/"+qa.length:"—"};
+ });
+ const score=r=>[r.x,-r.x,Math.abs(r.x-goal)][paceOrder];
+ const ranked=rows.filter(r=>r.ok).sort((a,b)=>score(a)-score(b));
+ if(report)return {approved,complete,audio,effort,delta,stage,ranked,hours};
+ return `<section class="pace" id="pace"><div class="paceFlex"><div><strong>Full workflow · 1:4 target (audio hours : human hours)</strong>
+ <div class="paceNum" style="color:var(--${delta>0?"red":audio?"green":"ink"})">${audio?"1:"+(effort/audio).toFixed(2)+" · "+(delta>0?"Over target":delta<0?"Ahead of target":"On target"):"No fully timed approvals"}</div>
+ ${audio?hours(effort)+" active ÷ "+hours(audio)+" unique audio · <b>"+hours(Math.abs(delta))+(delta>0?" over":delta<0?" under":" difference from")+" budget</b>":""}</div>
+ <div>1 audio hour = 4 human hours<br>${complete.length} of ${approved.length} approvals included · ${approved.length-complete.length} incomplete</div></div>
+ <details><summary>How the target works</summary>For the selected team, difficulty and approval dates, add active time across annotation, both emotion checks, any tie-break and QA, even before the window. Count each approved clip once. Exclude incomplete timing and open clips. Role and person filters do not narrow this total. 1:3 is ahead, 1:4 on target and 1:5 over target.</details>
+ <div class="paceFlex"><strong>Contributor pace</strong>
+ ${state.role==="all"?'<select aria-label="Compare within role" id="paceStage">'+STAGES.map(s=>'<option '+(s===stage?'selected':'')+'>'+s+'</option>').join("")+'</select>':stage}
+ <div class="paceTabs">${["Fastest","Slowest","Most on target"].map((v,i)=>'<button data-order="'+i+'" aria-pressed="'+(paceOrder===i)+'">'+v+'</button>').join("")}</div></div>
+ <p>Ratios show audio hours : human hours. The second number is the real-time factor (active hours ÷ audio hours) for stage completions in this period. Lower is faster. Most on target sorts by distance to the illustrative ${stage} goal of 1:${goal}. Minimum 3 tasks, 1 audio hour and complete timing · ${rows.length-ranked.length} unranked.</p>
+ <div aria-live="polite">${ranked.map(r=>`<div class="paceRow"><div><button data-person="${r.p.id}">${esc(r.p.name)}</button><br>${stage} · ${teams[r.p.team]}</div><strong>1:${r.x.toFixed(2)}</strong><div>${hours(r.h)} active · ${hours(r.a)} audio<br>${r.n} tasks</div><div>Clip QA first-pass<br>${r.quality}</div></div>`).join("")||"No eligible contributors. Try a longer period or another role."}</div>
+ <p>QA shows first decisions in this period on those clips, a shared outcome. A dash means no decision. Difficulty mix can affect pace.</p></section>`;
+}
+function refreshPace(selector){
+ el("pace").outerHTML=pacePanel(filtered());
+ document.querySelector(selector).focus({preventScroll:true});
+}
+document.addEventListener("change",e=>{if(e.target.id==="paceStage"){paceStage=e.target.value;refreshPace("#paceStage")}});
+document.addEventListener("click",e=>{if(e.target.hasAttribute("data-order")){paceOrder=Number(e.target.dataset.order);refreshPace('.paceTabs [aria-pressed="true"]')}});
 function renderTeam(f){
  const cs=f.clips,ts=f.tasks,queue=f.queue,ann=cs.filter(c=>inPeriod(c.annotatedDay)),appr=cs.filter(c=>inPeriod(c.approvedDay)),q=cs.filter(c=>c.firstPass!==null&&inPeriod(c.firstDecisionDay)),fp=sum(q,c=>c.firstPass?1:0),checks=ts.filter(t=>t.stage==="Emotion check"&&t.state==="Done"),alerts=queue.filter(risk).length;
  const isRole=state.role!=="all";
  const kpis=kpi("Annotated audio",fmtH(sum(ann,c=>c.minutes)),ann.length+" unique clips","wave","active")+kpi("Approved audio",fmtH(sum(appr,c=>c.minutes)),appr.length+" unique clips","check")+kpi("Tracked work",fmtH(sum(ts,t=>t.active)),ts.filter(t=>t.state==="Done"&&t.person).length+" stage completions"+(coverage(ts)?" · incomplete coverage":""),"clock")+kpi("QA first-pass",fmtPct(fp,q.length),q.length?fp+" of "+q.length+" reviewed clips":"No review samples","check")+kpi("Needs attention",alerts+' <small>tasks</small>',queue.length+" open stage tasks","alert","risk",'<button class="kpi-action" id="attention-link">View workflow queue ›</button>');
- return '<div class="kpi-grid">'+kpis+'</div><div class="grid2"><section class="panel"><div class="panel-header"><div><h3>Daily audio throughput</h3><p>Completed annotation and approval, by clip completion date.</p></div><span class="badge">UNIQUE AUDIO</span></div>'+chartHTML(cs)+'</section><section class="panel"><div class="panel-header"><div><h3>Tracked work by stage</h3><p>Selected people, teams and workflow role.</p></div><span class="badge">ACTIVE EST.</span></div>'+stageBreakdown(ts)+'</section></div><section class="panel people-panel"><div class="people-head"><div><h3>People performance</h3><p id="people-caption">Click a person to inspect stage time, quality and current work.</p></div><div class="table-actions"><label class="search">'+svgIcon("search")+'<input id="person-search" type="search" placeholder="Search people" aria-label="Search people" value="'+esc(state.search)+'"></label><button id="export" class="btn">'+svgIcon("download")+' Export CSV</button></div></div><div class="table-wrap" id="person-table">'+renderPersonTable(f)+'</div><div class="tfoot-note"><span id="table-count"></span><span>QA is attributed to the annotator of reviewed clips; stage counts are separate assignments.</span></div></section><p class="small-content" style="padding:8px 2px 0">'+(isRole?'Audio output and QA headline cards remain project/team measures; role filter narrows tracked time and the people table. ':'')+'Each clip may have two independent emotion checks; those add to stage effort, not delivered audio. Historical tie-break records can show a completion with unavailable tracked time.</p>';
+ return '<div class="kpi-grid">'+kpis+'</div>'+pacePanel(f)+'<div class="grid2"><section class="panel"><div class="panel-header"><div><h3>Daily audio throughput</h3><p>Completed annotation and approval, by clip completion date.</p></div><span class="badge">UNIQUE AUDIO</span></div>'+chartHTML(cs)+'</section><section class="panel"><div class="panel-header"><div><h3>Tracked work by stage</h3><p>Selected people, teams and workflow role.</p></div><span class="badge">ACTIVE EST.</span></div>'+stageBreakdown(ts)+'</section></div><section class="panel people-panel"><div class="people-head"><div><h3>People performance</h3><p id="people-caption">Click a person to inspect stage time, quality and current work.</p></div><div class="table-actions"><label class="search">'+svgIcon("search")+'<input id="person-search" type="search" placeholder="Search people" aria-label="Search people" value="'+esc(state.search)+'"></label><button id="export" class="btn">'+svgIcon("download")+' Export CSV</button></div></div><div class="table-wrap" id="person-table">'+renderPersonTable(f)+'</div><div class="tfoot-note"><span id="table-count"></span><span>QA is attributed to the annotator of reviewed clips; stage counts are separate assignments.</span></div></section><p class="small-content" style="padding:8px 2px 0">'+(isRole?'Audio output and QA headline cards remain project/team measures; role filter narrows tracked time and the people table. ':'')+'Each clip may have two independent emotion checks; those add to stage effort, not delivered audio. Historical tie-break records can show a completion with unavailable tracked time.</p>';
 }
 function sortHead(key,label){return '<th><button data-sort="'+key+'">'+label+' <span class="sort-icon '+(state.sort===key?"sorted":"")+'">'+(state.sort===key?(state.dir===-1?"↓":"↑"):"↕")+'</span></button></th>'}
 function rowsFor(f){let rows=personRows(f).filter(x=>(x.p.name+" "+teams[x.p.team]).toLowerCase().includes(state.search.toLowerCase().trim()));const val=r=>state.sort==="name"?r.p.name:state.sort==="qa"?r.qaN?r.first/r.qaN:-1:state.sort==="open"?r.alerts*100+r.open.length:STAGES.includes(state.sort)?r.roles[state.sort].minutes:r[state.sort];return rows.sort((a,b)=>{let av=val(a),bv=val(b);return (typeof av==="string"?av.localeCompare(bv):(av-bv))*state.dir||a.p.name.localeCompare(b.p.name)})}
@@ -225,7 +300,7 @@ el("scope").onchange=e=>{state.scope=e.target.value;if(state.scope==="vendor")st
 el("team").onchange=e=>{state.team=e.target.value;state.search="";render()};
 el("role").onchange=e=>{state.role=e.target.value;render()};
 el("difficulty").onchange=e=>{state.difficulty=e.target.value;render()};
-el("reset").onclick=()=>{Object.assign(state,{range:14,scope:"manager",team:"all",role:"all",difficulty:"all",search:"",sort:"total",dir:-1,queue:"attention"});render()};
+el("reset").onclick=()=>{paceOrder=0;paceStage="Annotation";Object.assign(state,{range:14,scope:"manager",team:"all",role:"all",difficulty:"all",search:"",sort:"total",dir:-1,queue:"attention"});render()};
 el("view-as").onclick=()=>{state.scope=state.scope==="manager"?"vendor":"manager";state.team=state.scope==="vendor"?"A":"all";state.search="";render();toast(state.scope==="vendor"?"Vendor lead simulation: Team A only.":"Manager simulation: all teams.")}
 el("definitions").onclick=e=>openDefinitions(e.currentTarget);
 el("close").onclick=closeDrawer;el("backdrop").onclick=closeDrawer;
@@ -242,3 +317,4 @@ render();
 </script>
 </body>
 </html>
+
