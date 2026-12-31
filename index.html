@@ -173,6 +173,7 @@ const CLIP=Object.fromEntries(clips.map(c=>[c.id,c]));
 const fmtTime=min=>min==null?"—":min>=60?Math.floor(min/60)+"h "+String(Math.round(min%60)).padStart(2,"0")+"m":Math.round(min)+"m";
 const fmtH=min=>(min/60).toFixed(1)+" h";
 const fmtPct=(n,d)=>d?((n/d)*100).toFixed(1)+"%":"—";
+const fmtRatio=x=>"1:"+Math.trunc(x); // Whole-number display; calculations use the original precision.
 const fmtElapsed=min=>min===null?"—":min>=1440?Math.floor(min/1440)+"d "+Math.round((min%1440)/60)+"h":fmtTime(min);
 const sum=(a,f)=>a.reduce((s,v)=>s+(f(v)||0),0);
 const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2};
@@ -231,7 +232,7 @@ function portfolio(){
  const late=sum(cs,c=>c.tasks.filter(t=>roleScope(t)&&t.state!=="Done"&&age(t)>=3).length);
  const output=sum(approved,c=>c.minutes),goal=state.range*(state.team==="A"?60:state.team==="B"?30:90)*factor(name);
  return {name,output,goal,audio,effort,pass,n:dec.length,late,count:approved.length,timed:complete.length,
- reach:state.difficulty==="all"?fmtPct(output,goal):"All levels only",ratio:audio?"1:"+(effort/audio).toFixed(2):"—",quality:fmtPct(pass,dec.length)}
+ reach:state.difficulty==="all"?fmtPct(output,goal):"All levels only",ratio:audio?fmtRatio(effort/audio):"—",quality:fmtPct(pass,dec.length)}
  })
 }
 const hh=m=>(m/60).toFixed(2)+" h";
@@ -304,7 +305,7 @@ function monthlyCountryChart(ts){
 
 function monthlyProgress(){
  const rows=monthlyData(),last=rows.at(-1),{projects:ps,teams:ts}=monthlyScope(),scope=ps.length>1?"All pilots":ps[0],teamName=ts.length===2?"All teams":teams[ts[0]],detail=state.difficulty!=="all";
- const coverageText=last.audio>0?`December fully timed approvals: ${last.timed}/${last.approvedCount} · ${mH(last.effort)} active for ${mH(last.audio)} approved audio · pace 1:${(last.effort/last.audio).toFixed(2)}.`:`December fully timed approvals: ${last.timed}/${last.approvedCount}; no usable full-workflow pace.`;
+ const coverageText=last.audio>0?`December fully timed approvals: ${last.timed}/${last.approvedCount} · ${mH(last.effort)} active for ${mH(last.audio)} approved audio · pace ${fmtRatio(last.effort/last.audio)}.`:`December fully timed approvals: ${last.timed}/${last.approvedCount}; no usable full-workflow pace.`;
  return `<section class="monthly-section" aria-labelledby="monthly-title">
  <div class="monthly-head"><div><h2 id="monthly-title">Monthly progress</h2><span class="monthly-period">Jul–Dec 2026 · fixed calendar months (independent of reporting period)</span><p>${esc(scope)} · ${esc(teamName)}</p></div><div class="monthly-head-actions"><span class="monthly-badge">Fictional history · Dec* partial</span><button type="button" class="btn monthly-export" id="monthlyCSV">Download monthly CSV ↓</button></div></div>
  <div class="monthly-grid">
@@ -409,7 +410,7 @@ function executive(){
  line("Unique audio by milestone. Approval-cohort first pass: "+fmtPct(approved.filter(c=>c.firstPass).length,approved.length)+"   |   Word accuracy: "+fmtPct(sum(approved,c=>c.correctWords),sum(approved,c=>c.knownWords)));
  line("Illustrative audio goal "+(state.range*(state.scope==="vendor"||state.team==="A"?1:state.team==="B"?.5:1.5)*factor(project))+" h across all difficulties. Project output covers all roles.",10);
  section("02    Full workflow    /    1:4 (audio hours : human hours)");
- line(audio?"1:"+(effort/audio).toFixed(2)+"    "+(delta>0?"Over target":delta<0?"Ahead of target":"On target")+"    /    "+hours(Math.abs(delta))+(delta>0?" over budget":delta<0?" under budget":" variance"):"No fully timed approvals",16);
+ line(audio?fmtRatio(effort/audio)+"    "+(delta>0?"Over target":delta<0?"Ahead of target":"On target")+"    /    "+hours(Math.abs(delta))+(delta>0?" over budget":delta<0?" under budget":" variance"):"No fully timed approvals",16);
  line(hours(effort)+" active vs "+hours(audio*4)+" budget   |   "+hours(audio)+" unique audio   |   "+complete.length+"/"+approved.length+" approvals fully timed");
  line("All roles, including earlier work on these approvals. Open and incompletely timed clips excluded.",10);
  line("Both checks count. Historical untimed votes and Manager Decide exclude the clip from this ratio.",10);
@@ -453,32 +454,32 @@ function pacePanel(f,report=false){
   return {p,a,h,n:work.length,x:h/a,ok:work.every(timed)&&a>=120&&work.length>=5,quality:qa.length?qa.filter(c=>c.firstPass).length+"/"+qa.length:"—"};
  });
  const ranked=rows.filter(r=>r.ok).sort((a,b)=>a.x-b.x);
- const tied=r=>ranked.filter(v=>v.x.toFixed(2)===r.x.toFixed(2));
+ const tied=r=>ranked.filter(v=>Math.trunc(v.x)===Math.trunc(r.x));
  function edge(label,r){
   const group=tied(r);
   return `<article class="edge"><strong>${label} · ${stage}</strong>
-  <div class="edgeRatio">1:${r.x.toFixed(2)} ${group.length>1?"<small>Shared by "+group.length+"</small>":""}</div>
+  <div class="edgeRatio">${fmtRatio(r.x)} ${group.length>1?"<small>Shared by "+group.length+"</small>":""}</div>
   ${group.map(v=>`<button data-person="${v.p.id}"><b>${esc(v.p.name)} ›</b> · ${teams[v.p.team]}<br>${hours(v.h)} active · ${hours(v.a)} audio<br>${v.n} tasks · Clip QA · first decisions ${v.quality}</button>`).join("")}</article>`;
  }
  const cards=ranked.length<2?"<p>At least two eligible contributors are needed to compare pace. Try a longer period or another role.</p>":
  `<div class="edges">${tied(ranked[0]).length===ranked.length?edge("Same displayed pace",ranked[0]):edge("Fastest",ranked[0])+edge("Slowest",ranked.at(-1))}</div>`;
  if(report)return {approved,complete,audio,effort,delta,stage,ranked,hours};
  const bench=`<div class="paceFlex"><div><strong>Full workflow · 1:4 target (audio hours : human hours)</strong>
- <div class="paceNum" style="color:var(--${delta>0?"red":audio?"green":"ink"})">${audio?"1:"+(effort/audio).toFixed(2)+" · "+(delta>0?"Over target":delta<0?"Ahead of target":"On target"):"No fully timed approvals"}</div>
+ <div class="paceNum" style="color:var(--${delta>0?"red":audio?"green":"ink"})">${audio?fmtRatio(effort/audio)+" · "+(delta>0?"Over target":delta<0?"Ahead of target":"On target"):"No fully timed approvals"}</div>
  ${audio?hours(effort)+" active ÷ "+hours(audio)+" unique audio · <b>"+hours(Math.abs(delta))+(delta>0?" over":delta<0?" under":" difference from")+" budget</b>":""}</div>
  <div>1 audio hour = 4 human hours<br>${complete.length} of ${approved.length} approvals included · ${approved.length-complete.length} incomplete</div></div>
  <details><summary>Inspect 1:4 · active-time proxy</summary>
  <p>Logged task effort uses completion or log dates, including open work. This ratio uses lifetime effort on fully timed approvals only. Both checks add labor once each. Approvals with historical untimed votes or excluded manager Decide are omitted from both sides of this ratio. Audio coverage ${hours(audio)} of ${hours(sum(approved,c=>c.minutes))}. Validate human-hour definitions before operational use.</p>
  ${audio?STAGES.map(s=>s+" "+(sum(complete,c=>sum(c.tasks.filter(t=>t.stage===s),t=>t.active))/audio).toFixed(2)).join(" + ")+" human hours per audio hour.":""}
- <button data-proof="passed">Inspect included approvals</button> For the selected team, difficulty and approval dates, add active time across annotation, both emotion checks, any tie-break and QA, even before the window. Count each approved clip once. Exclude incomplete timing and open clips. Role and person filters do not narrow this total. 1:3 is ahead, 1:4 on target and 1:5 over target.</details>
+ <button data-proof="passed">Inspect included approvals</button> For the selected team, difficulty and approval dates, add active time across annotation, both emotion checks, any tie-break and QA, even before the window. Count each approved clip once. Exclude incomplete timing and open clips. Role and person filters do not narrow this total. Displayed ratios omit fractional parts; target comparisons use exact values. 1:3 is ahead, 1:4 on target and 1:5 over target.</details>
  `;
  return `<section class="pace" id="pace">${state.view==="analysis"?bench:""}`+(state.view==="analysis"?"</section>":`<div class="paceFlex"><strong>Contributor pace · ${state.difficulty==="all"?"Medium":state.difficulty} only</strong>
  ${state.role==="all"?'<select aria-label="Compare within role" id="paceStage">'+STAGES.map(s=>'<option '+(s===stage?'selected':'')+'>'+s+'</option>').join("")+'</select>':stage}
  </div>
  ${cards}
- ${ranked.length>=3?`<p><b>Peer review ·</b> Median 1:${median(ranked.map(r=>r.x)).toFixed(2)} across ${ranked.length} eligible peers. ${ranked.at(-1).x>1.2*median(ranked.map(r=>r.x))?"Review contributors with time per audio hour more than 20% above the median for tooling delays before coaching.":"No contributor exceeds the illustrative median time by more than 20%. Check returned clips first."}</p>`:"<p>Coaching comparison withheld below three eligible peers.</p>"}
- <p>Ratios show audio hours : human hours. The second number is the real-time factor (active hours ÷ audio hours) for stage completions in this period. Lower is faster. Minimum 5 tasks, 2 audio hours and complete timing · ${rows.length-ranked.length} unranked.</p>
- <div aria-live="polite">${ranked.map(r=>`<div class="paceRow"><div><button data-person="${r.p.id}">${esc(r.p.name)}</button><br>${stage} · ${teams[r.p.team]}</div><strong>1:${r.x.toFixed(2)}<i aria-hidden="true" style="width:${100*r.x/ranked.at(-1).x}%"></i></strong><div>${hours(r.h)} active · ${hours(r.a)} audio<br>${r.n} tasks</div><div>Clip QA · first decisions<br>${r.quality}</div></div>`).join("")||"No eligible contributors. Try a longer period or another role."}</div>
+ ${ranked.length>=3?`<p><b>Peer review ·</b> Median ${fmtRatio(median(ranked.map(r=>r.x)))} across ${ranked.length} eligible peers. ${ranked.at(-1).x>1.2*median(ranked.map(r=>r.x))?"Review contributors with time per audio hour more than 20% above the median for tooling delays before coaching.":"No contributor exceeds the illustrative median time by more than 20%. Check returned clips first."}</p>`:"<p>Coaching comparison withheld below three eligible peers.</p>"}
+ <p>Ratios show audio hours : human hours, displayed as whole numbers (fractional parts omitted). Rankings and target comparisons use the precise real-time factor. The second number is the real-time factor (active hours ÷ audio hours) for stage completions in this period. Lower is faster. Minimum 5 tasks, 2 audio hours and complete timing · ${rows.length-ranked.length} unranked.</p>
+ <div aria-live="polite">${ranked.map(r=>`<div class="paceRow"><div><button data-person="${r.p.id}">${esc(r.p.name)}</button><br>${stage} · ${teams[r.p.team]}</div><strong>${fmtRatio(r.x)}<i aria-hidden="true" style="width:${100*r.x/ranked.at(-1).x}%"></i></strong><div>${hours(r.h)} active · ${hours(r.a)} audio<br>${r.n} tasks</div><div>Clip QA · first decisions<br>${r.quality}</div></div>`).join("")||"No eligible contributors. Try a longer period or another role."}</div>
  <p>QA shows first decisions in this period on those clips, a shared outcome. A dash means no decision. Compare handoffs and rework with peers before coaching. Shared QA cannot establish individual fault.</p></section>`);
 }
 function refreshPace(selector){
@@ -506,7 +507,7 @@ function operations(f){
  const qa=f.queue.filter(t=>t.stage==="QA review"),ties=f.queue.filter(t=>t.stage==="Tie-break"),target=state.range*(state.scope==="vendor"||state.team==="A"?1:state.team==="B"?.5:1.5)*factor(project);
  const review=rows.find(r=>r.stage==="QA review");
  const cell=(a,b)=>`<span><b>${a}</b><small>${b}</small></span>`;
- return `<section class="ops"><div class="opsHead"><div><b>Operations brief · 29 Dec 2026 · ${m.audio?"1:"+(m.effort/m.audio).toFixed(2)+" vs 1:4 target · audio : human hours":"Timing unavailable"}</b><h2>${!top.q.length?"No open tasks":top.late.length?"Most overdue tasks · "+top.stage:"Monitor "+top.stage.toLowerCase()+" volume"}</h2>
+ return `<section class="ops"><div class="opsHead"><div><b>Operations brief · 29 Dec 2026 · ${m.audio?fmtRatio(m.effort/m.audio)+" vs 1:4 target · audio : human hours":"Timing unavailable"}</b><h2>${!top.q.length?"No open tasks":top.late.length?"Most overdue tasks · "+top.stage:"Monitor "+top.stage.toLowerCase()+" volume"}</h2>
  ${top.q.length?top.late.length+" of "+top.q.length+" open tasks at this stage reached the illustrative 3-day SLA. "+(top.late.length?"Confirm blockers with the owner before moving work.":"Check assignments before adding capacity."):"Expand the filters to check other stages."}</div>
  <button data-proof="all">Review ${late.length} overdue · demo SLA ›</button></div>
  <div class="opsGrid">
@@ -543,7 +544,7 @@ function landing(f){
  const slow=rows.filter(r=>r.days&&r.days===Math.max(...rows.map(x=>x.days||0)));
  return `<div class="reporting-label"><b>Selected reporting period: ${esc(el("period").textContent)}</b><small>Overdue tasks are a current snapshot.</small></div><div class="brief">
  ${card("Approved audio",out.toFixed(1)+" h",state.difficulty==="all"?(out>=goal?"Met":"Below")+" the "+goal+" h goal":"Goal covers all levels",state.difficulty==="all"?'<div class="meter"><i style="width:'+Math.min(100,out/goal*100)+'%"></i></div>':"")}
- ${card("Audio : human hours",m.audio?"1:"+(m.effort/m.audio).toFixed(2):"—",m.audio?(m.delta>0?"Slower than":m.delta<0?"Faster than":"On")+" 1:4 target":"No complete timing")}
+ ${card("Audio : human hours",m.audio?fmtRatio(m.effort/m.audio):"—",m.audio?(m.delta>0?"Slower than":m.delta<0?"Faster than":"On")+" 1:4 target":"No complete timing")}
  ${card("First review pass",fmtPct(pass.length,dec.length),dec.length?"Passed without rework":"No reviews yet")}
  ${card("Overdue tasks",late.length,'<button class="lateLink" data-proof="all">Open for 3+ days ›</button>')}
  </div>${monthlyProgress()}${pipelineSnapshot()}<div class="plan"><h3>Next steps</h3>
