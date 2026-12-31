@@ -85,7 +85,7 @@
     <div class="filter date"><label for="range">Reporting period</label><select id="range"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option></select></div>
     <div class="filter scope"><label for="scope">View as (demo)</label><select id="scope"><option value="manager">Manager · all teams</option><option value="vendor">Vendor lead · Team A</option></select></div>
     <div class="filter"><label for="team">Team</label><select id="team"><option value="all">All teams</option><option value="A">Team A</option><option value="B">Team B</option></select></div>
-    <div class="filter"><label for="role">Workflow role</label><select id="role"><option value="all">All roles</option><option value="Annotation">Annotator</option><option value="Emotion check">Emotion check</option><option value="Tie-break">Tie-break</option><option value="QA review">QA review</option></select></div>
+    <div class="filter"><label for="role">Workflow role</label><select id="role"><option value="all">All roles</option><option value="Annotation">Annotator</option><option value="Emotion check">Emotion check</option><option value="Tie-break">Tie-break</option><option value="Review">Reviewer</option><option value="QA review">QA</option></select></div>
     <div class="filter"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="all">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></div>
     <button class="btn" id="reset" style="height:34px">Reset</button>
     <div id="period" class="period">16–29 Dec 2026</div>
@@ -103,10 +103,10 @@
 <div id="toast" class="toast" role="status"></div>
 <script>
 /* Synthetic data only. Time values are in minutes; date offset 0 = 29 Dec 2026. */
-const STAGES=["Annotation","Emotion check","Tie-break","QA review"];
-const stageLabel=s=>s==="Annotation"?"Annotator correction":s;
-const COL={Annotation:"#355be4","Emotion check":"#188a8b","Tie-break":"#ad782c","QA review":"#875dc0"};
-const ABB={Annotation:"Correction","Emotion check":"Emotion","Tie-break":"Tie-break","QA review":"QA"};
+const STAGES=["Annotation","Emotion check","Tie-break","Review","QA review"];
+const stageLabel=s=>s==="Annotation"?"Annotator correction":s==="Review"?"Reviewer":s==="QA review"?"QA":s;
+const COL={Annotation:"#355be4","Emotion check":"#188a8b","Tie-break":"#ad782c","Review":"#527e9f","QA review":"#875dc0"};
+const ABB={Annotation:"Correction","Emotion check":"Emotion","Tie-break":"Tie-break","Review":"Review","QA review":"QA"};
 const PEOPLE=[
  ["p01","Asha Verma","A",["Annotation","Emotion check"]],["p02","Rohan Sen","A",["Annotation"]],["p03","Mira Nair","A",["Annotation","Emotion check"]],
  ["p04","Ishaan Das","A",["Annotation","Emotion check","Tie-break"]],["p05","Kavya Iyer","A",["Emotion check","Tie-break"]],
@@ -127,6 +127,9 @@ const DEMO_NAMES=[
  ["Mariana Ribeiro","Lucas Almeida","Isabela Carvalho","Gabriel Moreira","Beatriz Nascimento","Rafael Teixeira","Camila Azevedo","Julia Martins","Pedro Oliveira","Larissa Costa","Mateus Ferreira","Ana Luiza Rocha","Bruno Cardoso","Sofia Mendes"]
 ];
 for(let j=1;j<4;j++)for(const [idx,p] of original.entries())PEOPLE.push({...p,id:codes[j]+p.id,name:DEMO_NAMES[j][idx],project:pilots[j]});
+// Fictional independent reviewer roster; the existing QA role stays separate.
+const REVIEW_NAMES=[["Ritu Mehta","Dev Malhotra"],["Li Shanshan","Yang Zixuan"],["Dian Anggraini","Agus Pratama"],["Renata Barbosa","Daniel Costa"]];
+for(let j=0;j<pilots.length;j++)for(let k=0;k<2;k++)PEOPLE.push({id:(j?codes[j]:"")+"p"+(15+k),name:REVIEW_NAMES[j][k],project:pilots[j],team:k?"B":"A",roles:["Review"]});
 let generating=0;
 const PEOPLE_MAP=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
 const teams={A:"Team A",B:"Team B"};
@@ -139,8 +142,8 @@ const stagePool=(team,role,except=[])=>PEOPLE.filter(p=>p.project===pilots[gener
 const clips=[], tasks=[];
 function makeTask(clip,stage,person,state,end,assigned,opt={}){
   const finished=state==="Done",elapsed=finished?Math.max(0,opt.elapsed??(end-assigned)*1440+ri(85,410)):Math.max(0,(0-assigned)*1440+ri(100,600));
-  const activeBase=[1,.78,.48,.63][generating]*{Annotation:4.2,"Emotion check":1.7,"Tie-break":.9,"QA review":1.1}[stage];
-  const factor={Easy:.85,Medium:1,Hard:1.25}[clip.difficulty], activeRaw=Math.round(clip.minutes*activeBase*factor*(.78+rnd()*.48)*(finished?1:(.15+rnd()*.48)));
+  const activeBase=[1.02,.98,.94,1.01][generating]*{Annotation:100/60,"Emotion check":55/60,"Tie-break":32/60,Review:5/60,"QA review":15/60}[stage];
+  const factor={Easy:.85,Medium:1,Hard:1.25}[clip.difficulty], activeRaw=Math.max(1,Math.round(clip.minutes*activeBase*factor*(.88+rnd()*.24)*(finished?1:(.15+rnd()*.48))));
   let active=stage==="Tie-break"&&(finished?end:opt.logDay??0)<0?null:opt.managerDecision?null:activeRaw;
   if(state==="Waiting")active=null;
   if(active!==null && elapsed>0)active=Math.min(active,elapsed);
@@ -158,7 +161,7 @@ for(let i=1;i<=396;i++){
  let ap=pick(stagePool(team,"Annotation")),e1=pick(stagePool(team,"Emotion check",[ap.id])),e2=pick(stagePool(team,"Emotion check",[ap.id,e1.id]));
  if(!e2)e2=pick(stagePool(team,"Emotion check",[e1.id]));
  const eligibleTie=stagePool(team,"Tie-break",[e1.id,e2?.id].filter(Boolean)),preferredTie=eligibleTie.filter(p=>p.id!==ap.id);
- let tieP=pick(preferredTie.length?preferredTie:eligibleTie),qaP=pick(stagePool(team,"QA review",[ap.id,e1.id,e2?.id,tieP?.id].filter(Boolean)));
+ let tieP=pick(preferredTie.length?preferredTie:eligibleTie),reviewP=stagePool(team,"Review")[0],qaP=pick(stagePool(team,"QA review",[ap.id,e1.id,e2?.id,tieP?.id].filter(Boolean)));
  const disputed=i%4===0||state==="tie";
  const returned=state==="approved"&&i%[6,8,9,7][generating]===0;clip.returned=returned;
  if(state==="ready"){makeTask(clip,"Annotation",null,"Waiting",null,-ri(1,4),{reason:"Awaiting assignment"});}
@@ -189,10 +192,15 @@ for(let i=1;i<=396;i++){
      if(state==="approved"){
        clip.firstPass=!returned;clip.firstDecisionDay=returned?end-1:end;clip.knownWords=clip.minutes*135;clip.correctWords=Math.round(clip.knownWords*(returned?(.950+rnd()*.022):(.978+rnd()*.018)));
        clip.knownSpeakers=clip.minutes*3;clip.correctSpeakers=Math.round(clip.knownSpeakers*(returned?.935:.985));
-       makeTask(clip,"QA review",qaP,"Done",end,Math.min(end-ri(0,1),clip.firstDecisionDay),{firstPass:clip.firstPass});clip.approvedDay=end;
-       clip.qaEvents=[{day:clip.tasks.at(-1).assignedDay,label:"QA assigned"},...(returned?[{day:clip.firstDecisionDay,label:"First review returned"},{day:end,label:"Correction resubmitted"}]:[]),{day:end,label:returned?"Approved after correction":"Approved on first review"}];
+       const qaAssigned=Math.max(Math.min(end-ri(0,1),clip.firstDecisionDay),...clip.tasks.map(t=>t.doneDay));
+       makeTask(clip,"Review",reviewP,"Done",qaAssigned,qaAssigned,{note:"Independent fictional reviewer gate"});
+       makeTask(clip,"QA review",qaP,"Done",end,qaAssigned,{firstPass:clip.firstPass});clip.approvedDay=end;
+       clip.qaEvents=[{day:clip.tasks.at(-1).assignedDay,label:"QA assigned"},...(returned?[{day:clip.firstDecisionDay,label:"First QA returned"},{day:end,label:"Correction resubmitted"}]:[]),{day:end,label:returned?"Approved after correction":"Approved on first review"}];
      }
-     if(state==="review"){let qs=i%2===0?"Stalled":"Waiting";makeTask(clip,"QA review",qaP,qs,null,end,{reason:qs==="Stalled"?"QA review queued past target":"Ready for QA review",logDay:qs==="Waiting"?end:0});}
+     if(state==="review"){
+       if(i%2===0){clip.status="review";makeTask(clip,"Review",reviewP,"Stalled",null,end,{reason:"Reviewer gate queued past target",logDay:0});}
+       else {clip.status="qa";makeTask(clip,"Review",reviewP,"Done",end,end);makeTask(clip,"QA review",qaP,"Waiting",null,end,{reason:"Ready for QA",logDay:end});}
+     }
    }
  }
  clips.push(clip);
@@ -232,22 +240,22 @@ for(let mi=0;mi<23;mi++){
     const ap=choose("Annotation"),e1=choose("Emotion check",[ap.id]),e2=choose("Emotion check",[ap.id,e1.id]);
     const dispute=n%3===0,eligibleTie=eligible("Tie-break",[e1.id,e2.id]),preferTie=eligibleTie.some(p=>p.id!==ap.id);
     const tieP=dispute?choose("Tie-break",preferTie?[e1.id,e2.id,ap.id]:[e1.id,e2.id]):null;
-    const qaP=choose("QA review",[ap.id,e1.id,e2.id,tieP?.id].filter(Boolean));
+    const reviewP=choose("Review"),qaP=choose("QA review",[ap.id,e1.id,e2.id,tieP?.id].filter(Boolean));
     const id=codes[pi]+"-H"+periodKey+"-"+team+String(n+1).padStart(3,"0");
     const minutes=histRI(15,34),difficulty=["Medium","Medium","Easy","Medium","Hard"][(n+mi+pi)%5],returned=histRand()>(.73+mi*.006+[.02,-.015,0,.01][pi]);
     const end=Math.min(last,first+Math.floor((n+histRand())*days/count)),firstDecision=Math.max(first,end-(returned?1:0)),tieDay=Math.max(first,firstDecision-1),emotionDay=Math.max(first,tieDay-(dispute?1:0)),annDay=Math.max(first,emotionDay-1);
     const c={project:name,id,team,difficulty,minutes,tasks:[],status:"approved",approvedDay:end,annotatedDay:annDay,annotationPerson:ap.id,firstPass:!returned,firstDecisionDay:firstDecision,knownWords:minutes*135,correctWords:Math.round(minutes*135*(returned?.963:.986)),knownSpeakers:minutes*3,correctSpeakers:Math.round(minutes*3*(returned?.94:.985)),knownEmotion:minutes*5,agreeEmotion:Math.round(minutes*5*(dispute?.90:.98)),returned,syntheticHistory:true};
     function addHistoryTask(role,p,day){
-      const assignedDay=Math.max(first,day-histRI(0,2)),difficultyFactor={Easy:.85,Medium:1,Hard:1.25}[difficulty],personFactor=.90+(Number(p.id.slice(-2))%7)*.035;
-      const stageBase={Annotation:4.80-mi*.042,"Emotion check":1.95-mi*.012,"Tie-break":1,"QA review":1.24-mi*.008}[role],
-       active=role==="Tie-break"?null:Math.max(1,Math.round(minutes*stageBase*[1,.82,.65,.74][pi]*difficultyFactor*personFactor*(.87+histRand()*.26)));
+      const rawAssigned=Math.max(first,day-histRI(0,2)),assignedDay=(role==="Review"||role==="QA review")?Math.max(rawAssigned,...c.tasks.map(t=>t.doneDay)):rawAssigned,difficultyFactor={Easy:.85,Medium:1,Hard:1.25}[difficulty],personFactor=.90+(Number(p.id.slice(-2))%7)*.035;
+      const stageBase={Annotation:(125-mi*1.1)/60,"Emotion check":(66-mi*.48)/60,"Tie-break":32/60,Review:(7-mi*.08)/60,"QA review":(19-mi*.16)/60}[role],
+       active=role==="Tie-break"?null:Math.max(1,Math.round(minutes*stageBase*[1.02,.98,.94,1.01][pi]*difficultyFactor*personFactor*(.87+histRand()*.26)));
       // Historical tie-break task occurrences are available, active timing remains unavailable before Dec 29 (no backfill).
       const t={id:id+"-"+role.replaceAll(" ","_")+"-"+c.tasks.length,clip:id,team,difficulty,stage:role,person:p.id,state:"Done",doneDay:day,assignedDay,logDay:day,active,elapsed:Math.max(1,(day-assignedDay)*1440+(active??0)+histRI(30,180)),minutes,reason:"",firstPass:role==="QA review"?!returned:null,managerDecision:false,note:role==="Annotation"&&returned?"Includes a corrected resubmission":"",syntheticHistory:true};c.tasks.push(t);HISTORY_TASKS.push(t);
     }
     addHistoryTask("Annotation",ap,annDay);addHistoryTask("Emotion check",e1,emotionDay);addHistoryTask("Emotion check",e2,emotionDay);
     if(tieP)addHistoryTask("Tie-break",tieP,tieDay);
-    addHistoryTask("QA review",qaP,end);
-    c.qaEvents=[{day:Math.min(c.tasks.at(-1).assignedDay,firstDecision),label:"QA assigned"},...(returned?[{day:firstDecision,label:"First review returned"},{day:end,label:"Correction resubmitted"}]:[]),{day:end,label:returned?"Approved after correction":"Approved on first review"}];
+    addHistoryTask("Review",reviewP,firstDecision);addHistoryTask("QA review",qaP,end);
+    c.qaEvents=[{day:Math.min(c.tasks.at(-1).assignedDay,firstDecision),label:"QA assigned"},...(returned?[{day:firstDecision,label:"First QA returned"},{day:end,label:"Correction resubmitted"}]:[]),{day:end,label:returned?"Approved after correction":"Approved on first review"}];
     HISTORY_CLIPS.push(c);
   }
  }
@@ -337,7 +345,7 @@ const MONTHS=Array.from({length:24},(_,i)=>{
 function monthGoal(name,team,days){return days*(team==="A"?60:30)*factor(name)}
 function monthlyScope(){return{projects:state.scope==="vendor"?[pilots[0]]:project===globalName?comparisonPilots():[project],teams:state.scope==="vendor"?["A"]:state.team==="all"?["A","B"]:[state.team]}}
 const dateMetrics=["output","n","pass","approvedCount","timed","audio","effort"];
-const completeApproval=c=>c.minutes>0&&c.tasks.every(t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0)&&["Annotation","QA review"].every(stage=>c.tasks.some(t=>t.stage===stage))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2;
+const completeApproval=c=>c.minutes>0&&c.tasks.every(t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0)&&["Annotation","Review","QA review"].every(stage=>c.tasks.some(t=>t.stage===stage))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2;
 const DATED_CACHE=new Map();
 function periodAggregate(windows,override){
  const {projects:ps,teams:ts}=override||monthlyScope(),all=state.difficulty==="all";
@@ -401,7 +409,7 @@ function comparisonMatrix(rows,mode){
     {label:"Approved audio",value:r=>r.output===null?null:r.output/60,format:v=>v===null?"—":v.toFixed(1)+" h",detail:r=>r.approvedCount==null?"Unique approved":r.approvedCount+" approved clips",unit:" h",digits:1},
     {label:"Approval pace",value:pace,format:formatPace,detail:r=>r.days+" covered days",unit:" h/day",digits:2},
     {label:"Goal attainment",value:attain,format:formatPct,detail:r=>r.goal===null?"Goal unavailable":"Goal "+mH(r.goal),unit:" pp",digits:1},
-    {label:"First review pass",value:rate,format:formatPct,detail:r=>r.n?r.pass+" / "+r.n+" first decisions":"No review sample",unit:" pp",digits:1}
+    {label:"First QA pass",value:rate,format:formatPct,detail:r=>r.n?r.pass+" / "+r.n+" first decisions":"No review sample",unit:" pp",digits:1}
   ];
   const delta=(v,b,u,d)=>{
     if(v===null||b===null||!Number.isFinite(v)||!Number.isFinite(b))return {text:"—",klass:"compare-delta-muted"};
@@ -435,7 +443,7 @@ function monthCharts(rows,type){
     series=[{label:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),y,format:v=>mH(v)},{label:"Approved",color:"#2347eb",values:rows.map(r=>r.output),y,format:v=>mH(v)}];
   }else{
     const y=v=>base-v/100*ph;[0,25,50,75,100].forEach(v=>grid+=`<line x1="${left}" x2="${W-right}" y1="${y(v)}" y2="${y(v)}" stroke="#e8eef8"/><text x="${left-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
-    series=[{label:"First review pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),y,format:v=>v.toFixed(1)+"%"}];
+    series=[{label:"First QA pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),y,format:v=>v.toFixed(1)+"%"}];
   }
   series.forEach(s=>{
     const points=s.values.map((v,i)=>v==null?null:{x:x(i),y:s.y(v),v});
@@ -443,7 +451,7 @@ function monthCharts(rows,type){
     points.forEach((p,i)=>{if(p)out+=monthlyPointShape(p.x,p.y,s.color,i,`${monthName(i)}: ${s.label} ${s.format(p.v)} · ${rows[i].source}`);else if(chosen.includes(i)&&s.label!=="Goal")out+=`<text x="${x(i)}" y="${base-8}" text-anchor="middle">—</text>`;});
   });
   rows.forEach((r,i)=>titles+=`<text x="${x(i)}" y="${base+19}" text-anchor="middle" class="${i===chosen[0]?"mdec":chosen.includes(i)?"mcompare":"mlabel"}">${monthShort(i,rows.length>12)}</text>`);
-  return `<p class="monthly-swipe compare-chart-scroll" aria-hidden="true">Scroll for earlier or later months →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable monthly chart"><svg class="monthly-svg comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${type==='delivery'?'Calendar month approved and goal audio hours':'Calendar month first review pass percentage'}. Highlighted months match the comparison; exact values above."><title>${type==='delivery'?'Monthly approved audio vs goal':'Monthly first review pass'}</title>${monthHighlights(x,step,top,ph)}${grid}${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${titles}</svg></div>`;
+  return `<p class="monthly-swipe compare-chart-scroll" aria-hidden="true">Scroll for earlier or later months →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable monthly chart"><svg class="monthly-svg comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${type==='delivery'?'Calendar month approved and goal audio hours':'Calendar month first QA pass percentage'}. Highlighted months match the comparison; exact values above."><title>${type==='delivery'?'Monthly approved audio vs goal':'Monthly first QA pass'}</title>${monthHighlights(x,step,top,ph)}${grid}${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${titles}</svg></div>`;
 }
 function monthlyCountryChart(ts){
   const chosen=comparisonIndexes(MONTHS,"monthly");
@@ -482,7 +490,7 @@ function performanceModeControl(){
 }
 function datedSelection(rows){
   const chosen=comparisonIndexes(rows,performanceGranularity);
-  const coverage=o=>o.timed==null?"Timing unavailable":o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+fmtRatio(o.effort/o.audio)+" pace":" · pace unavailable");
+  const coverage=o=>o.timed==null?"Timing unavailable":o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+Math.round(60*o.effort/o.audio)+" min/audio h · 240 target":" · pace unavailable");
   return `${comparisonControls(rows,performanceGranularity)}${comparisonMatrix(rows,performanceGranularity)}<details class="monthly-details"><summary>Timing coverage for selected periods</summary><ul class="compare-timing-list">${chosen.map(i=>`<li><strong>${esc(periodLong(rows[i]))}:</strong> ${coverage(rows[i])}</li>`).join("")}</ul><p>Fully timed approval cohort only; timing availability follows the fictional source records.</p></details>`;
 }
 function datedYearChart(rows,series,quality){
@@ -504,11 +512,11 @@ function datedChart(rows,series,quality=false){
     if(path)out+=`<path d="${path}" fill="none" stroke="${line.color}" stroke-width="2" stroke-linecap="round"/>`;
     points.forEach((p,i)=>{if(!p)return;const active=chosen.includes(i);if(rows.length>45&&!active&&i%tickEvery!==0)return;const txt=quality?p.v.toFixed(1)+"%":mH(p.v);out+=`<circle cx="${p.x}" cy="${p.y}" r="${active?5:2.6}" stroke="${line.color}" stroke-width="1.6" fill="white"><title>${esc(line.name+" · "+periodLong(rows[i])+" · "+txt)}</title></circle>`;});
   }
-  return `<p class="dated-scroll-hint compare-chart-scroll" aria-hidden="true">Scroll horizontally for earlier or later dates →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable dated performance chart"><svg class="dated-chart comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${quality?"First review pass rate":"Approved audio hours and goals"} by dated ${performanceGranularity} periods. Missing samples are not connected."><title>Dated ${performanceGranularity} performance</title>${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${ticks}</svg></div>`;
+  return `<p class="dated-scroll-hint compare-chart-scroll" aria-hidden="true">Scroll horizontally for earlier or later dates →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable dated performance chart"><svg class="dated-chart comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${quality?"First QA pass rate":"Approved audio hours and goals"} by dated ${performanceGranularity} periods. Missing samples are not connected."><title>Dated ${performanceGranularity} performance</title>${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${ticks}</svg></div>`;
 }
 function datedPerformanceCSVData(){
  const {projects:ps,teams:ts}=monthlyScope(),groups=ps.length>1?[{name:comparisonTotalLabel(),projects:ps},...ps.map(n=>({name:n,projects:[n]}))]:[{name:ps[0],projects:ps}];
- const head=["Fictional project","View scope","Team scope","Difficulty","Period granularity","Observed start","Observed end","Covered days","Calendar days","Source","Approved audio min","Goal audio min","Goal attainment %","First passes","First decisions","First review pass %","Approved clips","Fully timed approvals","Fully timed audio min","Fully timed active min","Active/audio ratio"];
+ const head=["Fictional project","View scope","Team scope","Difficulty","Period granularity","Observed start","Observed end","Covered days","Calendar days","Source","Approved audio min","Goal audio min","Goal attainment %","First passes","First decisions","First QA pass %","Approved clips","Fully timed approvals","Fully timed audio min","Fully timed active min","Active/audio ratio"];
  return[head,...groups.flatMap(g=>datedPerformanceData(performanceGranularity,{projects:g.projects,teams:ts}).map(r=>[g.name,state.scope,ts.join("+"),state.difficulty,performanceGranularity,dateISO(r.start),dateISO(r.end),r.days,r.calendarDays,r.source,r.output,r.goal,r.goal>0?100*r.output/r.goal:null,r.pass,r.n,r.n?100*r.pass/r.n:null,r.approvedCount,r.timed,r.audio,r.effort,r.audio>0?r.effort/r.audio:null]))];
 }
 function downloadDatedCSV(){
@@ -520,14 +528,15 @@ function datedCountryComparisonTable(rows,series,mode){
   return `<div class="comparison-pilot-table"><h4>Selected periods · approved audio hours by pilot</h4><div class="comparison-tablewrap" role="region" tabindex="0" aria-label="Scrollable pilot period comparison"><table class="comparison-table comparison-country-table"><thead><tr><th scope="col">Observed period</th>${series.map(s=>`<th scope="col">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${chosen.map((i,k)=>`<tr class="${k===0?"compare-reference-row":""}"><th scope="row">${esc(comparisonLabel(rows,i,mode))}${k===0?` <span class="comparison-reference-tag">Reference</span>`:""}</th>${series.map(s=>`<td><span class="comparison-value">${mH(s.values[i])}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
 }
 function datedPerformanceView(){
-  const {projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],rows=datedPerformanceData(),label=performanceGranularity[0].toUpperCase()+performanceGranularity.slice(1),chosen=comparisonIndexes(rows,performanceGranularity),delivery=[{name:"Approved",color:"#2347eb",values:rows.map(r=>r.output),showValues:true},{name:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),showValues:false}],quality=[{name:"First review pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),showValues:true}],countrySeries=ps.map(name=>({name,color:["#2347eb","#168982","#ae6616","#8652bc"][pilots.indexOf(name)],values:datedPerformanceData(performanceGranularity,{projects:[name],teams:ts}).map(r=>r.output)}));
+  const {projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],rows=datedPerformanceData(),label=performanceGranularity[0].toUpperCase()+performanceGranularity.slice(1),chosen=comparisonIndexes(rows,performanceGranularity),delivery=[{name:"Approved",color:"#2347eb",values:rows.map(r=>r.output),showValues:true},{name:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),showValues:false}],quality=[{name:"First QA pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),showValues:true}],countrySeries=ps.map(name=>({name,color:["#2347eb","#168982","#ae6616","#8652bc"][pilots.indexOf(name)],values:datedPerformanceData(performanceGranularity,{projects:[name],teams:ts}).map(r=>r.output)}));
   return `<section class="monthly-section" aria-labelledby="monthly-title"><div class="monthly-head"><div><h2 id="monthly-title">${label} performance</h2><span class="monthly-period">Fictional demo records · ${dateISO(rows[0].start)} – ${dateISO(rows.at(-1).end)}</span><p>${esc(scope)} · ${esc(ts.length===2?"All teams":teams[ts[0]])}</p></div><button class="btn monthly-export" id="periodCSV">Download all ${performanceGranularity} periods CSV ↓</button></div>
   ${performanceModeControl()}${datedSelection(rows)}
   <div class="dated-scope">All values are synthetic demonstration records. * indicates an incomplete calendar period; compare covered-day pace where windows differ. Zero means zero recorded events; uncovered or unavailable measures are not zero. ${performanceGranularity==="weekly"?"Weeks run Monday–Sunday.":""} Goals are prorated to covered days; difficulty-specific goals are unavailable.</div>
   <div class="compare-chart-heading"><div><h3>Performance trends</h3><p>Full dated history, with selection highlighted. Exact selected-period figures above.</p></div><div class="comparison-band-key"><span><i class="ref-band"></i>Reference</span><span><i class="cmp-band"></i>Other selected periods</span></div></div>
-  <div class="monthly-grid${rows.length>12?" comparison-full-width":""}"><article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Audio hours per covered period</p><div class="monthly-key"><span><i class="mk dec"></i>Approved</span><span><i class="mk goal"></i>Goal</span></div>${datedChart(rows,delivery)}</article><article class="monthly-card"><h3>First review pass</h3><p class="monthly-sub">First passes / first decisions; no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First review pass</span></div>${datedChart(rows,quality,true)}</article></div>
+  <div class="monthly-grid${rows.length>12?" comparison-full-width":""}"><article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Audio hours per covered period</p><div class="monthly-key"><span><i class="mk dec"></i>Approved</span><span><i class="mk goal"></i>Goal</span></div>${datedChart(rows,delivery)}</article><article class="monthly-card"><h3>First QA pass</h3><p class="monthly-sub">First passes / first decisions; no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First QA pass</span></div>${datedChart(rows,quality,true)}</article></div>
+  ${aggregatePaceChart(rows)}
   ${project===globalName?`<article class="monthly-card monthly-country"><h3>Approved audio by selected pilot</h3><p class="monthly-sub">Absolute approved audio hours; not a productivity ranking.</p><div class="month-country-legend">${countrySeries.map(o=>`<span><i style="background:${o.color}"></i>${o.name}</span>`).join("")}</div>${datedChart(rows,countrySeries)}${datedCountryComparisonTable(rows,countrySeries,performanceGranularity)}</article>`:""}
-  <details class="monthly-details"><summary>Exact selected-period values and coverage</summary><div class="monthly-tablewrap"><table class="monthly-table dated-period-table"><thead><tr><th>Observed window</th><th>Days covered</th><th>Approved</th><th>Goal</th><th>First review pass</th><th>Timing coverage</th></tr></thead><tbody>${chosen.map(i=>{const r=rows[i];return `<tr><td>${dateISO(r.start)} – ${dateISO(r.end)}</td><td>${r.days}/${r.calendarDays}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)} (${r.pass}/${r.n})</td><td>${r.timed}/${r.approvedCount} fully timed</td></tr>`}).join("")}</tbody></table></div><p>Unique approval minutes use approved date; first-pass yield uses first decision date; active effort is the complete approval cohort, not work performed on that date. Project, team, difficulty and selected countries apply. Role and current reporting-period selectors do not restrict these clip cohorts. Use the CSV for every dated period in the selected granularity.</p></details></section>`;
+  <details class="monthly-details"><summary>Exact selected-period values and coverage</summary><div class="monthly-tablewrap"><table class="monthly-table dated-period-table"><thead><tr><th>Observed window</th><th>Days covered</th><th>Approved</th><th>Goal</th><th>First QA pass</th><th>Timing coverage</th></tr></thead><tbody>${chosen.map(i=>{const r=rows[i];return `<tr><td>${dateISO(r.start)} – ${dateISO(r.end)}</td><td>${r.days}/${r.calendarDays}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)} (${r.pass}/${r.n})</td><td>${r.timed}/${r.approvedCount} fully timed</td></tr>`}).join("")}</tbody></table></div><p>Unique approval minutes use approved date; first-pass yield uses first decision date; active effort is the complete approval cohort, not work performed on that date. Project, team, difficulty and selected countries apply. Role and current reporting-period selectors do not restrict these clip cohorts. Use the CSV for every dated period in the selected granularity.</p></details></section>`;
 }
 function refreshComparison(focusId){
   const section=document.querySelector(".monthly-section");
@@ -559,23 +568,23 @@ function changeComparison(action,value,focusId){
 function monthlyProgress(){
   if(performanceGranularity!=="monthly")return datedPerformanceView();
   const rows=monthlyData(),last=rows.at(-1),chosen=comparisonIndexes(rows,"monthly"),{projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],teamName=ts.length===2?"All teams":teams[ts[0]],detail=state.difficulty!=="all";
-  const coverage=o=>o.timed==null?"Timing unavailable":o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+fmtRatio(o.effort/o.audio)+" pace":" · pace unavailable");
+  const coverage=o=>o.timed==null?"Timing unavailable":o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+Math.round(60*o.effort/o.audio)+" min/audio h · 240 target":" · pace unavailable");
   return `<section class="monthly-section" aria-labelledby="monthly-title">
   <div class="monthly-head"><div><h2 id="monthly-title">Monthly progress</h2><span class="monthly-period">${monthName(0)} – ${monthName(rows.length-1)} · calendar months (independent of reporting period)</span><p>${esc(scope)} · ${esc(teamName)}</p></div><div class="monthly-head-actions"><span class="monthly-badge">Fictional history · * partial period</span><button type="button" class="btn monthly-export" id="monthlyCSV">Download all months CSV ↓</button></div></div>
   ${performanceModeControl()}${monthlySelection(rows)}
   <div class="compare-chart-heading"><div><h3>Performance trends</h3><p>Full calendar history for context; exact selected-month figures are in the comparison above.</p></div><div class="comparison-band-key"><span><i class="ref-band"></i>Reference</span><span><i class="cmp-band"></i>Other selected months</span><span>◇ Latest partial period</span></div></div>
   <div class="monthly-grid${rows.length>12?" comparison-full-width":""}">
   <article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Calendar-month trends · approved audio hours</p><div class="monthly-key"><span><i class="mk dec"></i>Approved audio</span><span><i class="mk goal"></i>Goal</span></div>${monthCharts(rows,"delivery")}</article>
-  <article class="monthly-card"><h3>First review pass</h3><p class="monthly-sub">First passes / first decisions · no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First review pass</span></div>${monthCharts(rows,"quality")}</article>
-  </div>${project===globalName?monthlyCountryChart(ts):""}
+  <article class="monthly-card"><h3>First QA pass</h3><p class="monthly-sub">First passes / first decisions · no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First QA pass</span></div>${monthCharts(rows,"quality")}</article>
+  </div>${aggregatePaceChart(rows)}${project===globalName?monthlyCountryChart(ts):""}
   <details class="monthly-details"><summary>Timing coverage for selected months</summary><ul class="compare-timing-list">${chosen.map(i=>`<li><strong>${esc(monthName(i))}:</strong> ${coverage(rows[i])}</li>`).join("")}</ul><p>Only complete eligible workflows enter the active/audio ratio. Missing measurements are not backfilled.</p></details>
   <p class="monthly-foot">All historical values are fictional demonstration data, not actual performance or payroll. Latest December data are partial through 29 Dec 2026. ${detail?"A difficulty filter is applied to the selected data; goals may be unavailable.":""}</p>
-  <details class="monthly-details"><summary>Exact all-month values and calculation scope</summary><div class="monthly-tablewrap"><table class="monthly-table"><thead><tr><th>Month</th><th>Approved</th><th>Goal</th><th>First review pass</th><th>Basis</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===chosen[0]?'month-row-selected':chosen.includes(i)?'month-row-compare':''}"><td>${monthName(i)}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)}${r.n?' ('+r.pass+'/'+r.n+')':''}</td><td>${r.source}</td></tr>`).join("")}</tbody></table></div><p>Months use calendar windows independent of the current reporting period. Project, team and difficulty filters apply; workflow role only filters current queue and stage work. All values are fictional.</p><p>Approval minutes use unique approved clips, once per clip; first-pass yield is first passes divided by first decisions, pooled across selected pilots. Goals combine sample daily targets across eligible teams and covered calendar days; a difficulty-specific goal is unavailable. The history does not change current-period KPIs or current-period PDF/CSV reports.</p></details>
+  <details class="monthly-details"><summary>Exact all-month values and calculation scope</summary><div class="monthly-tablewrap"><table class="monthly-table"><thead><tr><th>Month</th><th>Approved</th><th>Goal</th><th>First QA pass</th><th>Basis</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===chosen[0]?'month-row-selected':chosen.includes(i)?'month-row-compare':''}"><td>${monthName(i)}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)}${r.n?' ('+r.pass+'/'+r.n+')':''}</td><td>${r.source}</td></tr>`).join("")}</tbody></table></div><p>Months use calendar windows independent of the current reporting period. Project, team and difficulty filters apply; workflow role only filters current queue and stage work. All values are fictional.</p><p>Approval minutes use unique approved clips, once per clip; first-pass yield is first passes divided by first decisions, pooled across selected pilots. Goals combine sample daily targets across eligible teams and covered calendar days; a difficulty-specific goal is unavailable. The history does not change current-period KPIs or current-period PDF/CSV reports.</p></details>
   </section>`;
 }
 // Each clip occupies exactly one current status. Work queue entries are stage tasks and can outnumber clips.
 const PIPELINE_STATES=[
- ["approved","Approved","#168457"],["review","QA review","#875dc0"],["tie","Tie-break","#b06c1c"],
+ ["approved","Approved","#168457"],["review","Review","#527e9f"],["qa","QA","#875dc0"],["tie","Tie-break","#b06c1c"],
  ["emotion","Emotion check","#168982"],["annotation","Annotator correction","#355be4"],["ready","Awaiting assignment","#929eb3"]
 ];
 function pipelineData(){
@@ -605,8 +614,8 @@ const WF_STAGES=[
  {id:"agreement",title:"Both checks complete",role:"Agreement decision",desc:"The fixture encodes the disagreement path through a tie-break assignment; agreement is inferred when both checks are complete and no tie-break exists. This is clip routing, not part-level accuracy.",test:wfPaired,metric:cs=>cs.filter(wfPaired).length+" paired clips"},
  {id:"agree",title:"Agree · bypass tie-break",role:"Direct to Review",desc:"Both checks completed and no tie-break assignment exists in the fixture. Continue straight to review.",test:c=>wfPaired(c)&&!wfTie(c),metric:cs=>cs.filter(c=>wfPaired(c)&&!wfTie(c)).length+" bypassed"},
  {id:"tie",title:"Disagree · tie-break",role:"Eligible tie-breaker",desc:"Only disagreements require a deciding vote. Original annotator is eligible if role-qualified; neither checker of the same clip may decide. A separate Manager Decide path is excluded from active-time calculations.",test:c=>!!wfTie(c),metric:cs=>cs.filter(c=>!!wfTie(c)).length+" routed · "+cs.filter(c=>wfTie(c)&&wfTie(c).state!=="Done").length+" pending"},
- {id:"review",title:"Review",role:"Reviewer",desc:"Logical validation gate; review and QA are combined into one QA review event in this fixture. No separate review count, owner or timing is measured.",test:c=>wfTask(c,"QA review").length>0,metric:()=>"Not separately measured"},
- {id:"qa",title:"QA",role:"Quality assurance",desc:"Validate quality. A returned clip loops back for correction and recheck as required. The demo records combined QA review and resubmission, not individual recheck events.",test:c=>wfTask(c,"QA review").length>0,metric:cs=>cs.filter(c=>wfDone(c,"QA review")).length+" combined approvals"},
+ {id:"review",title:"Review",role:"Reviewer",desc:"Independent reviewer validates the work before final QA. Assigned reviewer, completion and active time are separate fictional fixture records.",test:c=>wfTask(c,"Review").length>0,metric:cs=>cs.filter(c=>wfDone(c,"Review")).length+" completed"},
+ {id:"qa",title:"QA",role:"Quality assurance",desc:"Validate quality. A returned clip loops back for correction and recheck as required. The demo records separate Review and QA tasks plus resubmission; individual recheck events are not tracked.",test:c=>wfTask(c,"QA review").length>0,metric:cs=>cs.filter(c=>wfDone(c,"QA review")).length+" completed QA"},
  {id:"rework",title:"Return · correction & recheck",role:"Rework route",desc:"On review return, correct the issue and recheck as required before re-entering Review / QA. Fixture records the first return and resubmission; separate recheck effort is not available.",test:c=>c.returned,metric:cs=>cs.filter(c=>c.returned).length+" returned clips"},
  {id:"ready",title:"Approved · ready to submit",role:"Handoff",desc:"Full workflow approval recorded; the clip is ready to submit. Approval is not evidence of a completed external submission.",test:wfApproved,metric:cs=>cs.filter(wfApproved).length+" ready"},
  {id:"submit",title:"Submission",role:"Authorized submission",desc:"Final delivery is a logical gate after approval. No independent submission event, owner or timestamp exists in the fixture.",test:()=>false,metric:()=>"Submission unverified"}
@@ -618,7 +627,8 @@ function workflowEvidenceTasks(c,id){
  if(id==="check2")return e.slice(1,2);
  if(id==="agreement"||id==="agree")return e;
  if(id==="tie")return tie?[tie]:[];
- if(["review","qa","rework","ready"].includes(id))return wfTask(c,"QA review");
+ if(id==="review")return wfTask(c,"Review");
+ if(["qa","rework","ready"].includes(id))return wfTask(c,"QA review");
  return [];
 }
 function workflowSnapshot(cs){
@@ -634,7 +644,8 @@ function wfNextAction(c){
  if(c.status==="annotation")return "Complete transcript and speaker correction.";
  if(c.status==="emotion")return "Complete the outstanding independent emotion check.";
  if(c.status==="tie")return "Obtain an eligible deciding vote; ask an authorized manager about unresolved decisions.";
- if(c.status==="review")return "Complete the combined Review / QA checklist; return errors for correction and recheck as needed.";
+ if(c.status==="review")return "Complete the reviewer checklist before QA.";
+ if(c.status==="qa")return "Complete final QA; return errors for correction and recheck as needed.";
  return "Inspect workflow evidence.";
 }
 function workflowSamplePanel(cs){
@@ -647,14 +658,15 @@ function workflowSamplePanel(cs){
  let detail="";
  const evidenceList=available.length?`<details class="wf-sample-list"><summary>Browse all ${available.length} matching clips</summary><div class="wf-list-scroll">${available.map(x=>{const ts=workflowEvidenceTasks(x,stage.id),owner=ts.map(person).join(" / ")||"No measured task",states=ts.map(t=>t.state).join(" / ")||"—",ages=ts.map(t=>t.state==="Done"?"Done":age(t)+"d").join(" / "),act=ts.map(t=>t.active===null?"—":fmtTime(t.active)).join(" / ");return `<button class="wf-list-item" type="button" data-wf-sample="${x.id}"><b>${x.id} · ${x.project} ›</b><small>${esc(owner)} · ${esc(states)} · age ${ages||"—"} · active ${act||"—"}</small></button>`}).join("")}</div></details>`:"";
  if(c){
- const e=wfChecks(c),tie=wfTie(c),ann=wfTask(c,"Annotation")[0],qa=wfTask(c,"QA review")[0],observed=workflowEvidenceTasks(c,stage.id);
+ const e=wfChecks(c),tie=wfTie(c),ann=wfTask(c,"Annotation")[0],review=wfTask(c,"Review")[0],qa=wfTask(c,"QA review")[0],observed=workflowEvidenceTasks(c,stage.id);
  const tieInfoText=tie?(tie.managerDecision?"Manager Decide: time excluded.":tie.state==="Done"&&tie.vote?`Recorded demo vote: ${esc(tie.vote.label)} · listened ${esc(tie.vote.listened)}.`:tie.state==="Done"?"Historical decision; vote detail and active time not backfilled.":"Tie decision pending."):wfPaired(c)?"Agreement route: no tie-break assignment.":"Decision not reached.";
  detail=`<div class="wf-clip-head"><b>${esc(c.id)}</b><span>${esc(c.project)} · ${esc(teams[c.team])} · ${c.difficulty} · ${c.minutes} min audio</span></div>
  <div class="wf-clip-path"><span>Current status</span><b>${PIPELINE_STATES.find(x=>x[0]===c.status)?.[1]||c.status}${wfApproved(c)?" · ready to submit":""}</b></div>
  ${ann?taskCard(ann,"Annotator correction"):""}
  ${e.length?`<div class="wf-check-pair">${e.map((t,i)=>taskCard(t,"Emotion checker "+(i+1))).join("")}</div>`:""}
  <p class="wf-decision-note">${tieInfoText}</p>${tie?taskCard(tie,"Tie-break"):""}
- ${qa?taskCard(qa,"Combined Review / QA event"):""}
+ ${review?taskCard(review,"Reviewer"):""}
+ ${qa?taskCard(qa,"Quality assurance"):""}
  ${c.qaEvents?`<details class="wf-events"><summary>Review and rework history</summary>${c.qaEvents.map(ev=>`<p>${dayStr(ev.day)} · ${esc(ev.label)}</p>`).join("")}</details>`:""}
  <p class="wf-next"><b>Next action:</b> ${wfNextAction(c)}</p>
  ${observed[0]?`<button class="btn" data-clip="${esc(observed[0].id)}">Open recorded task evidence ›</button>`:""}`;
@@ -677,7 +689,7 @@ function workflowView(f){
  ${arrow("Both decisions required")}${node("agreement","04","decision")}
  <div class="wf-branches"><div>${arrow("Agree")}${node("agree","A","pass")}</div><div>${arrow("Disagree only")}${node("tie","B","tie")}</div></div>
  ${arrow("Routes merge after agreement / resolution")}
- <div class="wf-combined"><div class="wf-combined-label">Review and QA · separate logical gates, one measured demo event<br><b>${cs.filter(c=>c.status==="review").length} clips currently in combined Review / QA</b></div><div class="wf-gate-pair">${node("review","05","logical")}<span class="wf-gate-arrow" aria-label="then">→</span>${node("qa","06")}</div><div class="wf-return">${node("rework","Return ↶","tie")}</div></div>
+ <div class="wf-combined"><div class="wf-combined-label">Review and QA · separate fictional task records<br><b>${cs.filter(c=>c.status==="review").length} pending review · ${cs.filter(c=>c.status==="qa").length} pending QA</b></div><div class="wf-gate-pair">${node("review","05")}<span class="wf-gate-arrow" aria-label="then">→</span>${node("qa","06")}</div><div class="wf-return">${node("rework","Return ↶","tie")}</div></div>
  ${arrow("Pass")}${node("ready","07","pass")}${arrow("Authorized delivery")}${node("submit","08","logical")}
  </div>${workflowSamplePanel(cs)}</div>
  <div class="wf-policy"><details><summary>Role eligibility, timing and measurement rules</summary><p>Each clip can have two independent checker assignments. Tie-break is only for disagreement; original annotator may tie-break if role-qualified and not one of the two checkers. Manager Decide is a distinct path excluded from active time. Tie-break tracking started 29 Dec; no historic backfill. Active effort excludes gaps over three minutes without input; elapsed includes waiting. Review and QA are logical separate gates but use one fixture event. Returned clips have recorded return/resubmission, not independent recheck timing. Ready for submission is not submitted. Snapshot clip counts are not additive across milestones.</p></details>${global?'<button class="btn" data-view="health">Back to comparison ›</button>':'<button class="btn" data-view="queue">Secondary: inspect open stage tasks ›</button>'}</div></section>`;
@@ -687,7 +699,7 @@ function workflowView(f){
 function monthlyCSVData(){
  const {projects:ps,teams:ts}=monthlyScope();
  const series=ps.length>1?[{name:comparisonTotalLabel(),projects:ps},...ps.map(name=>({name,projects:[name]}))]:[{name:ps[0],projects:ps}];
- const head=["Fictional project","View scope","Team scope","Difficulty","Calendar month","Window start","Window end","Source","Approved audio min","Goal audio min","Goal attainment %","First passes","First decisions","First review pass %","Approved clips","Fully timed approvals","Fully timed audio min","Fully timed active min","Active/audio ratio"];
+ const head=["Fictional project","View scope","Team scope","Difficulty","Calendar month","Window start","Window end","Source","Approved audio min","Goal audio min","Goal attainment %","First passes","First decisions","First QA pass %","Approved clips","Fully timed approvals","Fully timed audio min","Fully timed active min","Active/audio ratio"];
  const lines=series.flatMap(g=>monthlyData({projects:g.projects,teams:ts}).map((r,i)=>{
    const window=String(r.year)+"-"+String(r.month).padStart(2,"0"),known=r.output!==null;
    return [g.name,state.scope,ts.join("+"),state.difficulty,window,dateISO(r.start),dateISO(r.end),r.source,
@@ -717,7 +729,7 @@ function globalView(){
  const rows=portfolio(),g=rows.pop();
  const shortfall=rows.slice().sort((a,b)=>(a.output/a.goal)-(b.output/b.goal))[0],overdue=rows.slice().sort((a,b)=>b.late-a.late)[0];
  const cell=(title,v,sub)=>`<div><small>${title}</small><b>${v}</b><small>${sub}</small></div>`;
- const metrics=r=>cell("Approved audio",hh(r.output),state.difficulty==="all"?r.reach+" of "+hh(r.goal):"Goal paused")+cell("Audio : human hours",r.ratio,r.timed+"/"+r.count+" approvals timed")+cell("First review pass",r.quality,r.pass+"/"+r.n+" decisions")+cell("Overdue",r.late,"Open 3+ days");
+ const metrics=r=>cell("Approved audio",hh(r.output),state.difficulty==="all"?r.reach+" of "+hh(r.goal):"Goal paused")+cell("End-to-end pace",r.audio?Math.round(60*r.effort/r.audio)+" min/h":"—",r.timed+"/"+r.count+" approvals timed · target 240")+cell("First QA pass",r.quality,r.pass+"/"+r.n+" decisions")+cell("Overdue",r.late,"Open 3+ days");
  return `<section class="world"><div class="worldtitle"><h2>Global comparison</h2><button class="btn" id="summaryCSV">Download CSV ↓</button></div>
  <p>Fictional pilots. Differences in workload and difficulty make these examples unsuitable for workforce rankings.</p>
  ${countryComparisonControls()}
@@ -728,7 +740,7 @@ function globalView(){
  ${stageBudgetPanel()}
  ${pipelineSnapshot()}
  <div class="pilot-comparison-label" id="pilot-comparison" tabindex="-1"><h3>Current pilot comparison</h3><p>${esc(el("period").textContent)} · Select any pilot for project details or open its workflow map.</p><a href="#pilot-workflow" class="monthly-jump" data-workflow-open>Open full annotation workflow ›</a><div class="pilot-workflow-choices" role="group" aria-label="Choose a pilot workflow map"><span>Inspect workflow map:</span>${comparisonPilots().map(name=>`<button type="button" class="btn" data-pilot-map="${pilots.indexOf(name)}" aria-label="Inspect ${name} workflow map">${name.replace(" Pilot","")} ›</button>`).join("")}</div></div>
- <div class="country-head" aria-hidden="true"><span>Pilot</span><span>Approved audio</span><span>Audio : human hours</span><span>First review pass</span><span>Overdue</span></div>
+ <div class="country-head" aria-hidden="true"><span>Pilot</span><span>Approved audio</span><span>End-to-end pace (min/h)</span><span>First QA pass</span><span>Overdue</span></div>
  ${rows.map(r=>`<button class="country" data-pilot="${pilots.indexOf(r.name)}"><strong>${r.name} ›</strong>${metrics(r)}</button>`).join("")}
  <p>Target <b>1:4</b> · ${hh(g.effort)} active work for ${hh(g.audio)} fully timed audio. Only overdue counts follow the role filter. Select a pilot for its people, queue and analysis.</p>
  <details><summary>How totals and coverage work</summary><p>Each approval counts once. Divide combined active minutes by combined timed audio minutes. Both emotion checks contribute effort. Missing time and manager Decide exclude the whole clip from pace. Vote tracking began 29 Dec 2026 without backfill. A dash means no usable sample. First-pass quality pools first decisions. Goals combine across pilots and apply to all difficulty levels together.</p>
@@ -736,8 +748,8 @@ function globalView(){
 }
 function globalCSV(){
  if(project!==globalName||state.scope!=="manager")return;
- const head=["Fictional project","Period","Team","Difficulty","Queue role","Approved min","Goal min all levels","Attainment","Timed audio min","Active min timed","Ratio","Target","Timed approvals","Approvals","First passes","First decisions","Quality","Overdue 29 Dec 2026"];
- const rows=portfolio().map(r=>[r.name,el("period").textContent,state.team,state.difficulty,state.role,r.output,r.goal,r.reach,r.audio,r.effort,r.ratio,"1:4",r.timed,r.count,r.pass,r.n,r.quality,r.late]);
+ const head=["Fictional project","Period","Team","Difficulty","Queue role","Approved min","Goal min all levels","Attainment","Timed audio min","Active min timed","Observed active min per source audio h","Target","Timed approvals","Approvals","First passes","First decisions","Quality","Overdue 29 Dec 2026"];
+ const rows=portfolio().map(r=>[r.name,el("period").textContent,state.team,state.difficulty,state.role,r.output,r.goal,r.reach,r.audio,r.effort,r.audio?Math.round(60*r.effort/r.audio):"","1:4",r.timed,r.count,r.pass,r.n,r.quality,r.late]);
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[head,...rows].map(row=>row.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=(isCustomPortfolio()?comparisonTotalLabel().replace(/[^a-z0-9]+/gi,"-"):"Global")+"-pilot-comparison-DEMO.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
 }
 function jumpToPilotComparison(saveHash=false,inspectWorkflow=false){
@@ -787,8 +799,8 @@ function executive(){
  const rows=portfolio();
  for(const r of [rows.pop(),...rows]){
  section(r.name+"    /    "+hh(r.output)+" approved    /    "+r.reach+" of "+hh(r.goal)+" goal");
- line("Pace "+r.ratio+"   |   "+hh(r.effort)+" active / "+hh(r.audio)+" timed audio   |   "+r.timed+"/"+r.count+" approvals timed");
- line("First review pass "+r.quality+" ("+r.pass+"/"+r.n+")    |    "+r.late+" overdue tasks as of 29 Dec 2026");
+ line("Pace "+(r.audio?Math.round(60*r.effort/r.audio)+" min/audio h":"Unavailable")+"   |   "+hh(r.effort)+" active / "+hh(r.audio)+" timed audio   |   "+r.timed+"/"+r.count+" approvals timed");
+ line("First QA pass "+r.quality+" ("+r.pass+"/"+r.n+")    |    "+r.late+" overdue tasks as of 29 Dec 2026");
  }
  section("How to read the comparison");
  line("Fictional pilots only. Check workload and difficulty before comparing. Goals cover all levels.",10);
@@ -801,10 +813,10 @@ function executive(){
  line("Unique audio by milestone. Approval-cohort first pass: "+fmtPct(approved.filter(c=>c.firstPass).length,approved.length)+"   |   Word accuracy: "+fmtPct(sum(approved,c=>c.correctWords),sum(approved,c=>c.knownWords)));
  line("Illustrative audio goal "+(state.range*(state.scope==="vendor"||state.team==="A"?1:state.team==="B"?.5:1.5)*factor(project))+" h across all difficulties. Project output covers all roles.",10);
  section("02    Full workflow    /    1:4 (audio hours : human hours)");
- line(audio?fmtRatio(effort/audio)+"    "+(delta>0?"Over target":delta<0?"Ahead of target":"On target")+"    /    "+hours(Math.abs(delta))+(delta>0?" over budget":delta<0?" under budget":" variance"):"No fully timed approvals",16);
+ line(audio?Math.round(60*effort/audio)+" min/audio h    "+(delta>0?"Over target":delta<0?"Ahead of target":"On target")+"    /    "+hours(Math.abs(delta))+(delta>0?" over budget":delta<0?" under budget":" variance"):"No fully timed approvals",16);
  line(hours(effort)+" active vs "+hours(audio*4)+" budget   |   "+hours(audio)+" unique audio   |   "+complete.length+"/"+approved.length+" approvals fully timed");
  line("All roles, including earlier work on these approvals. Open and incompletely timed clips excluded.",10);
- line("Both checks count. Historical untimed votes and Manager Decide exclude the clip from this ratio.",10);
+ line("Both checks, Review and QA count. Historical untimed votes and Manager Decide exclude the clip from this ratio.",10);
  const tb=tieStats(f.tasks);
  line("Scoped tie-break votes: "+(tb.timed.length?tb.timed.length+" timed ("+sum(tb.timed,t=>t.active)+" min)":"no timed votes")+", "+tb.past+" historical without time, "+tb.decide+" Manager Decide excluded.",10);
  if(tb.timed.length||tb.open)line("People tie-break total: "+(tb.open+sum(tb.timed,t=>t.active))+" min including "+tb.open+" min on open tasks. Open work is outside the approval ratio.",10);
@@ -839,21 +851,22 @@ let stageBudget=BUDGET_PRESETS.balanced.slice(),budgetPreset="balanced";
 const budgetTotal=()=>sum(stageBudget,m=>m);
 function budgetCohort(source){
  const approved=source.filter(c=>inPeriod(c.approvedDay)),complete=approved.filter(completeApproval);
- const audio=sum(complete,c=>c.minutes),actual=[0,0,0,0,0];
+ const audio=sum(complete,c=>c.minutes),actual=[0,0,0,0,0,0];
  for(const c of complete){
   const checks=c.tasks.filter(t=>t.stage==="Emotion check"),slots=[...new Set(checks.map(t=>t.person))];
   actual[0]+=sum(c.tasks.filter(t=>t.stage==="Annotation"),t=>t.active);
   actual[1]+=sum(checks.filter(t=>t.person===slots[0]),t=>t.active);
   actual[2]+=sum(checks.filter(t=>t.person===slots[1]),t=>t.active);
   actual[3]+=sum(c.tasks.filter(t=>t.stage==="Tie-break"),t=>t.active);
-  actual[4]+=sum(c.tasks.filter(t=>t.stage==="QA review"),t=>t.active);
+  actual[4]+=sum(c.tasks.filter(t=>t.stage==="Review"),t=>t.active);
+  actual[5]+=sum(c.tasks.filter(t=>t.stage==="QA review"),t=>t.active);
  }
  return {approved:approved.length,complete:complete.length,audio,actual};
 }
 function stageBudgetResults(){
  const total=budgetTotal(),delta=total-240,cohort=budgetCohort(filtered().clips);
- const target=[...stageBudget.slice(0,4),stageBudget[4]+stageBudget[5]];
- const labels=[...BUDGET_STAGES.slice(0,4),"Review + QA"];
+ const target=stageBudget.slice();
+ const labels=BUDGET_STAGES.slice();
  const fmt=m=>Number.isInteger(m)?String(m):m.toFixed(1);
  const stat=(v,l,n)=>'<div class="budget-stat"><small>'+l+'</small><b>'+v+'</b><small>'+n+'</small></div>';
  let obs="";
@@ -862,7 +875,7 @@ function stageBudgetResults(){
   const max=Math.max(1,...target,...observed);
   obs='<div class="budget-observed"><small>Stage</small><small>Plan (min)</small><small>Demo actual (min)</small></div>'+labels.map((label,i)=>'<div class="budget-observed"><div>'+label+'<div class="budget-meter" aria-hidden="true"><span style="width:'+100*observed[i]/max+'%"></span><i style="left:'+Math.min(99.8,100*target[i]/max)+'%"></i></div></div><span>'+fmt(target[i])+'</span><b>'+fmt(observed[i])+'</b></div>').join("")+'<div class="budget-observed"><b>All stages</b><b>'+fmt(total)+'</b><b>'+fmt(all)+'</b></div>';
  }else obs='<p class="budget-note"><b>Not measured in this scope.</b> No fully timed approvals are available. Planned minutes are not evidence of actual performance.</p>';
- return '<div class="budget-summary">'+stat(fmt(total)+' min','Allocated per source hour',fmt(total/60)+' active person-hours')+stat('240 min','End-to-end goal','1 audio hour : 4 human hours')+stat('<span class="'+(delta>0?'budget-warning':'budget-good')+'">'+(delta===0?'On budget':fmt(Math.abs(delta))+' min '+(delta>0?'over':'under'))+'</span>','Allocation vs goal',delta===0?'Planned total only; not proven':'Planning variance, not actual')+'</div><div class="budget-result"><h4>Target vs observed effort · selected scope</h4><p class="budget-note">Minutes per 60 minutes of unique audio. Blue bar = synthetic observed; dark marker = plan. '+cohort.complete+' of '+cohort.approved+' approved clips fully timed · '+fmt(cohort.audio/60)+' source hours. Period, team, country and difficulty filters apply; role filters do not change the full-workflow cohort.</p>'+obs+'<p class="budget-note">Both independent checker slots use the same source-audio denominator; slot order is the fictional task order, not a contributor ranking. Tie-break is an expected reserve averaged across all included approvals, including clips needing no tie-break. Historical untimed votes and manager Decide exclude a clip from the observed total; no backfill. Review and QA are one recorded fixture event, shown combined rather than inventing separate observations. Values use actual synthetic fixture time, not worker records.</p></div>';
+ return '<div class="budget-summary">'+stat(fmt(total)+' min','Allocated per source hour',fmt(total/60)+' active person-hours')+stat('240 min','End-to-end goal','1 audio hour : 4 human hours')+stat('<span class="'+(delta>0?'budget-warning':'budget-good')+'">'+(delta===0?'On budget':fmt(Math.abs(delta))+' min '+(delta>0?'over':'under'))+'</span>','Allocation vs goal',delta===0?'Planned total only; not proven':'Planning variance, not actual')+'</div><div class="budget-result"><h4>Target vs observed effort · selected scope</h4><p class="budget-note">Minutes per 60 minutes of unique audio. Blue bar = synthetic observed; dark marker = plan. '+cohort.complete+' of '+cohort.approved+' approved clips fully timed · '+fmt(cohort.audio/60)+' source hours. Period, team, country and difficulty filters apply; role filters do not change the full-workflow cohort.</p>'+obs+'<p class="budget-note">Both independent checker slots use the same source-audio denominator; slot order is the fictional task order, not a contributor ranking. Tie-break is an expected reserve averaged across all included approvals, including clips needing no tie-break. Historical untimed votes and manager Decide exclude a clip from the observed total; no backfill. Review and QA are separately assigned, completed and timed fictional events in this demo. Values use actual synthetic fixture time, not worker records.</p></div>';
 }
 function stageBudgetPanel(){
  return '<section class="budget-planner" id="stage-budget" aria-labelledby="budget-title"><div class="budget-head"><div><h3 id="budget-title">End-to-end workflow budget</h3><p>Allocate the 1:4 labor target across every required handoff, then compare it with timed approvals.</p></div><span class="budget-pill">ILLUSTRATIVE PLANNING</span></div><div class="budget-controls"><label>Planning scenario<select id="budget-preset"><option value="balanced" '+(budgetPreset==="balanced"?"selected":"")+'>Balanced (proposed) · 55 min per checker</option><option value="correction" '+(budgetPreset==="correction"?"selected":"")+'>Correction-first · 120 min correction</option><option value="listening" '+(budgetPreset==="listening"?"selected":"")+'>Full-listening · 60 min per checker</option><option value="custom" '+(budgetPreset==="custom"?"selected":"")+'>Custom allocation</option></select></label><button class="btn" type="button" id="budget-reset">Reset to balanced</button></div><div class="budget-table"><table><thead><tr><th>Workflow stage</th><th>Target minutes / source hour</th><th>Planning basis</th></tr></thead><tbody>'+BUDGET_STAGES.map((label,i)=>'<tr><td>'+label+'</td><td><input id="budget-'+i+'" data-budget-index="'+i+'" type="number" min="0" max="1440" step="1" aria-label="'+label+' target minutes" value="'+stageBudget[i]+'"></td><td>'+["Transcript, speaker and segments","Independent part labels; listen as needed","Independent part labels; listen as needed","Average allowance; conditional only","Review before final QA","Final quality and release"][i]+'</td></tr>').join("")+'</tbody></table></div><div id="budget-results" aria-live="polite">'+stageBudgetResults()+'</div><div class="budget-quality"><b>Quality first.</b> Balanced proposes 100 min correction and 55 min per checker; correction-first gives correction 120 min, while full-listening reserves 60 min per checker. All are planning assumptions, not measured standards. Pre-divided emotion segments may still cover most of the clip. Both checkers may need full listening or replay; never skip required labels or rush corrections, review or QA. Validate with actual quality, rework, complexity and timing before adopting. Sum of active person-hours, not elapsed turnaround; parallel work does not reduce total labor.</div></section>';
@@ -899,13 +912,13 @@ function pacePanel(f,report=false){
  const ranked=rows.filter(r=>r.ok).sort((a,b)=>a.x-b.x);
  if(report)return {approved,complete,audio,effort,delta,stage,ranked,hours};
  const bench=`<div class="paceFlex"><div><strong>Full audio annotation · 1:4 target (audio hours : human hours)</strong>
- <div class="paceNum" style="color:var(--${delta>0?"red":audio?"green":"ink"})">${audio?fmtRatio(effort/audio)+" · "+(delta>0?"Over target":delta<0?"Ahead of target":"On target"):"No fully timed approvals"}</div>
+ <div class="paceNum" style="color:var(--${delta>0?"red":audio?"green":"ink"})">${audio?Math.round(60*effort/audio)+" min/audio h · "+(delta>0?"Over target":delta<0?"Ahead of target":"On target"):"No fully timed approvals"}</div>
  ${audio?hours(effort)+" active ÷ "+hours(audio)+" unique audio · <b>"+hours(Math.abs(delta))+(delta>0?" over":delta<0?" under":" difference from")+" budget</b>":""}</div>
  <div>1 audio hour = 4 human hours<br>${complete.length} of ${approved.length} approvals included · ${approved.length-complete.length} incomplete</div></div>
  <details><summary>Inspect 1:4 · active-time proxy</summary>
  <p>Logged task effort uses completion or log dates, including open work. This ratio uses lifetime effort on fully timed approvals only. Both checks add labor once each. Approvals with historical untimed votes or excluded manager Decide are omitted from both sides of this ratio. Audio coverage ${hours(audio)} of ${hours(sum(approved,c=>c.minutes))}. Validate human-hour definitions before operational use.</p>
  ${audio?STAGES.map(s=>s+" "+(sum(complete,c=>sum(c.tasks.filter(t=>t.stage===s),t=>t.active))/audio).toFixed(2)).join(" + ")+" human hours per audio hour.":""}
- <button data-proof="passed">Inspect included approvals</button> For the selected team, difficulty and approval dates, add active time across annotator correction, both emotion checks, any tie-break and QA, even before the window. Count each approved clip once. Exclude incomplete timing and open clips. Role and person filters do not narrow this total. Displayed ratios omit fractional parts; target comparisons use exact values. 1:3 is ahead, 1:4 on target and 1:5 over target.</details>
+ <button data-proof="passed">Inspect included approvals</button> For the selected team, difficulty and approval dates, add active time across annotator correction, both emotion checks, any tie-break, Review and QA, even before the window. Count each approved clip once. Exclude incomplete timing and open clips. Role and person filters do not narrow this total. Observed pace uses whole minutes per audio hour; target comparisons use exact unrounded values. 240 means the target of four active human hours per source hour.</details>
  `;
  return `<section class="pace" id="pace">${state.view==="analysis"?bench:""}`+(state.view==="analysis"?"</section>":roleTimePanel(f,stage)+"</section>");
 
@@ -953,14 +966,15 @@ const adjusted=m=>m.effort?(60*sum(m.complete.filter(c=>c.firstPass),c=>c.minute
 function operations(f){
  const m=pacePanel(f,true),rows=flow(f),top=rows[0],late=f.queue.filter(t=>age(t)>=3),due=f.queue.filter(t=>age(t)===2),returned=m.approved.filter(c=>c.returned);
  const qa=f.queue.filter(t=>t.stage==="QA review"),ties=f.queue.filter(t=>t.stage==="Tie-break"),target=state.range*(state.scope==="vendor"||state.team==="A"?1:state.team==="B"?.5:1.5)*factor(project);
- const review=rows.find(r=>r.stage==="QA review");
+ const review=rows.find(r=>r.stage==="Review"),qaRow=rows.find(r=>r.stage==="QA review");
  const cell=(a,b)=>`<span><b>${a}</b><small>${b}</small></span>`;
- return `<section class="ops"><div class="opsHead"><div><b>Operations brief · 29 Dec 2026 · ${m.audio?fmtRatio(m.effort/m.audio)+" vs 1:4 target · audio : human hours":"Timing unavailable"}</b><h2>${!top.q.length?"No open tasks":top.late.length?"Most overdue tasks · "+stageLabel(top.stage):"Monitor "+stageLabel(top.stage).toLowerCase()+" volume"}</h2>
+ return `<section class="ops"><div class="opsHead"><div><b>Operations brief · 29 Dec 2026 · ${m.audio?Math.round(60*m.effort/m.audio)+" min/audio h vs 240 target (1:4)":"Timing unavailable"}</b><h2>${!top.q.length?"No open tasks":top.late.length?"Most overdue tasks · "+stageLabel(top.stage):"Monitor "+stageLabel(top.stage).toLowerCase()+" volume"}</h2>
  ${top.q.length?top.late.length+" of "+top.q.length+" open tasks at this stage reached the illustrative 3-day SLA. "+(top.late.length?"Confirm blockers with the owner before moving work.":"Check assignments before adding capacity."):"Expand the filters to check other stages."}</div>
  <button data-proof="all">Review ${late.length} overdue · demo SLA ›</button></div>
  <div class="opsGrid">
  <button data-proof="output">${cell(fmtH(sum(m.approved,c=>c.minutes))+" approved","Illustrative goal "+target+" h · all levels · "+(state.difficulty!=="all"?"comparison paused":sum(m.approved,c=>c.minutes)>=target*60?"On track":"Below goal"))}</button>
- <button data-proof="QA review">${cell(review?qa.length+" pending QA":"QA review",review?review.arr+" in / "+review.done.length+" done ›":"Outside role")}</button>
+ <button data-proof="Review">${cell(review?review.q.length+" pending review":"Review",review?review.arr+" in / "+review.done.length+" done ›":"Outside role")}</button>
+ <button data-proof="QA review">${cell(qaRow?qa.length+" pending QA":"QA",qaRow?qaRow.arr+" in / "+qaRow.done.length+" done ›":"Outside role")}</button>
  <button data-proof="Tie-break">${cell(rows.some(r=>r.stage==="Tie-break")?ties.length+" open tie-break tasks":"Tie-break",!rows.some(r=>r.stage==="Tie-break")?"Outside role":state.scope==="vendor"?"Manager escalation available ›":"Inspect disagreements ›")}</button>
  <button data-proof="due">${cell(due.length+" due tomorrow",late.length+" overdue · "+(f.queue.length-late.length-due.length)+" under 2 days")}</button>
  <button data-proof="passed">${cell(adjusted(m),"First-pass audio per active hour · "+m.complete.length+"/"+m.approved.length+" approvals timed")}</button>
@@ -978,9 +992,9 @@ function operations(f){
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-proof]");if(!b)return;
  const key=b.dataset.proof,f=filtered(),m=pacePanel(f,true),r=flow(f).find(v=>v.stage===key);
- const list=(a,done=false)=>a.map(t=>`<button class="proof" data-clip="${t.id}"><b>${t.clip} · ${stageLabel(t.stage)} ›</b><br>${PEOPLE_MAP[t.person]?.name||(t.managerDecision?"Manager Decide · excluded":"Unassigned")} · ${t.state} · ${done?"Elapsed "+fmtElapsed(t.elapsed):age(t)+"d old"} · Active ${fmtTime(t.active)}<br>${done?(CLIP[t.clip].firstPass===null?"No QA decision":CLIP[t.clip].firstPass?"First pass":"Returned"):(t.reason||"Check next handoff")+" · Due "+dayStr(t.assignedDay+3)+" · "+(t.stage==="QA review"?"QA lead: allocate reviewer":t.stage==="Tie-break"?"Reviewer: resolve or escalate":"Team lead: confirm assignment")}</button>`).join("")||"<p>No matching tasks.</p>";
- const items=key==="output"?m.approved.map(c=>c.tasks.at(-1)):["QA review","Tie-break"].includes(key)&&!r?[]:r?r.q:key==="passed"?m.complete.map(c=>c.tasks.at(-1)):key==="returns"?m.approved.filter(c=>c.returned).map(c=>c.tasks.at(-1)):f.queue.filter(t=>key==="due"?age(t)===2:age(t)>=3).sort((a,b)=>age(b)-age(a));
- const note=["QA review","Tie-break"].includes(key)&&!r?"Outside this workflow role. Select All roles to inspect.":key==="output"?"Approvals · QA stage time shown.":key==="QA review"?"QA lead: test additional review capacity before moving staff. Do not count the same person twice.":key==="Tie-break"?"Tie-break reviewers compare independent checks. Escalate unresolved cases to a manager.":key==="passed"?"Timed approvals · open a QA task to inspect all stage times. Check missing time before planning.":key==="returns"?"Compare returned clips before scheduling calibration.":"Resolve blocked work first, then confirm ownership of the oldest tasks.";
+ const list=(a,done=false)=>a.map(t=>`<button class="proof" data-clip="${t.id}"><b>${t.clip} · ${stageLabel(t.stage)} ›</b><br>${PEOPLE_MAP[t.person]?.name||(t.managerDecision?"Manager Decide · excluded":"Unassigned")} · ${t.state} · ${done?"Elapsed "+fmtElapsed(t.elapsed):age(t)+"d old"} · Active ${fmtTime(t.active)}<br>${done?(CLIP[t.clip].firstPass===null?"No QA decision":CLIP[t.clip].firstPass?"First pass":"Returned"):(t.reason||"Check next handoff")+" · Due "+dayStr(t.assignedDay+3)+" · "+(t.stage==="QA review"?"QA lead: allocate QA":t.stage==="Review"?"Review lead: allocate reviewer":t.stage==="Tie-break"?"Reviewer: resolve or escalate":"Team lead: confirm assignment")}</button>`).join("")||"<p>No matching tasks.</p>";
+ const items=key==="output"?m.approved.map(c=>c.tasks.at(-1)):["Review","QA review","Tie-break"].includes(key)&&!r?[]:r?r.q:key==="passed"?m.complete.map(c=>c.tasks.at(-1)):key==="returns"?m.approved.filter(c=>c.returned).map(c=>c.tasks.at(-1)):f.queue.filter(t=>key==="due"?age(t)===2:age(t)>=3).sort((a,b)=>age(b)-age(a));
+ const note=["Review","QA review","Tie-break"].includes(key)&&!r?"Outside this workflow role. Select All roles to inspect.":key==="output"?"Approvals · QA stage time shown.":key==="Review"?"Review lead: check reviewer capacity, then route completed work to QA.":key==="QA review"?"QA lead: check final QA capacity before moving staff. Do not count the same person twice.":key==="Tie-break"?"Tie-break reviewers compare independent checks. Escalate unresolved cases to a manager.":key==="passed"?"Timed approvals · open a QA task to inspect all stage times. Check missing time before planning.":key==="returns"?"Compare returned clips before scheduling calibration.":"Resolve blocked work first, then confirm ownership of the oldest tasks.";
  openDrawer((r?r.stage:"Evidence")+" · "+items.length+" tasks",(r&&r.q.length&&r.done.length>=5?`<p>Current clearance ${r.days} days · ${r.arr} arrivals / ${r.done.length} completed</p><label>Simulate extra completions per day <select id="extra" onchange="document.getElementById('estimate').textContent=Math.ceil(${r.q.length}/(${r.done.length/state.range}+Number(this.value)))+' days'"><option>0</option><option>1</option><option>2</option><option>5</option></select></label> <strong id="estimate" aria-live="polite">${r.days} days</strong><p>Simulation only · no arrivals or staffing changes applied.</p>`:"")+"<p>"+note+"</p>"+list(items,["passed","returns","output"].includes(key))+(r?"<h3>Completed · "+r.done.length+"</h3>"+list(r.done,true):""),b)
 });
 
@@ -992,8 +1006,8 @@ function landing(f){
  const slow=rows.filter(r=>r.days&&r.days===Math.max(...rows.map(x=>x.days||0)));
  return `<div class="reporting-label"><b>Selected reporting period: ${esc(el("period").textContent)}</b><small>Overdue tasks are a current snapshot.</small></div><div class="brief">
  ${card("Approved audio",out.toFixed(1)+" h",state.difficulty==="all"?(out>=goal?"Met":"Below")+" the "+goal+" h goal":"Goal covers all levels",state.difficulty==="all"?'<div class="meter"><i style="width:'+Math.min(100,out/goal*100)+'%"></i></div>':"")}
- ${card("Audio : human hours",m.audio?fmtRatio(m.effort/m.audio):"—",m.audio?(m.delta>0?"Slower than":m.delta<0?"Faster than":"On")+" 1:4 target":"No complete timing")}
- ${card("First review pass",fmtPct(pass.length,dec.length),dec.length?"Passed without rework":"No reviews yet")}
+ ${card("End-to-end pace",m.audio?Math.round(60*m.effort/m.audio)+" min/h":"—",m.audio?(m.delta>0?"Above":m.delta<0?"Below":"At")+" 240 min target (1:4)":"No complete timing")}
+ ${card("First QA pass",fmtPct(pass.length,dec.length),dec.length?"Passed without rework":"No reviews yet")}
  ${card("Overdue tasks",late.length,'<button class="lateLink" data-proof="all">Open for 3+ days ›</button>')}
  </div><div class="plan"><h3>Next steps</h3><div class="next-grid">
  ${top.late.length?action(stageLabel(top.stage)+" needs attention",top.late.length+" overdue. Check the oldest tasks with the team lead.",top.stage,"View details"):action("No overdue work",f.queue.length?"Check upcoming handoffs.":"No open work in this view.","@queue","View queue")}
@@ -1097,9 +1111,28 @@ function trendPeriods(grain){
  const windows=datedWindows({day:"daily",week:"weekly",month:"monthly",year:"yearly"}[grain]||"monthly");
  return windows.map(w=>({...w,label:String(w.label).replace(/\*$/,""),partial:w.end-w.start+1<w.calendarDays}));
 }
+const FULL_TREND="Full workflow";
+function trendTarget(role){
+ if(role===FULL_TREND)return 240;
+ if(role==="Annotation")return stageBudget[0];
+ if(role==="Emotion check")return (stageBudget[1]+stageBudget[2])/2;
+ if(role==="Review")return stageBudget[4];
+ if(role==="QA review")return stageBudget[5];
+ return null; // Tie reserve is an average across all approvals, not a target per assigned vote.
+}
+function trendValue(r,full){return r===null?"—":Math.round(r*60)+"m";}
 function individualTrendData(role,grain){
- const p=activityPerson(personActivity.id);if(!p||!trendRoles(p).includes(role))return [];
- const work=(TASKS_BY_PERSON[p.id]||[]).filter(t=>clipScope(CLIP[t.clip])&&t.stage===role&&t.state==="Done"&&!t.managerDecision&&t.doneDay!==null);
+ const p=activityPerson(personActivity.id);if(!p||!(role===FULL_TREND||trendRoles(p).includes(role)))return [];
+ const all=(TASKS_BY_PERSON[p.id]||[]).filter(t=>clipScope(CLIP[t.clip])&&t.state==="Done"&&!t.managerDecision&&t.doneDay!==null);
+ if(role===FULL_TREND){
+   const involved=[...new Set(all.filter(t=>roleScope(t)).map(t=>t.clip))].map(id=>CLIP[id]).filter(c=>c.approvedDay!==null);
+   return trendPeriods(grain).map(period=>{
+    const completed=involved.filter(c=>c.approvedDay>=period.start&&c.approvedDay<=period.end),eligible=completed.filter(completeApproval);
+    const active=sum(eligible,c=>sum(c.tasks,t=>t.active)),audio=sum(eligible,c=>c.minutes);
+    return {...period,completed:completed.length,timed:eligible.length,active:eligible.length?active:null,audio:eligible.length?audio:null,ratio:audio>0?active/audio:null};
+   });
+ }
+ const work=all.filter(t=>t.stage===role);
  return trendPeriods(grain).map(period=>{
   const completed=work.filter(t=>t.doneDay>=period.start&&t.doneDay<=period.end);
   const eligible=completed.filter(t=>Number.isFinite(t.active)&&t.active>0&&t.minutes>0);
@@ -1107,39 +1140,45 @@ function individualTrendData(role,grain){
   return {...period,completed:completed.length,timed:eligible.length,active:eligible.length?active:null,audio:eligible.length?audio:null,ratio:audio>0?active/audio:null};
  });
 }
-function scenarioTrendData(grain){
- const periods=trendPeriods(grain),n=Math.max(1,periods.length-1);
- return periods.map((p,i)=>({...p,partial:false,ratio:5.8-2.6*i/n+.12*Math.sin(i*1.4),completed:null,timed:null,active:null,audio:null}));
+function scenarioTrendData(grain,role){
+ const periods=trendPeriods(grain),n=Math.max(1,periods.length-1),base=(trendTarget(role)??30)/60;
+ return periods.map((p,i)=>({...p,partial:false,ratio:Math.max(.01,base*(1.28-.30*i/n+.035*Math.sin(i*1.4))),completed:null,timed:null,active:null,audio:null}));
 }
-function trendChart(rows,scenario){
- const W=Math.max(510,rows.length*(rows.length>150?13:rows.length>35?23:52)+60),H=210,left=42,right=18,top=25,bottom=40,base=H-bottom,pw=W-left-right,ph=base-top,labelEvery=rows.length>150?14:rows.length>35?4:1;
- const max=Math.max(4,Math.ceil(Math.max(0,...rows.map(r=>r.ratio||0))/4)*4),x=i=>left+pw*(i+.5)/rows.length,y=v=>base-ph*v/max,color=scenario?"#ad782c":"#3454bd";
+function trendChart(rows,scenario,role){
+ const full=role===FULL_TREND,target=trendTarget(role),unit=v=>Math.round(v*60),step=full?60:role==="Review"?5:role==="QA review"?10:30;
+ const W=Math.max(510,rows.length*(rows.length>150?13:rows.length>35?23:62)+60),H=210,left=42,right=18,top=25,bottom=40,base=H-bottom,pw=W-left-right,ph=base-top,labelEvery=rows.length>150?14:rows.length>35?4:1;
+ const max=Math.max(step*4,Math.ceil(Math.max(target||0,...rows.map(r=>60*(r.ratio||0)))/(step*4))*step*4)/60,x=i=>left+pw*(i+.5)/rows.length,y=v=>base-ph*v/max,color=scenario?"#ad782c":"#3454bd";
  let grid="",lines="",points="";
- for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);grid+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e6edf6"/><text x="'+(left-6)+'" y="'+(yy+4)+'" text-anchor="end">'+v+'</text>'}
+ for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);grid+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e6edf6"/><text x="'+(left-6)+'" y="'+(yy+4)+'" text-anchor="end">'+unit(v)+'</text>'}
+ if(target!==null){const yy=y(target/60);grid+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+yy+'" y2="'+yy+'" stroke="#b57824" stroke-width="1.5" stroke-dasharray="5 4"/>';}
  rows.forEach((r,i)=>{
   const xx=x(i);
   if(i%labelEvery===0||i===rows.length-1)points+='<text x="'+xx+'" y="'+(base+15)+'" text-anchor="middle">'+esc(r.label)+(r.partial?"*":"")+'</text>';
   if(r.ratio===null){if(i%labelEvery===0)points+='<text x="'+xx+'" y="'+(base-10)+'" text-anchor="middle">—</text>';return}
   const yy=y(r.ratio),prev=rows[i-1];
   if(prev&&prev.ratio!==null)lines+='<line x1="'+x(i-1)+'" x2="'+xx+'" y1="'+y(prev.ratio)+'" y2="'+yy+'" stroke="'+color+'" stroke-width="2.5" stroke-linecap="round"/>';
-  points+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(rows.length>35?3:4)+'" fill="'+color+'"><title>'+esc(r.label+': '+trendRatio(r.ratio)+(scenario?' illustrative only':' · '+r.timed+' timed of '+r.completed+' completed'))+'</title></circle>'+(i%labelEvery===0||i===rows.length-1?'<text class="trend-point-label" x="'+xx+'" y="'+Math.max(13,yy-9)+'" text-anchor="middle">'+esc(trendRatio(r.ratio))+'</text>':'');
+  points+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(rows.length>35?3:4)+'" fill="'+color+'"><title>'+esc(r.label+': '+trendValue(r.ratio,full)+(scenario?' illustrative only':' · '+r.timed+' timed of '+r.completed+' completed'))+'</title></circle>'+(i%labelEvery===0||i===rows.length-1?'<text class="trend-point-label" x="'+xx+'" y="'+Math.max(13,yy-9)+'" text-anchor="middle">'+esc(trendValue(r.ratio,full))+'</text>':'');
  });
- return '<div class="trend-chart" tabindex="0" aria-label="Scrollable individual pace chart"><svg style="min-width:'+Math.min(W,10000)+'px" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(scenario?"Illustrative pace scenario, not measured contributor data":"Active hours per source audio hour by period; missing data not connected")+'"><text x="'+left+'" y="12">Active hours / 1 audio hour</text>'+grid+lines+points+'<text x="'+(W/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(scenario?"Illustrative periods (not measured)":"Completion periods · * partial fixture coverage")+'</text></svg></div>';
+ return '<div class="trend-chart" tabindex="0" aria-label="Scrollable pace chart"><svg style="min-width:'+Math.min(W,10000)+'px" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(scenario?"Illustrative pace scenario, not measured contributor data":"Active minutes per source audio hour by period; missing data not connected")+'"><text x="'+left+'" y="12">Active minutes / 1 source audio hour</text>'+grid+lines+points+'<text x="'+(W/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(scenario?"Illustrative periods (not measured)":full?"Approval periods · * partial fixture coverage":"Stage completion periods · * partial fixture coverage")+'</text></svg></div>';
+}
+function aggregatePaceChart(rows){
+ const parsed=rows.map(r=>({...r,label:String(r.label).replace(/\*$/,""),partial:r.days<r.calendarDays||!!r.partial,ratio:r.audio>0?r.effort/r.audio:null,timed:r.timed,completed:r.approvedCount}));
+ return '<article class="monthly-card monthly-country" id="aggregate-pace"><h3>End-to-end workflow pace</h3><p class="monthly-sub">All active person-minutes across fully timed approved clips, divided by unique audio minutes. Target 1:4 = 240 min per source audio hour (dashed amber line). Selected project, countries, team and difficulty; role filters do not narrow this full-workflow cohort. Not actual worker records.</p>'+trendChart(parsed,false,FULL_TREND)+'</article>';
 }
 function individualTrendContent(){
- const scenario=personActivity.trendMode==="scenario",rows=scenario?scenarioTrendData(personActivity.trendGrain):individualTrendData(personActivity.trendRole,personActivity.trendGrain);
+ const role=personActivity.trendRole,full=role===FULL_TREND,target=trendTarget(role),scenario=personActivity.trendMode==="scenario",rows=scenario?scenarioTrendData(personActivity.trendGrain,role):individualTrendData(role,personActivity.trendGrain);
  const actual=rows.filter(r=>r.ratio!==null),first=actual[0],last=actual.at(-1);
- let change=actual.length<2?"Not enough measured periods to calculate a change.":(trendRatio(first.ratio)+' → '+trendRatio(last.ratio)+' · '+first.label+' to '+last.label+' · '+(100*Math.abs(last.ratio-first.ratio)/first.ratio).toFixed(1)+'% '+(last.ratio<first.ratio?"lower":last.ratio>first.ratio?"higher":"unchanged")+' active time per audio hour.');
+ let change=actual.length<2?"Not enough measured periods to calculate a change.":(trendValue(first.ratio,full)+' → '+trendValue(last.ratio,full)+' · '+first.label+' to '+last.label+' · '+(100*Math.abs(last.ratio-first.ratio)/first.ratio).toFixed(1)+'% '+(last.ratio<first.ratio?"lower":last.ratio>first.ratio?"higher":"unchanged")+' active time per audio hour.');
  if(scenario)change="Generic example only — not this person: "+change+" These values are not this contributor’s records.";
- const rowsHTML=rows.map(r=>'<tr><td>'+esc(r.label)+(r.partial?"*":"")+'</td><td>'+(r.ratio===null?"—":esc(trendRatio(r.ratio)))+'</td><td>'+(scenario?"Not measured":r.timed+' / '+r.completed)+'</td><td>'+(r.active===null?"—":r.active+' min')+'</td><td>'+(r.audio===null?"—":r.audio+' min')+'</td></tr>').join("");
- const sample=!scenario&&actual.some(r=>r.timed<5||r.audio<120)?" One or more measured periods has a small sample (fewer than 5 timed tasks or 2 audio hours).":"";
- return '<div class="'+(scenario?"trend-demo":"")+'"><div class="trend-change">'+esc(change)+'</div>'+trendChart(rows,scenario)+'<p class="trend-note">'+(scenario?'Illustrative scenario · amber line · example values are not linked to contributor history; no task or timing evidence and no effect on real totals.':'Recorded fictional task fixture · blue line · gaps/— mean no eligible measured work, not zero. Fictional contributor history covers Jan 2025–29 Dec 2026. Older demo records are generated, not measured employee data. * marks a partial calendar period. Scroll horizontally for all periods. Chart positions and calculations use exact eligible active/audio minutes; labels display whole numbers (&lt;1 means less than 1 active hour per audio hour).'+sample)+'</p><details class="trend-exact"><summary>Exact period coverage and calculation inputs</summary><div class="table-wrap"><table><thead><tr><th>Period</th><th>Ratio</th><th>Timed / completed</th><th>Active minutes</th><th>Source audio minutes</th></tr></thead><tbody>'+rowsHTML+'</tbody></table></div></details></div>';
+ const rowsHTML=rows.map(r=>'<tr><td>'+esc(r.label)+(r.partial?"*":"")+'</td><td>'+(r.ratio===null?"—":esc(trendValue(r.ratio,full)))+'</td><td>'+(scenario?"Not measured":r.timed+' / '+r.completed)+'</td><td>'+(r.active===null?"—":r.active+' min')+'</td><td>'+(r.audio===null?"—":r.audio+' min')+'</td></tr>').join("");
+ const sample=!scenario&&actual.some(r=>r.timed<5||r.audio<120)?" One or more measured periods has a small sample (fewer than 5 timed "+(full?"clips":"tasks")+" or 2 audio hours).":"";
+ return '<div class="'+(scenario?"trend-demo":"")+'"><div class="trend-change">'+esc(change)+'</div><p class="trend-note"><b>'+(full?'End-to-end full-team labor · target 1:4 (240 min/audio h)':target===null?'Role-only pace · no per-vote standard; conditional tie reserve belongs to full-workflow budget':'Role-only pace · proposed target '+Math.round(target)+' min/audio h')+'</b>'+(target===null?'':' · dashed amber target line')+'</p>'+trendChart(rows,scenario,role)+'<p class="trend-note">'+(scenario?'Illustrative scenario · amber line · example values are not linked to contributor history; no task or timing evidence and no effect on real totals.':'Recorded fictional task fixture · blue line · gaps/— mean no eligible measured work, not zero. Fictional contributor history covers Jan 2025–29 Dec 2026. Older demo records are generated, not measured employee data. * marks a partial calendar period. Scroll horizontally for all periods. Chart positions and calculations use exact eligible active/audio minutes; labels show whole minutes per source hour; the 1:4 full-workflow target is 240 minutes. Times retain exact underlying minutes.'+sample)+'</p><details class="trend-exact"><summary>Exact period coverage and calculation inputs</summary><div class="table-wrap"><table><thead><tr><th>Period</th><th>Minutes / audio h</th><th>Timed / completed</th><th>Active minutes</th><th>Source audio minutes</th></tr></thead><tbody>'+rowsHTML+'</tbody></table></div></details></div>';
 }
 function individualTrendPanel(p){
  const roles=trendRoles(p);if(!roles.length)return "";
- if(!roles.includes(personActivity.trendRole))personActivity.trendRole=roles.includes("Annotation")?"Annotation":roles[0];
+ if(personActivity.trendRole!==FULL_TREND&&!roles.includes(personActivity.trendRole))personActivity.trendRole=FULL_TREND;
  const options=(values,selected)=>values.map(([value,label])=>'<option value="'+value+'" '+(selected===value?"selected":"")+'>'+label+'</option>').join("");
- return '<section class="individual-trend" aria-labelledby="individual-trend-title"><h3 id="individual-trend-title" tabindex="-1">Individual pace over time</h3><p class="trend-note">Completed stage tasks only · same contributor, role and '+esc(state.difficulty==="all"?"all difficulties":state.difficulty)+' scope. All recorded dates, independent of the task-list window. Lower time per audio hour does not establish higher quality.</p><div class="trend-controls"><label>Workflow role<select id="trend-role">'+options(roles.map(r=>[r,stageLabel(r)]),personActivity.trendRole)+'</select></label><label>Time grouping<select id="trend-grain">'+options([["day","Daily"],["week","Weekly"],["month","Monthly"],["year","Yearly"]],personActivity.trendGrain)+'</select></label><label>Data basis<select id="trend-mode">'+options([["recorded","Recorded demo data"],["scenario","Generic example only — not this person"]],personActivity.trendMode)+'</select></label></div><div id="trend-result" aria-live="polite">'+individualTrendContent()+'</div><p class="trend-note">Keep difficulty and role comparable; task mix, handoffs and quality affect pace. Untimed task records and excluded manager decisions are never added to either side. Tie-break timing began 29 Dec 2026; no historical backfill. Active time is an interaction estimate, not payroll.</p></section>';
+ return '<section class="individual-trend" aria-labelledby="individual-trend-title"><h3 id="individual-trend-title" tabindex="-1">Workflow & individual pace over time</h3><p class="trend-note">End-to-end = full-team effort across fully timed approved clips this person worked on, not their individual labor. Choose a role for their own completed tasks. Same contributor and '+esc(state.difficulty==="all"?"all difficulties":state.difficulty)+' scope. All recorded dates, independent of the task-list window. Lower time per audio hour does not establish higher quality.</p><div class="trend-controls"><label>Pace view<select id="trend-role">'+options([[FULL_TREND,"End-to-end (team)"],...roles.map(r=>[r,r==="Annotation"?"Correction only":stageLabel(r)])],personActivity.trendRole)+'</select></label><label>Time grouping<select id="trend-grain">'+options([["day","Daily"],["week","Weekly"],["month","Monthly"],["year","Yearly"]],personActivity.trendGrain)+'</select></label><label>Data basis<select id="trend-mode">'+options([["recorded","Recorded demo data"],["scenario","Generic example only — not this person"]],personActivity.trendMode)+'</select></label></div><div id="trend-result" aria-live="polite">'+individualTrendContent()+'</div><p class="trend-note">Keep difficulty and role comparable; task mix, handoffs and quality affect pace. Untimed task records and excluded manager decisions are never added to either side. Tie-break timing began 29 Dec 2026; no historical backfill. Active time is an interaction estimate, not payroll.</p></section>';
 }
 document.addEventListener("change",e=>{const fields={"trend-role":"trendRole","trend-grain":"trendGrain","trend-mode":"trendMode"};if(fields[e.target.id]){personActivity[fields[e.target.id]]=e.target.value;if(el("trend-result"))el("trend-result").innerHTML=individualTrendContent()}});
 
@@ -1153,7 +1192,7 @@ document.addEventListener("change",e=>{const fields={"activity-period":"period",
 
 function openPerson(id,trigger,preserveActivity=false){
  const p=activityPerson(id);if(!p)return;
- if(!preserveActivity||personActivity.id!==id){const entryRole=trigger?.matches?.(".person-time-link")?(state.role==="all"?paceStage:state.role):null;personActivity={id,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:trendRoles(p).includes(entryRole)?entryRole:null,trendGrain:"month",trendMode:"recorded"};}
+ if(!preserveActivity||personActivity.id!==id){const entryRole=trigger?.matches?.(".person-time-link")?(state.role==="all"?paceStage:state.role):null;personActivity={id,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:FULL_TREND,trendGrain:"month",trendMode:"recorded"};}
  const f=filtered(),r=personRow(p,f),max=Math.max(1,...STAGES.map(s=>r.roles[s].minutes));
  const stageRow=STAGES.map(s=>{const a=r.roles[s];return '<div class="detail-stage"><span>'+ABB[s]+'</span><div><div class="stage-track"><span class="stage-bar" style="width:'+100*a.minutes/max+'%;background:'+COL[s]+'"></span></div><span class="meta">'+a.count+' completed · median elapsed '+fmtElapsed(a.elapsed)+(a.missing?' · '+a.missing+' untracked':'')+'</span></div><b>'+(a.known?fmtTime(a.minutes):"—")+'</b></div>'}).join("");
  const A=annotatedFor(p,f.clips),qa=qaFor(p,f.clips);
@@ -1167,9 +1206,9 @@ function openClip(taskId,trigger){
  const info=vote?'<div class="alertbox"><b>'+dayStr(vote.doneDay)+' · '+(vote.managerDecision?"Manager Decide · excluded":vote.vote?"Vote: "+vote.vote.label:"Historical vote · no time backfill")+'</b>'+(vote.vote?'<p>Listened to '+vote.vote.listened+' · saved with this fictional vote.</p><p>22 min interaction window − 4 min without input = 18 min active. Listening duration is separate.</p>':'')+'</div>':"";
  openDrawer("Clip workflow detail",info+(c.qaEvents?'<h3>QA history · '+c.id+'</h3>'+c.qaEvents.map(ev=>'<p>'+dayStr(ev.day)+' · '+ev.label+'</p>').join("")+(c.returned?"<p>Rework effort is included in annotator correction. Separate rework minutes unavailable.</p>":""):"")+'<div class="drawer-person"><span class="avatar">CL</span><div><h2>'+t.clip+'</h2><p>'+teams[c.team]+' · '+c.minutes+' minutes · '+c.difficulty+'</p></div></div><div class="alertbox"><b>'+stageLabel(t.stage)+' · '+t.state+'</b><p>'+esc(t.reason||"No explicit issue reported.")+'</p></div><div class="drawer-metrics"><div class="mini"><p>Stage age</p><b>'+age(t)+'d</b><small>since assignment</small></div><div class="mini"><p>Tracked time</p><b>'+fmtTime(t.active)+'</b><small>active estimate</small></div><div class="mini"><p>Elapsed</p><b>'+fmtElapsed(t.elapsed)+'</b></div></div><div class="detail-section"><h3>Stage history / assignments</h3><div class="detail-table table-wrap"><table><thead><tr><th>Stage</th><th>Person</th><th>Status</th><th>Active</th></tr></thead><tbody>'+timeline+'</tbody></table></div></div><div class="detail-section"><h3>Recommended review</h3><p>'+(t.state==="Blocked"?"Confirm the reported issue, preserve the person’s current assignment, and escalate with clip and reproduction details.":t.state==="Stalled"?"Contact the assignee, check whether they can resume, and use manager re-offer or reassignment only if appropriate.":"Check stage readiness and assign an eligible person if needed.")+'</p><p style="margin-top:8px">In the live system, authorized managers could navigate to Recordings for the official assignment and issue actions. No production action is performed here.</p></div>',trigger);
 }
-function openDefinitions(trigger){openDrawer("Metric definitions",'<dl class="definition-list"><div><dt>Corrected / approved audio</dt><dd>Sum each completed clip’s duration once for the selected team, difficulty and completion date; approval completes the full audio annotation process; correction is the initial step. Two checkers do not create twice the delivered audio.</dd></div><div><dt>Tracked work by role</dt><dd>Sum recorded active minutes linked to task/role and person, excluding gaps longer than 3 minutes. Includes accrued time on current work whose latest activity is inside the selected period. This is an estimate, not attendance, payroll or proof of productivity.</dd></div><div><dt>Tie-break coverage</dt><dd>'+tieRule+' A dash is unmeasured or not applicable, not automatically zero. Demonstration records mirror this boundary.</dd></div><div><dt>Elapsed versus pace</dt><dd>Elapsed is time since stage assignment, including waiting or breaks. Annotator correction pace (minutes per 5 minutes of source audio) uses timed correction active minutes divided by the corresponding source audio minutes, multiplied by five. This is correction only; the 1:4 target covers the full workflow, not correction alone. Compare like difficulty and role.</dd></div><div><dt>QA first-pass rate</dt><dd>Number of corrected clips accepted on first QA review divided by reviewed clips attributed to that annotator, with review in the period. Sample of fewer than five is flagged; zero reviewed is unknown.</dd></div><div><dt>Open alerts / queue</dt><dd>Count outstanding blocked or stalled stage tasks as of the snapshot rather than the reporting window. A clip may have more than one emotion assignment; each is a separate task. Validate the reason before intervention.</dd></div><div><dt>Role and vendor access</dt><dd>Manager view can inspect both fictional teams; vendor lead sees only Team A in the simulation. Production authorization must be enforced server-side and mirrored in exports.</dd></div><div><dt>Demo data</dt><dd>All values are generated from the same fictional clip and task records. This is a design demonstration, not a live integration or evaluation of real colleagues.</dd></div></dl>',trigger)}
-function csvExport(f){let rows=rowsFor(f),head=["Project","Person","Team","Role scope","Correction active min","Correction completed","Emotion active min","Emotion completed","Tie-break active min","Tie-break completed","Tie-break completed without time","QA active min","QA completed","Tracked active min","Total completed","Unique corrected minutes","Passed at first decision","First QA decisions","Open tasks","Alerts","Data snapshot","Reporting period","Scope","Difficulty"];const unassigned=Object.keys(teams).filter(scopeTeam).map(team=>({team,tasks:f.queue.filter(t=>!t.person&&t.team===team)})).filter(x=>x.tasks.length);
- const subtotal=unassigned.map(x=>[project,"Unassigned (open only)",teams[x.team],state.role,...Array(14).fill(""),x.tasks.length,x.tasks.filter(risk).length,"DEMO 2026-12-29",state.range+" days",state.scope,state.difficulty]);
+function openDefinitions(trigger){openDrawer("Metric definitions",'<dl class="definition-list"><div><dt>Corrected / approved audio</dt><dd>Sum each completed clip’s duration once for the selected team, difficulty and completion date; approval completes the full audio annotation process; correction is the initial step. Two checkers do not create twice the delivered audio.</dd></div><div><dt>Tracked work by role</dt><dd>Sum recorded active minutes linked to task/role and person, excluding gaps longer than 3 minutes. Includes accrued time on current work whose latest activity is inside the selected period. This is an estimate, not attendance, payroll or proof of productivity.</dd></div><div><dt>Tie-break coverage</dt><dd>'+tieRule+' A dash is unmeasured or not applicable, not automatically zero. Demonstration records mirror this boundary.</dd></div><div><dt>Elapsed versus pace</dt><dd>Elapsed is time since stage assignment, including waiting or breaks. Annotator correction pace (minutes per 5 minutes of source audio) uses timed correction active minutes divided by the corresponding source audio minutes, multiplied by five. This is correction only; the 1:4 target covers the full workflow, not correction alone. Compare like difficulty and role.</dd></div><div><dt>QA first-pass rate</dt><dd>Number of corrected clips accepted on first QA decision divided by reviewed clips attributed to that annotator, with review in the period. Sample of fewer than five is flagged; zero reviewed is unknown.</dd></div><div><dt>Open alerts / queue</dt><dd>Count outstanding blocked or stalled stage tasks as of the snapshot rather than the reporting window. A clip may have more than one emotion assignment; each is a separate task. Validate the reason before intervention.</dd></div><div><dt>Role and vendor access</dt><dd>Manager view can inspect both fictional teams; vendor lead sees only Team A in the simulation. Production authorization must be enforced server-side and mirrored in exports.</dd></div><div><dt>Demo data</dt><dd>All values are generated from the same fictional clip and task records. This is a design demonstration, not a live integration or evaluation of real colleagues.</dd></div></dl>',trigger)}
+function csvExport(f){let rows=rowsFor(f),head=["Project","Person","Team","Role scope","Correction active min","Correction completed","Emotion active min","Emotion completed","Tie-break active min","Tie-break completed","Tie-break completed without time","Review active min","Review completed","QA active min","QA completed","Tracked active min","Total completed","Unique corrected minutes","Passed at first decision","First QA decisions","Open tasks","Alerts","Data snapshot","Reporting period","Scope","Difficulty"];const unassigned=Object.keys(teams).filter(scopeTeam).map(team=>({team,tasks:f.queue.filter(t=>!t.person&&t.team===team)})).filter(x=>x.tasks.length);
+ const subtotal=unassigned.map(x=>[project,"Unassigned (open only)",teams[x.team],state.role,...Array(16).fill(""),x.tasks.length,x.tasks.filter(risk).length,"DEMO 2026-12-29",state.range+" days",state.scope,state.difficulty]);
  head.push("Timed tie-break votes from 29 Dec 2026","Completed vote active min","Open tie-break active min","Time policy");
  const policy="No backfill | Manager Decide excluded | Click/key gaps over 3 min excluded | Not payroll";
  subtotal.forEach(row=>row.push("","","",policy));
