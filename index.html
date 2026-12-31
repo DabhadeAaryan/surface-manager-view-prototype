@@ -44,6 +44,19 @@
 @media(max-width:520px){.page{padding:11px 12px 22px}.workspace-strip .brand{font-size:13px}.workspace-label{padding-left:8px}.next-grid .next{align-items:flex-start;flex-direction:column;gap:4px}.header-row{gap:7px}.workspace-strip{gap:8px}}
 </style>
 <style>@media(max-width:520px){.month-picker .month-input:has(#period-selected),.month-picker .month-input:has(#period-compare){flex:1 1 100%;width:100%}.month-picker #period-selected,.month-picker #period-compare{width:100%;font-size:12px}}</style>
+<style>
+/* Aligned period comparison workbench: selected periods on rows, metrics on fixed columns. */
+.comparison-controls,.comparison-results{min-width:0;max-width:100%;background:white;border:1px solid #dce4f1;border-radius:11px;margin:0 0 12px}
+.comparison-controls{padding:15px 16px 0}.comparison-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:13px;flex-wrap:wrap;margin-bottom:13px}.comparison-toolbar h3,.comparison-results-head h3,.compare-chart-heading h3{font-size:15px;color:#233753}.comparison-toolbar p,.comparison-results-head p,.compare-chart-heading p{font-size:12px;color:#596b83;margin-top:3px}.comparison-presets{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.compare-preset{padding:6px 10px!important;font-size:12px!important;min-height:34px}
+.compare-year{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start;border-top:1px solid #e5ebf5;padding:9px 0}.compare-year-heading{color:#475a75;font-size:12px;align-self:center;font-variant-numeric:tabular-nums}.compare-options{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;min-width:0}.compare-options-dated,.compare-options-selected{grid-template-columns:repeat(auto-fit,minmax(105px,1fr));padding:6px 0 11px}.compare-choice{min-width:0;border:1px solid #dce4f1;background:#f8fafd;color:#40536f;padding:7px 6px;border-radius:7px;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;font-size:12px;font-weight:650;line-height:1.2;white-space:normal;overflow-wrap:anywhere}.compare-choice:hover{border-color:#91a7d8;background:#f2f5ff}.compare-choice.is-chosen{background:#fff4df;border-color:#d9ae61;color:#79510e}.compare-choice.is-reference{background:#e7eeff;border-color:#8ba5ef;color:#2347bd}.compare-mark{font-size:11px;flex:none;min-width:10px;text-align:center}.compare-add{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px}.compare-add label{font-weight:650;color:#40536f;font-size:12px}.compare-add select{max-width:100%;min-width:0;background:white;color:#243655;border:1px solid #cbd7e8;border-radius:6px;padding:8px 10px}
+.comparison-selection-status{display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap;background:#f5f8fd;border-top:1px solid #e3eaf5;border-radius:0 0 10px 10px;padding:10px 16px;margin:4px -16px 0;font-size:12px;color:#52647d}.comparison-selection-status strong{color:#263b61}.comparison-reference{display:flex;align-items:center;gap:6px;color:#304c95}.comparison-reference i,.compare-key i,.ref-band,.cmp-band{width:11px;height:11px;display:inline-block;border-radius:3px;background:#e5edff;border:1px solid #8ca6f4;flex:none}.comparison-selection-note{color:#62728a}
+.comparison-results{overflow:hidden}.comparison-results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 12px}.compare-key{display:flex;align-items:center;gap:5px;color:#52647d;font-size:11px}.comparison-tablewrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}.comparison-table{width:100%;min-width:780px;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}.comparison-table th,.comparison-table td{border-bottom:1px solid #e8edf5;padding:11px 12px;text-align:left;vertical-align:top;min-width:0;overflow-wrap:anywhere}.comparison-table thead th{background:#edf2fb;color:#40536f;font-size:12px;font-weight:650;border-top:1px solid #e1e8f4;white-space:normal}.comparison-table thead th:first-child{width:25%}.comparison-table thead th:not(:first-child){width:18.75%;text-align:right}.comparison-table tbody th{font-size:12px;font-weight:650;background:#fff;color:#263a5a}.comparison-table tbody td{text-align:right;background:#fff}.comparison-table tbody tr:nth-child(even):not(.compare-reference-row)>*{background:#f8fafd}.comparison-table .compare-reference-row>*{background:#eaf0ff}.comparison-period-name{display:flex;gap:5px;align-items:center;flex-wrap:wrap;line-height:1.35}.comparison-reference-tag{color:#2c53b2;background:#dbe6ff;border-radius:4px;font-size:10px;font-weight:650;padding:2px 5px;display:inline-block;margin:0 0 0 2px}.comparison-value{display:block;font-size:18px;line-height:1.2;font-weight:700;color:#243655;white-space:nowrap}.comparison-detail{display:block;color:#617087;font-size:11px;font-weight:400;margin-top:4px;line-height:1.35}.comparison-change{display:block;margin-top:5px;font-size:11px;font-weight:650;white-space:nowrap}.comparison-change span{font-weight:400;color:#6a7890}.compare-delta-up{color:#18754e}.compare-delta-down{color:#a94035}.compare-delta-muted{color:#617087}.comparison-caption{font-size:11px;color:#596b83;margin:0;padding:10px 16px;background:#f6f9fd}.comparison-swipe{display:none;color:#596b83;font-size:11px;font-weight:600;padding:0 16px 8px}
+.compare-chart-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:17px 0 8px}.comparison-band-key{font-size:11px;color:#52647d;display:flex;align-items:center;gap:11px;flex-wrap:wrap}.comparison-band-key span{display:flex;gap:4px;align-items:center}.cmp-band{background:#fff2d9;border-color:#d5a64e}.monthly-grid.comparison-full-width{grid-template-columns:minmax(0,1fr)}.comparison-history-svg{display:block;max-width:none!important;width:100%;height:auto;margin:6px 0!important}.comparison-chart-wrap{min-width:0;max-width:100%;overflow-x:auto}.compare-chart-scroll{display:block!important;font-size:11px;color:#52647d;margin:6px 0 0}
+.comparison-pilot-table{margin-top:12px;border-top:1px solid #e7edf6;padding-top:11px}.comparison-pilot-table h4{font-size:12px;color:#40536f;margin:0 0 7px}.comparison-country-table{min-width:570px}.comparison-country-table thead th:first-child{width:31%}.comparison-country-table thead th:not(:first-child){width:auto}.comparison-country-table .comparison-value{font-size:15px}.compare-timing-list{padding-left:18px;margin:7px 0}.compare-timing-list li{margin:3px 0}.monthly-tablewrap{max-width:100%;min-width:0;overscroll-behavior-x:contain}
+@media(max-width:1100px){.compare-options{grid-template-columns:repeat(6,minmax(0,1fr))}.compare-options-dated,.compare-options-selected{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}}
+@media(max-width:840px){.comparison-swipe{display:block}.comparison-table th:first-child{position:sticky;left:0;z-index:2;box-shadow:2px 0 3px #18223812}.comparison-table th:first-child{width:30%}.comparison-table thead th:not(:first-child){width:17.5%}.comparison-table tbody th{white-space:normal}.comparison-value{font-size:16px}}
+@media(max-width:520px){.comparison-controls{padding:11px 10px 0}.comparison-toolbar{gap:9px}.comparison-toolbar p,.comparison-results-head p{font-size:11px}.compare-year{grid-template-columns:1fr;gap:4px;padding:7px 0}.compare-year-heading{font-size:11px}.compare-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.compare-options-dated,.compare-options-selected{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-choice{padding:7px 6px;min-height:40px;font-size:11px}.comparison-selection-status{margin:4px -10px 0;padding:9px 10px;gap:6px 12px;font-size:11px}.comparison-selection-note{flex-basis:100%}.comparison-results-head{padding:10px}.comparison-swipe{padding:0 10px 7px}.comparison-caption{padding:8px 10px}.comparison-table{min-width:710px}.comparison-table thead th:first-child{width:152px}.comparison-table thead th:not(:first-child){width:139px}.comparison-table th,.comparison-table td{padding:9px}.comparison-country-table{min-width:560px}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -60,7 +73,7 @@
       <button data-view="health">Project health</button><button class="active" data-view="team" aria-pressed="true">Team performance</button><button data-view="workflow">Workflow map</button><button data-view="queue">Workflow queue</button><button data-view="analysis">Detailed analysis</button>
     </div>
   </div>
-  <div class="demo-banner"><span aria-hidden="true">ℹ</span><span><strong>Illustrative prototype.</strong> All names, clips and figures are fictional. Role permissions are simulated; nothing here connects to Surface production.</span></div>
+  <div class="demo-banner"><span aria-hidden="true">ℹ</span><span><strong>Illustrative prototype.</strong> All names, clips and figures are fictional. Two years of synthetic history are included; recent sample and current workflow are separate. Role permissions are simulated; nothing here connects to Surface production.</span></div>
   <div class="tools"><details id="filters"><summary>Filters <span id="context"></span></summary><section class="filterbar" aria-label="Dashboard filters">
     <div class="filter date"><label for="range">Reporting period</label><select id="range"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option></select></div>
     <div class="filter scope"><label for="scope">View as (demo)</label><select id="scope"><option value="manager">Manager · all teams</option><option value="vendor">Vendor lead · Team A</option></select></div>
@@ -99,7 +112,14 @@ const factor=n=>[1,.75,.5,.75,3][options.indexOf(n)];
 const codes=["DEMO","CN","ID","BR"];
 const original=PEOPLE.slice();
 original.forEach(p=>p.project=pilots[0]);
-for(let j=1;j<4;j++)for(const p of original)PEOPLE.push({...p,id:codes[j]+p.id,name:codes[j]+" Contributor "+p.id.slice(1),project:pilots[j]});
+// Invented demonstration names, not imported employee identities.
+const DEMO_NAMES=[
+ null,
+ ["Lin Yuxin","Zhao Zimo","Luo Xiaoyue","Chen Haoran","Sun Jingyi","Gao Wenbo","Xu Ruiqi","Qin Liyun","Zhou Yifan","Tang Xinyi","He Mingxuan","Fang Shuyu","Wu Zhehan","Song Meilin"],
+ ["Ayu Prameswari","Rizky Mahendra","Nadira Kusuma","Dimas Wicaksono","Rani Puspitasari","Fajar Adinata","Intan Maharani","Putri Lestari","Arif Wibowo","Sinta Anggraini","Bayu Nugroho","Dewi Kartika","Reza Saputra","Melati Sari"],
+ ["Mariana Ribeiro","Lucas Almeida","Isabela Carvalho","Gabriel Moreira","Beatriz Nascimento","Rafael Teixeira","Camila Azevedo","Julia Martins","Pedro Oliveira","Larissa Costa","Mateus Ferreira","Ana Luiza Rocha","Bruno Cardoso","Sofia Mendes"]
+];
+for(let j=1;j<4;j++)for(const [idx,p] of original.entries())PEOPLE.push({...p,id:codes[j]+p.id,name:DEMO_NAMES[j][idx],project:pilots[j]});
 let generating=0;
 const PEOPLE_MAP=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
 const teams={A:"Team A",B:"Team B"};
@@ -176,7 +196,60 @@ for(const t of tasks.filter(t=>t.stage==="Tie-break"&&t.state==="Done"&&t.doneDa
  t.active=t.inputMinutes.slice(1).reduce((m,x,i)=>m+(x-t.inputMinutes[i]>3?0:x-t.inputMinutes[i]),0);
  t.vote={listened:"00:00–08:00, 10:00–16:00",label:"Neutral"};
 }
-const CLIP=Object.fromEntries(clips.map(c=>[c.id,c]));
+// Two-year history is explicitly synthetic, generated at the individual clip/task level.
+ // Keep the existing 396-clip current-pipeline sample separate so recent KPIs, queues and PDF exports do not silently change.
+const HIST_EPOCH=Date.UTC(2026,11,29),DAY_MS=86400000;
+const histDay=(y,m,d)=>Math.round((Date.UTC(y,m,d)-HIST_EPOCH)/DAY_MS);
+const HIST_START=histDay(2025,0,1);
+const HISTORY_CLIPS=[],HISTORY_TASKS=[];
+let histSeed=198205;
+function histRand(){histSeed=(histSeed*1664525+1013904223)>>>0;return histSeed/4294967296}
+const histRI=(a,b)=>a+Math.floor(histRand()*(b-a+1));
+for(let mi=0;mi<23;mi++){
+ const yr=2025+Math.floor(mi/12),mo=mi%12,first=histDay(yr,mo,1),last=Math.min(histDay(yr,mo+1,1)-1,-30),days=last-first+1;
+ for(let pi=0;pi<pilots.length;pi++)for(const team of ["A","B"]){
+  const name=pilots[pi],roster=PEOPLE.filter(p=>p.project===name&&p.team===team),assigned=new Map();
+  const eligible=(role,exclude=[])=>roster.filter(p=>p.roles.includes(role)&&!exclude.includes(p.id));
+  const choose=(role,exclude=[])=>{
+   const candidates=eligible(role,exclude);if(!candidates.length)throw Error("No eligible fictional contributor for "+role);
+   let min=Infinity;for(const p of candidates)min=Math.min(min,assigned.get(p.id+"|"+role)||0);
+   const balanced=candidates.filter(p=>(assigned.get(p.id+"|"+role)||0)===min),p=balanced[histRI(0,balanced.length-1)],key=p.id+"|"+role;
+   assigned.set(key,min+1);return p;
+  };
+  // Fictional workload grows gradually, includes modest seasonality, and varies by pilot/team.
+  const goal=days*(team==="A"?60:30)*[1,.75,.5,.75][pi],
+   attainment=Math.min(.94,.41+mi*.017+[.03,-.04,.005,-.015][pi]+(team==="A"?.022:-.018)+.04*Math.sin((mi+pi)*1.8)),
+   count=Math.max(team==="A"?16:12,Math.round(goal*attainment/24));
+  const periodKey=String(yr).slice(-2)+String(mo+1).padStart(2,"0");
+  for(let n=0;n<count;n++){
+    const ap=choose("Annotation"),e1=choose("Emotion check",[ap.id]),e2=choose("Emotion check",[ap.id,e1.id]);
+    const dispute=n%3===0,eligibleTie=eligible("Tie-break",[e1.id,e2.id]),preferTie=eligibleTie.some(p=>p.id!==ap.id);
+    const tieP=dispute?choose("Tie-break",preferTie?[e1.id,e2.id,ap.id]:[e1.id,e2.id]):null;
+    const qaP=choose("QA review",[ap.id,e1.id,e2.id,tieP?.id].filter(Boolean));
+    const id=codes[pi]+"-H"+periodKey+"-"+team+String(n+1).padStart(3,"0");
+    const minutes=histRI(15,34),difficulty=["Medium","Medium","Easy","Medium","Hard"][(n+mi+pi)%5],returned=histRand()>(.73+mi*.006+[.02,-.015,0,.01][pi]);
+    const end=Math.min(last,first+Math.floor((n+histRand())*days/count)),firstDecision=Math.max(first,end-(returned?1:0)),tieDay=Math.max(first,firstDecision-1),emotionDay=Math.max(first,tieDay-(dispute?1:0)),annDay=Math.max(first,emotionDay-1);
+    const c={project:name,id,team,difficulty,minutes,tasks:[],status:"approved",approvedDay:end,annotatedDay:annDay,annotationPerson:ap.id,firstPass:!returned,firstDecisionDay:firstDecision,knownWords:minutes*135,correctWords:Math.round(minutes*135*(returned?.963:.986)),knownSpeakers:minutes*3,correctSpeakers:Math.round(minutes*3*(returned?.94:.985)),knownEmotion:minutes*5,agreeEmotion:Math.round(minutes*5*(dispute?.90:.98)),returned,syntheticHistory:true};
+    function addHistoryTask(role,p,day){
+      const assignedDay=Math.max(first,day-histRI(0,2)),difficultyFactor={Easy:.85,Medium:1,Hard:1.25}[difficulty],personFactor=.90+(Number(p.id.slice(-2))%7)*.035;
+      const stageBase={Annotation:4.80-mi*.042,"Emotion check":1.95-mi*.012,"Tie-break":1,"QA review":1.24-mi*.008}[role],
+       active=role==="Tie-break"?null:Math.max(1,Math.round(minutes*stageBase*[1,.82,.65,.74][pi]*difficultyFactor*personFactor*(.87+histRand()*.26)));
+      // Historical tie-break task occurrences are available, active timing remains unavailable before Dec 29 (no backfill).
+      const t={id:id+"-"+role.replaceAll(" ","_")+"-"+c.tasks.length,clip:id,team,difficulty,stage:role,person:p.id,state:"Done",doneDay:day,assignedDay,logDay:day,active,elapsed:Math.max(1,(day-assignedDay)*1440+(active??0)+histRI(30,180)),minutes,reason:"",firstPass:role==="QA review"?!returned:null,managerDecision:false,note:role==="Annotation"&&returned?"Includes a corrected resubmission":"",syntheticHistory:true};c.tasks.push(t);HISTORY_TASKS.push(t);
+    }
+    addHistoryTask("Annotation",ap,annDay);addHistoryTask("Emotion check",e1,emotionDay);addHistoryTask("Emotion check",e2,emotionDay);
+    if(tieP)addHistoryTask("Tie-break",tieP,tieDay);
+    addHistoryTask("QA review",qaP,end);
+    c.qaEvents=[{day:Math.min(c.tasks.at(-1).assignedDay,firstDecision),label:"QA assigned"},...(returned?[{day:firstDecision,label:"First review returned"},{day:end,label:"Correction resubmitted"}]:[]),{day:end,label:returned?"Approved after correction":"Approved on first review"}];
+    HISTORY_CLIPS.push(c);
+  }
+ }
+}
+const ALL_DATED_CLIPS=[...HISTORY_CLIPS,...clips],ALL_DATED_TASKS=[...HISTORY_TASKS,...tasks];
+const CLIP=Object.fromEntries(ALL_DATED_CLIPS.map(c=>[c.id,c]));
+const TASK_BY_ID=Object.fromEntries(ALL_DATED_TASKS.map(t=>[t.id,t]));
+const TASKS_BY_PERSON=Object.fromEntries(PEOPLE.map(p=>[p.id,[]]));
+for(const t of ALL_DATED_TASKS)if(TASKS_BY_PERSON[t.person])TASKS_BY_PERSON[t.person].push(t);
 const fmtTime=min=>min==null?"—":min>=60?Math.floor(min/60)+"h "+String(Math.round(min%60)).padStart(2,"0")+"m":Math.round(min)+"m";
 const fmtH=min=>(min/60).toFixed(1)+" h";
 const fmtPct=(n,d)=>d?((n/d)*100).toFixed(1)+"%":"—";
@@ -248,143 +321,183 @@ function portfolio(){
  })
 }
 const hh=m=>(m/60).toFixed(2)+" h";
-// Calendar-month illustration: prior months are generated scenario aggregates, NOT historical clip records.
-// December uses the existing fixture, including only outcomes dated 1–29 December.
-const MONTHS=[{label:"Jun",days:30},{label:"Jul",days:31},{label:"Aug",days:31},{label:"Sep",days:30},{label:"Oct",days:31},{label:"Nov",days:30},{label:"Dec*",days:29}];
+// Jan 2025–Dec 2026: 24 calendar months derived from fictional dated clip records.
+const MONTHS=Array.from({length:24},(_,i)=>{
+ const year=2025+Math.floor(i/12),month=i%12+1,start=histDay(year,month-1,1),naturalEnd=histDay(year,month,1)-1,end=Math.min(naturalEnd,0),days=end-start+1;
+ const name=new Date(Date.UTC(year,month-1,1)).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"});
+ return {year,month,label:name+" "+String(year).slice(-2)+(end<naturalEnd?"*":""),start,end,days,calendarDays:naturalEnd-start+1,partial:end<naturalEnd};
+});
 function monthGoal(name,team,days){return days*(team==="A"?60:30)*factor(name)}
 function monthlyScope(){return{projects:state.scope==="vendor"?[pilots[0]]:project===globalName?comparisonPilots():[project],teams:state.scope==="vendor"?["A"]:state.team==="all"?["A","B"]:[state.team]}}
-function monthlyData(override){
+const dateMetrics=["output","n","pass","approvedCount","timed","audio","effort"];
+const completeApproval=c=>c.minutes>0&&c.tasks.every(t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0)&&["Annotation","QA review"].every(stage=>c.tasks.some(t=>t.stage===stage))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2;
+const DATED_CACHE=new Map();
+function periodAggregate(windows,override){
  const {projects:ps,teams:ts}=override||monthlyScope(),all=state.difficulty==="all";
- const scoped=clips.filter(c=>ps.includes(c.project)&&ts.includes(c.team)&&(all||c.difficulty===state.difficulty));
- const decIn=d=>d!==null&&d>=-28&&d<=0;
- const approved=scoped.filter(c=>decIn(c.approvedDay)),decisions=scoped.filter(c=>decIn(c.firstDecisionDay));
- const complete=approved.filter(c=>c.minutes>0&&c.tasks.every(t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0)&&["Annotation","QA review"].every(stage=>c.tasks.some(t=>t.stage===stage))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2);
- return MONTHS.map((m,i)=>{
-   let goal=all?sum(ps,n=>sum(ts,t=>monthGoal(n,t,m.days))):null;
-   if(i===MONTHS.length-1)return{...m,source:"December fixture · partial",goal,output:sum(approved,c=>c.minutes),n:decisions.length,pass:decisions.filter(c=>c.firstPass).length,timed:complete.length,approvedCount:approved.length,audio:sum(complete,c=>c.minutes),effort:sum(complete,c=>sum(c.tasks,t=>t.active))};
-   if(!all)return{...m,source:"Not available for difficulty filter",goal:null,output:null,n:0,pass:0};
-   // Synthetic monthly scenario: deterministic attainment and first-review ratios by pilot/team;
-   // never invent actual past events, clips, paid effort, or historic vote time.
-   let output=0,n=0,pass=0;
-   ps.forEach(name=>ts.forEach(t=>{
-     const p=pilots.indexOf(name),teamIndex=t==="A"?0:1,g=monthGoal(name,t,m.days);
-     const attainment=[.36,.44,.54,.61,.67,.72][i]+[.04,-.05,.01,-.02][p]+(teamIndex===0?.025:-.025)+((i+p+teamIndex+2)%3-1)*.025;
-     const o=Math.round(g*attainment);
-     const reviewed=Math.max(1,Math.round(o/27));
-     const yieldRate=[.70,.73,.76,.79,.82,.85][i]+[.015,-.025,.005,.02][p]+(teamIndex===0?.012:-.012);
-     output+=o;n+=reviewed;pass+=Math.min(reviewed,Math.max(0,Math.round(reviewed*yieldRate)));
-   }));
-   return{...m,source:"Illustrative scenario",goal,output,n,pass};
+ const key=ps.join("|")+";"+ts.join("|")+";"+state.difficulty;
+ let daily=DATED_CACHE.get(key);
+ if(!daily){
+   daily=Array.from({length:1-HIST_START},()=>Object.fromEntries(dateMetrics.map(k=>[k,0])));
+   const row=d=>d===null||d<HIST_START||d>0?null:daily[d-HIST_START];
+   for(const c of ALL_DATED_CLIPS){
+     if(!ps.includes(c.project)||!ts.includes(c.team)||(!all&&c.difficulty!==state.difficulty))continue;
+     const a=row(c.approvedDay);if(a){a.output+=c.minutes;a.approvedCount++;if(completeApproval(c)){a.timed++;a.audio+=c.minutes;a.effort+=c.tasks.reduce((s,t)=>s+t.active,0)}}
+     const d=row(c.firstDecisionDay);if(d){d.n++;if(c.firstPass)d.pass++}
+   }
+   // Keep only a small number of recently used scopes, avoiding large memory growth.
+   if(DATED_CACHE.size>=24)DATED_CACHE.delete(DATED_CACHE.keys().next().value);DATED_CACHE.set(key,daily);
+ }
+ return windows.map(w=>{
+   const days=w.end-w.start+1,metrics=Object.fromEntries(dateMetrics.map(k=>[k,0]));
+   for(let d=w.start;d<=w.end;d++){const v=daily[d-HIST_START];if(v)for(const k of dateMetrics)metrics[k]+=v[k]}
+   return {...w,days,source:w.end<-28?"Synthetic dated records":w.start>=-28?"December demo fixture":"Synthetic records + December fixture",goal:all?sum(ps,n=>sum(ts,t=>monthGoal(n,t,days))):null,...metrics};
  });
 }
+function monthlyData(override){return periodAggregate(MONTHS,override)}
 const mH=n=>n===null?"—":(n/60).toFixed(1)+" h";
-let selectedMonth=MONTHS.length-1,compareMonth=null;
-const monthName=i=>["June","July","August","September","October","November","December"][i]+" 2026"+(i===MONTHS.length-1?"*":"");
+let monthlyChoices=[MONTHS.length-1];
+const monthName=i=>{const m=MONTHS[i];return m?new Date(Date.UTC(m.year,m.month-1,1)).toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"})+(m.partial?"*":""):""};
+function comparisonIndexes(rows,mode){
+  const current=mode==="monthly"?monthlyChoices:periodSelections[mode];
+  const filtered=(current||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<rows.length);
+  const ordered=[...new Set(filtered)].sort((a,b)=>a-b);
+  return ordered.length?ordered:[Math.max(0,rows.length-1)];
+}
+function monthShort(i,withYear=false){
+  const name=monthName(i),year=(name.match(/\b20\d{2}\b/)||[""])[0],short=name.slice(0,3),partial=name.endsWith("*")?"*":"";
+  return short+(withYear&&year?" ’"+year.slice(2):"")+partial;
+}
+function comparisonLabel(rows,i,mode,short=false){
+  if(mode==="monthly")return short?monthShort(i):monthName(i);
+  if(short)return rows[i].label||String(i+1);
+  return periodLong(rows[i]);
+}
+function comparisonChoice(rows,i,mode,chosen){
+  const active=chosen.includes(i),isBase=i===chosen[0],label=comparisonLabel(rows,i,mode,true);
+  return `<button type="button" id="compare-option-${i}" class="compare-choice${active?" is-chosen":""}${isBase?" is-reference":""}" aria-pressed="${active}" aria-label="${esc(comparisonLabel(rows,i,mode))}${isBase?", reference period":""}" title="${esc(comparisonLabel(rows,i,mode))}" data-compare-index="${i}"><span class="compare-choice-label">${esc(label)}</span><span class="compare-mark" aria-hidden="true">${active?"✓":""}</span></button>`;
+}
+function comparisonControls(rows,mode){
+  const idxs=comparisonIndexes(rows,mode),monthly=mode==="monthly",unit=monthly?"month":"period",num=rows.length,baseline=comparisonLabel(rows,idxs[0],mode),presetList=monthly?[["latest","Latest only"],["last3","Last 3"],["last6","Last 6"],["all","All "+num]]:mode==="daily"?[["latest","Latest day"],["last7","Last 7"],["last30","Last 30"]]:mode==="weekly"?[["latest","Latest week"],["last4","Last 4"],["last12","Last 12"]]:[["latest","Latest year"],["all","All "+num]];
+  let options="";
+  if(monthly){
+    const years=[...new Set(rows.map((_,i)=>(monthName(i).match(/\b20\d{2}\b/)||["Calendar months"])[0]))];
+    options=years.map(year=>`<div class="compare-year"><strong class="compare-year-heading">${year}</strong><div class="compare-options">${rows.map((_,i)=>(monthName(i).match(/\b20\d{2}\b/)||["Calendar months"])[0]===year?comparisonChoice(rows,i,mode,idxs):"").join("")}</div></div>`).join("");
+  }else if(num>31){
+    options=`<div class="compare-add"><label for="compare-add">Add another ${mode==="daily"?"day":"week"}</label><select id="compare-add"><option value="">Choose a ${unit}…</option>${rows.map((_,i)=>`<option ${idxs.includes(i)?"disabled":""} value="${i}">${esc(comparisonLabel(rows,i,mode))}</option>`).join("")}</select></div><div class="compare-options compare-options-selected">${idxs.map(i=>comparisonChoice(rows,i,mode,idxs)).join("")}</div>`;
+  }else options=`<div class="compare-options compare-options-dated">${rows.map((_,i)=>comparisonChoice(rows,i,mode,idxs)).join("")}</div>`;
+  return `<section class="comparison-controls" aria-label="Choose comparison ${unit}s"><div class="comparison-toolbar"><div><h3>${monthly?"Compare calendar months":"Compare "+mode+" periods"}</h3><p>Select any ${unit}s, consecutive or not. The earliest selected ${unit} is the reference.</p></div><div class="comparison-presets" role="group" aria-label="Quick selection">${presetList.map(([id,label])=>`<button type="button" class="btn compare-preset" id="compare-preset-${id}" data-compare-preset="${id}">${label}</button>`).join("")}</div></div>${options}<div class="comparison-selection-status" aria-live="polite"><span><strong>${idxs.length}</strong> ${unit}${idxs.length===1?"":"s"} selected</span><span class="comparison-reference"><i aria-hidden="true"></i><span>Reference: <strong>${esc(baseline)}</strong></span></span><span class="comparison-selection-note">${idxs.length===1?"Select another "+unit+" to see change.":"All changes below are relative to this reference."}</span></div></section>`;
+}
+function comparisonMatrix(rows,mode){
+  const selected=comparisonIndexes(rows,mode),base=rows[selected[0]],rate=r=>r.n?100*r.pass/r.n:null,attain=r=>r.goal>0&&r.output!==null?100*r.output/r.goal:null,pace=r=>r.output===null?null:r.output/(60*r.days);
+  const formatPct=v=>v===null?"—":v.toFixed(1)+"%",formatPace=v=>v===null?"—":v.toFixed(2)+" h/day";
+  const metrics=[
+    {label:"Approved audio",value:r=>r.output===null?null:r.output/60,format:v=>v===null?"—":v.toFixed(1)+" h",detail:r=>r.approvedCount==null?"Unique approved":r.approvedCount+" approved clips",unit:" h",digits:1},
+    {label:"Approval pace",value:pace,format:formatPace,detail:r=>r.days+" covered days",unit:" h/day",digits:2},
+    {label:"Goal attainment",value:attain,format:formatPct,detail:r=>r.goal===null?"Goal unavailable":"Goal "+mH(r.goal),unit:" pp",digits:1},
+    {label:"First review pass",value:rate,format:formatPct,detail:r=>r.n?r.pass+" / "+r.n+" first decisions":"No review sample",unit:" pp",digits:1}
+  ];
+  const delta=(v,b,u,d)=>{
+    if(v===null||b===null||!Number.isFinite(v)||!Number.isFinite(b))return {text:"—",klass:"compare-delta-muted"};
+    const n=Number((v-b).toFixed(d));
+    return {text:(n>0?"+":"")+n.toFixed(d)+u,klass:n>0?"compare-delta-up":n<0?"compare-delta-down":"compare-delta-muted"};
+  };
+  return `<section class="comparison-results" aria-label="Selected period comparison"><div class="comparison-results-head"><div><h3>Selected period comparison</h3><p>Chronological order · ${selected.length===1?"one period shown":"change vs "+esc(comparisonLabel(rows,selected[0],mode))}</p></div><span class="compare-key">Reference <i aria-hidden="true"></i></span></div><p class="comparison-swipe">Scroll the comparison table horizontally to see all metrics →</p><div class="comparison-tablewrap" role="region" tabindex="0" aria-label="Scrollable selected period comparison"><table class="comparison-table"><thead><tr><th scope="col">${mode==="monthly"?"Calendar month":"Observed period"}</th>${metrics.map(m=>`<th scope="col">${m.label}</th>`).join("")}</tr></thead><tbody>${selected.map((i,n)=>{
+    const r=rows[i],ref=n===0,day=r.calendarDays??(mode==="monthly"?(r.calendarDays??(monthName(i).endsWith("*")?31:r.days)):r.days);
+    return `<tr class="${ref?"compare-reference-row":""}" data-compare-row="${i}"><th scope="row"><div class="comparison-period-name">${esc(comparisonLabel(rows,i,mode))}${ref?`<span class="comparison-reference-tag">Reference</span>`:""}</div><span class="comparison-detail">${r.days}${day!==r.days?"/"+day:""} days · ${esc(r.source)}</span></th>${metrics.map(m=>{const v=m.value(r),d=delta(v,m.value(base),m.unit,m.digits);return `<td><span class="comparison-value">${m.format(v)}</span><span class="comparison-detail">${m.detail(r)}</span>${!ref?`<span class="comparison-change ${d.klass}">${d.text} <span>vs ref.</span></span>`:""}</td>`}).join("")}</tr>`;
+  }).join("")}</tbody></table></div><p class="comparison-caption">Change is shown in hours, hours/day or percentage points (pp). Unequal or partial coverage: compare approval pace rather than raw hours alone. Differences use unrounded inputs. An unavailable value is not zero.</p></section>`;
+}
 function monthlySelection(rows){
- const r=rows[selectedMonth],c=compareMonth===null?null:rows[compareMonth],rate=x=>x.n?100*x.pass/x.n:null,goalRate=x=>x.goal>0&&x.output!==null?100*x.output/x.goal:null;
- const daily=x=>x.output===null?"Not available":(x.output/(60*x.days)).toFixed(2)+" h/day";
- const pct=v=>v===null?"—":v.toFixed(1)+"%",delta=(a,b,div,suffix)=>a===null||b===null?"—":((Math.abs((a-b)/div)<.05?"":a>b?"+":"")+((a-b)/div).toFixed(1)+suffix);
- const cards=[
- {label:"Approved audio",a:mH(r.output),b:c?mH(c.output):"",change:c?delta(r.output,c.output,60," h"):"",detail:"Unique approved · "+daily(r),other:c?"Unique approved · "+daily(c):""},
- {label:"Goal attainment",a:pct(goalRate(r)),b:c?pct(goalRate(c)):"",change:c?delta(goalRate(r),goalRate(c),1," pp"):"",detail:r.goal===null?"Goal unavailable":"Goal "+mH(r.goal),other:c?(c.goal===null?"Goal unavailable":"Goal "+mH(c.goal)):""},
- {label:"First review pass",a:pct(rate(r)),b:c?pct(rate(c)):"",change:c?delta(rate(r),rate(c),1," pp"):"",detail:r.n?r.pass+" / "+r.n+" first decisions":"No review sample",other:c?(c.n?c.pass+" / "+c.n+" first decisions":"No review sample"):""}
- ];
- return `<div class="month-picker"><div class="month-input"><label for="month-selected">Performance month</label><select id="month-selected">${MONTHS.map((m,i)=>`<option value="${i}" ${selectedMonth===i?"selected":""}>${monthName(i)}</option>`).join("")}</select></div><div class="month-input"><label for="month-compare">Compare with (optional)</label><select id="month-compare"><option value="">No comparison</option>${MONTHS.map((m,i)=>`<option value="${i}" ${compareMonth===i?"selected":""} ${selectedMonth===i?"disabled":""}>${monthName(i)}</option>`).join("")}</select></div><p>Choose any month, or compare two distinct months. Current-period reports remain unchanged.</p></div>
- <div class="month-summary" aria-live="polite"><div class="month-summary-head"><span class="month-selected-label">${monthName(selectedMonth)} · ${r.days}${selectedMonth===MONTHS.length-1?"/31":""} days · ${r.source}</span>${c?`<span class="month-compare-label">${monthName(compareMonth)} · ${c.days}${compareMonth===MONTHS.length-1?"/31":""} days · ${c.source}</span>`:""}</div>
- <div class="month-kpis">${cards.map(x=>`<div class="month-kpi"><h3>${x.label}</h3><div class="month-kpi-values"><div><b>${x.a}</b><small>${x.detail}</small></div>${c?`<div><b>${x.b}</b><small>${x.other||"Comparison month"}</small></div>`:""}</div>${c?`<div class="month-delta">Difference <b>${x.change}</b></div>`:""}</div>`).join("")}</div>
- ${c?`<p class="monthly-foot">Difference = ${monthName(selectedMonth)} minus ${monthName(compareMonth)}. pp = percentage points. ${selectedMonth===6||compareMonth===6?"December is partial through 29 Dec (29/31 days); use approved h/day for pace context and compare raw hours with care.":""}</p>`:""}
- </div>`;
+  return `${comparisonControls(rows,"monthly")}${comparisonMatrix(rows,"monthly")}`;
 }
 function monthHighlights(x,step,top,ph){
- return MONTHS.map((m,i)=>{const dec=i===MONTHS.length-1,sel=i===selectedMonth,cmp=i===compareMonth;if(!dec&&!sel&&!cmp)return "";
- return `<rect data-month-highlight="${i}" x="${x(i)-step/2+3}" y="${top-6}" width="${step-6}" height="${ph+12}" rx="6" fill="${sel?'#e5edff':cmp?'#fff2d9':'#f2f4f8'}" stroke="${sel?'#8ca6f4':cmp?'#d5a64e':'none'}" stroke-width="1"/>`;}).join("");
+  const chosen=comparisonIndexes(MONTHS,"monthly"),first=chosen[0];
+  return MONTHS.map((m,i)=>{const partial=i===MONTHS.length-1,ref=i===first,cmp=chosen.includes(i)&&!ref;if(!partial&&!ref&&!cmp)return "";
+    return `<rect data-month-highlight="${i}" x="${x(i)-step/2+2}" y="${top-6}" width="${Math.max(1,step-4)}" height="${ph+12}" rx="5" fill="${ref?'#e5edff':cmp?'#fff2d9':'#f2f4f8'}" stroke="${ref?'#8ca6f4':cmp?'#d5a64e':'none'}" stroke-width="1"/>`;
+  }).join("");
 }
 function monthlyPointShape(x,y,color,i,detail){
- const dec=i===MONTHS.length-1,sel=i===selectedMonth,cmp=i===compareMonth;
- return `${sel||cmp?`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${sel?'#2347eb':'#b7791e'}" stroke-width="1.5"/>`:""}${dec?`<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="1" fill="${color}" transform="rotate(45 ${x} ${y})"><title>${esc(detail)}</title></rect>`:`<circle cx="${x}" cy="${y}" r="4" fill="white" stroke="${color}" stroke-width="2"><title>${esc(detail)}</title></circle>`}`;
+  const selected=comparisonIndexes(MONTHS,"monthly"),partial=i===MONTHS.length-1,ref=i===selected[0],cmp=selected.includes(i)&&!ref;
+  return `${ref||cmp?`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="${ref?'#2347eb':'#b7791e'}" stroke-width="1.5"/>`:""}${partial?`<rect x="${x-4}" y="${y-4}" width="8" height="8" rx="1" fill="${color}" transform="rotate(45 ${x} ${y})"><title>${esc(detail)}</title></rect>`:`<circle cx="${x}" cy="${y}" r="4" fill="white" stroke="${color}" stroke-width="2"><title>${esc(detail)}</title></circle>`}`;
 }
 function monthCharts(rows,type){
- const W=600,H=225,left=48,right=15,top=15,bottom=42,pw=W-left-right,ph=H-top-bottom,base=top+ph,step=pw/rows.length,x=i=>left+step*(i+.5);
- let out="",grid="",titles="",series;
- if(type==="delivery"){
- const max=Math.max(60,...rows.flatMap(r=>[r.output||0,r.goal||0])),units=max/60,stepH=Math.max(1,Math.ceil(units/4/5)*5),maxH=Math.ceil(units/stepH)*stepH,y=n=>base-n/(maxH*60)*ph;
- for(let i=0;i<=5;i++){let v=i*maxH/5,yy=y(v*60);grid+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e8eef8"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${Number(v.toFixed(1))}h</text>`;}
- series=[{label:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),y,format:v=>mH(v),labels:false},{label:"Approved",color:"#2347eb",values:rows.map(r=>r.output),y,format:v=>mH(v),labels:true}];
- }else{
- const y=v=>base-v/100*ph;[0,25,50,75,100].forEach(v=>grid+=`<line x1="${left}" x2="${W-right}" y1="${y(v)}" y2="${y(v)}" stroke="#e8eef8"/><text x="${left-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
- series=[{label:"First review pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),y,format:v=>v.toFixed(1)+"%",labels:true}];
- }
- series.forEach(s=>{
- const points=s.values.map((v,i)=>v===null?null:{x:x(i),y:s.y(v),v});
- for(let i=1;i<points.length;i++)if(points[i]&&points[i-1])out+=`<path d="M${points[i-1].x},${points[i-1].y} L${points[i].x},${points[i].y}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round"/>`;
- points.forEach((p,i)=>{if(p){out+=monthlyPointShape(p.x,p.y,s.color,i,`${rows[i].label}: ${s.label} ${s.format(p.v)} · ${rows[i].source}`);if(s.labels)out+=`<text class="mvalue" x="${p.x}" y="${Math.max(top+4,p.y-11)}" text-anchor="middle">${s.format(p.v)}</text>`;}else if(s.labels)out+=`<text x="${x(i)}" y="${base-8}" text-anchor="middle">—</text>`;});
- });
- rows.forEach((r,i)=>titles+=`<text x="${x(i)}" y="${base+19}" text-anchor="middle" class="${i===selectedMonth?"mdec":i===compareMonth?"mcompare":"mlabel"}">${r.label}</text>`);
- return `<p class="monthly-swipe" aria-hidden="true">Swipe or scroll horizontally to see all months →</p><div class="monthly-scroll" tabindex="0" aria-label="Scrollable monthly chart"><svg class="monthly-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${type==='delivery'?'Calendar month approved and goal audio hours':'Calendar month first review pass percentage'}. June to November are fictional scenarios. December partial is a diamond marker. Exact values below."><title>${type==='delivery'?'Monthly approved audio vs goal':'Monthly first review pass'}</title>${monthHighlights(x,step,top,ph)}${grid}${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${titles}</svg></div>`;
+  const W=Math.max(600,rows.length*52+65),H=225,left=48,right=17,top=15,bottom=42,pw=W-left-right,ph=H-top-bottom,base=top+ph,step=pw/rows.length,x=i=>left+step*(i+.5),chosen=comparisonIndexes(rows,"monthly");
+  let out="",grid="",titles="",series;
+  if(type==="delivery"){
+    const max=Math.max(60,...rows.flatMap(r=>[r.output||0,r.goal||0])),units=max/60,stepH=Math.max(1,Math.ceil(units/4/5)*5),maxH=Math.ceil(units/stepH)*stepH,y=n=>base-n/(maxH*60)*ph;
+    for(let i=0;i<=4;i++){let v=i*maxH/4,yy=y(v*60);grid+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e8eef8"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${Number(v.toFixed(1))}h</text>`;}
+    series=[{label:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),y,format:v=>mH(v)},{label:"Approved",color:"#2347eb",values:rows.map(r=>r.output),y,format:v=>mH(v)}];
+  }else{
+    const y=v=>base-v/100*ph;[0,25,50,75,100].forEach(v=>grid+=`<line x1="${left}" x2="${W-right}" y1="${y(v)}" y2="${y(v)}" stroke="#e8eef8"/><text x="${left-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
+    series=[{label:"First review pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),y,format:v=>v.toFixed(1)+"%"}];
+  }
+  series.forEach(s=>{
+    const points=s.values.map((v,i)=>v==null?null:{x:x(i),y:s.y(v),v});
+    for(let i=1;i<points.length;i++)if(points[i]&&points[i-1])out+=`<path d="M${points[i-1].x},${points[i-1].y} L${points[i].x},${points[i].y}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round"/>`;
+    points.forEach((p,i)=>{if(p)out+=monthlyPointShape(p.x,p.y,s.color,i,`${monthName(i)}: ${s.label} ${s.format(p.v)} · ${rows[i].source}`);else if(chosen.includes(i)&&s.label!=="Goal")out+=`<text x="${x(i)}" y="${base-8}" text-anchor="middle">—</text>`;});
+  });
+  rows.forEach((r,i)=>titles+=`<text x="${x(i)}" y="${base+19}" text-anchor="middle" class="${i===chosen[0]?"mdec":chosen.includes(i)?"mcompare":"mlabel"}">${monthShort(i,rows.length>12)}</text>`);
+  return `<p class="monthly-swipe compare-chart-scroll" aria-hidden="true">Scroll for earlier or later months →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable monthly chart"><svg class="monthly-svg comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${type==='delivery'?'Calendar month approved and goal audio hours':'Calendar month first review pass percentage'}. Highlighted months match the comparison; exact values above."><title>${type==='delivery'?'Monthly approved audio vs goal':'Monthly first review pass'}</title>${monthHighlights(x,step,top,ph)}${grid}${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${titles}</svg></div>`;
 }
 function monthlyCountryChart(ts){
- const series=comparisonPilots().map(name=>({name,color:['#2347eb','#168982','#ae6616','#8652bc'][pilots.indexOf(name)],rows:monthlyData({projects:[name],teams:ts})}));
- const W=940,H=204,left=48,right=30,top=12,base=163,ph=base-top,inc=(W-left-right)/MONTHS.length,x=i=>left+inc*(i+.5),max=Math.max(60,...series.flatMap(s=>s.rows.map(r=>r.output||0))),unit=Math.max(1,Math.ceil(max/60/4/5)*5),maxH=Math.ceil(max/60/unit)*unit,y=v=>base-v/(maxH*60)*ph;
- let grid="",paths="",labels="";
- for(let k=0;k<=4;k++){const v=k*maxH/4,yy=y(v*60);grid+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e8eef8"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${Number(v.toFixed(1))}h</text>`;}
- MONTHS.forEach((m,i)=>labels+=`<text x="${x(i)}" y="${base+18}" text-anchor="middle" class="${i===selectedMonth?'mdec':i===compareMonth?'mcompare':'mlabel'}">${m.label}</text>`);
- series.forEach(s=>{const ps=s.rows.map((r,i)=>r.output!==null?{x:x(i),y:y(r.output),r}:null);
- for(let i=1;i<ps.length;i++)if(ps[i]&&ps[i-1])paths+=`<path d="M${ps[i-1].x},${ps[i-1].y} L${ps[i].x},${ps[i].y}" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
- ps.forEach((p,i)=>{if(p)paths+=monthlyPointShape(p.x,p.y,s.color,i,`${s.name} · ${p.r.label} · ${mH(p.r.output)} approved · ${p.r.source}`);});});
- return `<article class="monthly-card monthly-country"><h3>Monthly approved audio by pilot</h3><p class="monthly-sub">Absolute audio hours, not a productivity ranking. Different pilots have different goals and workload.</p><div class="month-country-legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name} <b>${mH(s.rows[selectedMonth].output)} ${MONTHS[selectedMonth].label}${compareMonth===null?"":" / "+mH(s.rows[compareMonth].output)+" "+MONTHS[compareMonth].label}</b></span>`).join("")}</div><p class="monthly-swipe" aria-hidden="true">Swipe or scroll horizontally to see all months →</p><div class="monthly-scroll" tabindex="0" aria-label="Scrollable monthly chart"><svg class="monthly-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly approved hours by pilot; June to November are illustrative. December partial is a diamond marker."><title>Monthly approved audio by pilot</title>${monthHighlights(x,inc,top,ph)}${grid}${paths}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${labels}</svg></div><details class="monthly-details"><summary>Exact monthly approved hours by pilot</summary><div class="monthly-tablewrap"><table class="monthly-table"><thead><tr><th>Pilot</th>${MONTHS.map(m=>`<th>${m.label}</th>`).join("")}</tr></thead><tbody>${series.map(s=>`<tr><td>${s.name}</td>${s.rows.map(r=>`<td>${mH(r.output)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>June–November are fictional illustrative scenarios; Dec* uses the demo fixture through 29 Dec.</p></details></article>`;
+  const chosen=comparisonIndexes(MONTHS,"monthly");
+  const series=comparisonPilots().map(name=>({name,color:['#2347eb','#168982','#ae6616','#8652bc'][pilots.indexOf(name)],rows:monthlyData({projects:[name],teams:ts})}));
+  const W=Math.max(940,MONTHS.length*52+78),H=204,left=48,right=30,top=12,base=163,ph=base-top,inc=(W-left-right)/MONTHS.length,x=i=>left+inc*(i+.5),max=Math.max(60,...series.flatMap(s=>s.rows.map(r=>r.output||0))),unit=Math.max(1,Math.ceil(max/60/4/5)*5),maxH=Math.ceil(max/60/unit)*unit,y=v=>base-v/(maxH*60)*ph;
+  let grid="",paths="",labels="";
+  for(let k=0;k<=4;k++){const v=k*maxH/4,yy=y(v*60);grid+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e8eef8"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${Number(v.toFixed(1))}h</text>`;}
+  MONTHS.forEach((m,i)=>labels+=`<text x="${x(i)}" y="${base+18}" text-anchor="middle" class="${i===chosen[0]?'mdec':chosen.includes(i)?'mcompare':'mlabel'}">${monthShort(i,MONTHS.length>12)}</text>`);
+  series.forEach(s=>{const ps=s.rows.map((r,i)=>r.output!==null?{x:x(i),y:y(r.output),r}:null);
+    for(let i=1;i<ps.length;i++)if(ps[i]&&ps[i-1])paths+=`<path d="M${ps[i-1].x},${ps[i-1].y} L${ps[i].x},${ps[i].y}" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" fill="none"/>`;
+    ps.forEach((p,i)=>{if(p)paths+=monthlyPointShape(p.x,p.y,s.color,i,`${s.name} · ${monthName(i)} · ${mH(p.r.output)} approved · ${p.r.source}`);});});
+  return `<article class="monthly-card monthly-country"><h3>Approved audio by selected pilot</h3><p class="monthly-sub">Absolute approved audio hours, not a productivity ranking; goals and workload differ by pilot.</p><div class="month-country-legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join("")}</div><p class="monthly-swipe compare-chart-scroll" aria-hidden="true">Scroll for earlier or later months →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable monthly chart by pilot"><svg class="monthly-svg comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly approved audio hours by selected pilots, with comparison months highlighted."><title>Monthly approved audio by pilot</title>${monthHighlights(x,inc,top,ph)}${grid}${paths}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${labels}</svg></div><div class="comparison-pilot-table"><h4>Selected months · approved audio hours</h4><div class="comparison-tablewrap" role="region" tabindex="0" aria-label="Scrollable pilot month comparison"><table class="comparison-table comparison-country-table"><thead><tr><th scope="col">Month</th>${series.map(s=>`<th scope="col">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${chosen.map((i,k)=>`<tr class="${k===0?"compare-reference-row":""}"><th scope="row">${esc(monthName(i))}${k===0?` <span class="comparison-reference-tag">Reference</span>`:""}</th>${series.map(s=>`<td><span class="comparison-value">${mH(s.rows[i].output)}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div></div><details class="monthly-details"><summary>Exact all-month approved hours by pilot</summary><div class="monthly-tablewrap"><table class="monthly-table"><thead><tr><th>Pilot</th>${MONTHS.map((m,i)=>`<th>${monthShort(i,true)}</th>`).join("")}</tr></thead><tbody>${series.map(s=>`<tr><td>${s.name}</td>${s.rows.map(r=>`<td>${mH(r.output)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p>Values use fictional demonstration data; partial periods are marked.</p></details></article>`;
 }
-// Dated fixture view: only the existing 29-day fictional approval/decision observation window. Never allocate illustrative monthly output to days or years.
-let performanceGranularity="monthly",periodSelections={daily:{selected:28,compare:null},weekly:{selected:4,compare:null},yearly:{selected:0,compare:null}};
-const DATED_START=-28,DATED_END=0;
-const dateISO=d=>new Date(Date.UTC(2026,11,29+d)).toISOString().slice(0,10);
-const datedLabel=d=>dayStr(d);
+// Dated performance uses the two-year fictional clip records plus the current fixture. Monthly, weekly and yearly metrics aggregate the same dated records.
+let performanceGranularity="monthly",periodSelections={daily:null,weekly:null,yearly:null};
+const DATED_START=HIST_START,DATED_END=0;
+const dateISO=d=>new Date(HIST_EPOCH+d*DAY_MS).toISOString().slice(0,10);
+const datedLabel=d=>new Date(HIST_EPOCH+d*DAY_MS).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"});
+const DATED_WINDOWS_CACHE={};
 function datedWindows(granularity){
- if(granularity==="daily")return Array.from({length:29},(_,i)=>({label:datedLabel(DATED_START+i),start:DATED_START+i,end:DATED_START+i,calendarDays:1}));
- if(granularity==="weekly")return Array.from({length:5},(_,i)=>{const weekStart=-29+7*i,start=Math.max(weekStart,DATED_START),end=Math.min(weekStart+6,DATED_END);return{label:datedLabel(start)+"–"+datedLabel(end),start,end,calendarDays:7}});
- return[{label:"2026*",start:DATED_START,end:DATED_END,calendarDays:365}];
+ if(DATED_WINDOWS_CACHE[granularity])return DATED_WINDOWS_CACHE[granularity];
+ let result=[];
+ if(granularity==="monthly")return MONTHS;
+ if(granularity==="daily")result=Array.from({length:DATED_END-DATED_START+1},(_,i)=>({label:datedLabel(DATED_START+i),start:DATED_START+i,end:DATED_START+i,calendarDays:1,partial:false}));
+ else if(granularity==="weekly"){
+   const weekday=new Date(HIST_EPOCH+DATED_START*DAY_MS).getUTCDay(),firstMonday=DATED_START-(weekday+6)%7;
+   for(let start=firstMonday;start<=DATED_END;start+=7){const a=Math.max(start,DATED_START),b=Math.min(start+6,DATED_END);
+     result.push({label:datedLabel(a),start:a,end:b,calendarDays:7,partial:b-a+1<7})}
+ }else result=[2025,2026].map(y=>{const start=histDay(y,0,1),naturalEnd=histDay(y+1,0,1)-1,end=Math.min(naturalEnd,0);return {label:String(y)+(end<naturalEnd?"*":""),start,end,calendarDays:naturalEnd-start+1,partial:end<naturalEnd}});
+ return DATED_WINDOWS_CACHE[granularity]=result;
 }
-function datedPerformanceData(granularity=performanceGranularity,override){
- const {projects:ps,teams:ts}=override||monthlyScope(),scoped=clips.filter(c=>ps.includes(c.project)&&ts.includes(c.team)&&(state.difficulty==="all"||c.difficulty===state.difficulty)),all=state.difficulty==="all";
- const isComplete=c=>c.minutes>0&&c.tasks.every(t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0)&&["Annotation","QA review"].every(s=>c.tasks.some(t=>t.stage===s))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2;
- return datedWindows(granularity).map(w=>{
- const inside=d=>d!==null&&d>=w.start&&d<=w.end,approved=scoped.filter(c=>inside(c.approvedDay)),dec=scoped.filter(c=>inside(c.firstDecisionDay)),completed=approved.filter(isComplete),days=w.end-w.start+1;
- return {...w,days,source:"Dated fictional fixture",output:sum(approved,c=>c.minutes),goal:all?sum(ps,n=>sum(ts,t=>monthGoal(n,t,days))):null,n:dec.length,pass:dec.filter(c=>c.firstPass).length,approvedCount:approved.length,timed:completed.length,audio:sum(completed,c=>c.minutes),effort:sum(completed,c=>sum(c.tasks,t=>t.active))};
- });
-}
+function datedPerformanceData(granularity=performanceGranularity,override){return periodAggregate(datedWindows(granularity),override)}
 const periodLong=r=>dateISO(r.start)+(r.start===r.end?"":" to "+dateISO(r.end))+" · "+r.days+"/"+r.calendarDays+" days";
-function performanceModeControl(){return `<div class="performance-mode"><label for="performance-granularity">Performance view</label><select id="performance-granularity">${["daily","weekly","monthly","yearly"].map(v=>`<option value="${v}" ${performanceGranularity===v?"selected":""}>${v[0].toUpperCase()+v.slice(1)}</option>`).join("")}</select><p>Daily, weekly and yearly use only dated fictional records. Monthly includes explicitly illustrative history.</p></div>`;}
+function performanceModeControl(){
+  return `<div class="performance-mode"><label for="performance-granularity">Performance view</label><select id="performance-granularity">${["daily","weekly","monthly","yearly"].map(v=>`<option value="${v}" ${performanceGranularity===v?"selected":""}>${v[0].toUpperCase()+v.slice(1)}</option>`).join("")}</select><p>Compare fictional demo records by day, week, calendar month or year. Selections remain separate for each view.</p></div>`;
+}
 function datedSelection(rows){
- const q=periodSelections[performanceGranularity],r=rows[q.selected],c=q.compare===null?null:rows[q.compare],rate=o=>o.n?100*o.pass/o.n:null,attain=o=>o.goal>0?100*o.output/o.goal:null,pct=n=>n===null?"—":n.toFixed(1)+"%",change=(a,b,unit=1,suffix=" pp")=>a===null||b===null?"—":((a>b?"+":"")+((a-b)/unit).toFixed(1)+suffix);
- const perday=o=>(o.output/(60*o.days)).toFixed(2)+" h/day";
- const cards=[
- {title:"Approved audio",a:mH(r.output),b:c?mH(c.output):"",da:perday(r)+" · "+r.approvedCount+" approvals",db:c?perday(c)+" · "+c.approvedCount+" approvals":"",delta:c?change(r.output,c.output,60," h"):""},
- {title:"Goal attainment",a:pct(attain(r)),b:c?pct(attain(c)):"",da:r.goal===null?"Goal unavailable":"Goal "+mH(r.goal),db:c?(c.goal===null?"Goal unavailable":"Goal "+mH(c.goal)):"",delta:c?change(attain(r),attain(c)):""},
- {title:"First review pass",a:pct(rate(r)),b:c?pct(rate(c)):"",da:r.n?r.pass+" / "+r.n+" first decisions":"No first decisions",db:c?(c.n?c.pass+" / "+c.n+" first decisions":"No first decisions"):"",delta:c?change(rate(r),rate(c)):""}
- ];
- const coverage=o=>o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+fmtRatio(o.effort/o.audio)+" pace":" · pace unavailable");
- return `<div class="month-picker"><div class="month-input"><label for="period-selected">Performance period</label><select id="period-selected">${rows.map((x,i)=>`<option value="${i}" ${i===q.selected?"selected":""}>${periodLong(x)}</option>`).join("")}</select></div><div class="month-input"><label for="period-compare">Compare period (optional)</label><select id="period-compare" ${rows.length<2?"disabled":""}><option value="">${rows.length<2?"No other year available":"No comparison"}</option>${rows.map((x,i)=>`<option value="${i}" ${i===q.compare?"selected":""} ${i===q.selected?"disabled":""}>${periodLong(x)}</option>`).join("")}</select></div><p>Calendar windows; no earlier dated coverage is available. Current-period PDF remains independent.</p></div>
- <div class="month-summary" aria-live="polite"><div class="month-summary-head"><span class="month-selected-label">${periodLong(r)} · ${r.source}</span>${c?`<span class="month-compare-label">${periodLong(c)} · ${c.source}</span>`:""}</div><div class="month-kpis">${cards.map(x=>`<div class="month-kpi"><h3>${x.title}</h3><div class="month-kpi-values"><div><b>${x.a}</b><small>${x.da}</small></div>${c?`<div><b>${x.b}</b><small>${x.db}</small></div>`:""}</div>${c?`<div class="month-delta">Difference <b>${x.delta}</b></div>`:""}</div>`).join("")}</div>
- ${c?`<p class="monthly-foot">Difference = selected minus comparison; pp = percentage points. Unequal coverage: compare h/day as well as raw hours.</p>`:""}</div>
- <div class="monthly-coverage"><b>Timing coverage:</b> ${periodLong(r)}: ${coverage(r)}.${c?" Comparison: "+coverage(c)+".":""} Fully timed approval cohort only; tie-break time started 29 Dec. Missing historical timing is not backfilled.</div>`;
+  const chosen=comparisonIndexes(rows,performanceGranularity);
+  const coverage=o=>o.timed==null?"Timing unavailable":o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+fmtRatio(o.effort/o.audio)+" pace":" · pace unavailable");
+  return `${comparisonControls(rows,performanceGranularity)}${comparisonMatrix(rows,performanceGranularity)}<details class="monthly-details"><summary>Timing coverage for selected periods</summary><ul class="compare-timing-list">${chosen.map(i=>`<li><strong>${esc(periodLong(rows[i]))}:</strong> ${coverage(rows[i])}</li>`).join("")}</ul><p>Fully timed approval cohort only; timing availability follows the fictional source records.</p></details>`;
 }
 function datedYearChart(rows,series,quality){
  const r=rows[0],W=640,left=134,right=76,top=18,rowH=30,H=top+series.length*rowH+12,span=W-left-right,max=quality?100:Math.max(60,...series.map(line=>line.values[0]??0)),label=v=>v==null?"Unavailable":quality?v.toFixed(1)+"%":mH(v);
- return `<p class="dated-scroll-hint">Scroll horizontally for the full annual summary →</p><div class="monthly-scroll" tabindex="0" aria-label="Observed-year summary values"><svg class="dated-chart yearly" viewBox="0 0 ${W} ${H}" role="img" aria-label="One observed year only: 29 of 365 days in 2026. No year-to-year trend."><title>2026 observed window · one year only</title>${series.map((line,i)=>{const v=line.values[0],y=top+i*rowH,width=v==null?0:span*v/max;return `<text x="${left-10}" y="${y+13}" text-anchor="end">${esc(line.name)}</text><rect x="${left}" y="${y}" width="${span}" height="19" rx="4" fill="#edf1f7"/>${v!==null&&v!==undefined?`<rect x="${left}" y="${y}" width="${width}" height="19" rx="4" fill="${line.color}"><title>${esc(line.name+" · "+periodLong(r)+" · "+label(v))}</title></rect>`:""}<text class="pvalue" x="${left+span+8}" y="${y+13}">${label(v)}</text>`;}).join("")}</svg></div>`;
+ return `<p class="dated-scroll-hint">Scroll horizontally for the full annual summary →</p><div class="monthly-scroll" tabindex="0" aria-label="Observed-year summary values"><svg class="dated-chart yearly" viewBox="0 0 ${W} ${H}" role="img" aria-label="Single selected observation year; no multi-year trend available."><title>Single observed year</title>${series.map((line,i)=>{const v=line.values[0],y=top+i*rowH,width=v==null?0:span*v/max;return `<text x="${left-10}" y="${y+13}" text-anchor="end">${esc(line.name)}</text><rect x="${left}" y="${y}" width="${span}" height="19" rx="4" fill="#edf1f7"/>${v!==null&&v!==undefined?`<rect x="${left}" y="${y}" width="${width}" height="19" rx="4" fill="${line.color}"><title>${esc(line.name+" · "+periodLong(r)+" · "+label(v))}</title></rect>`:""}<text class="pvalue" x="${left+span+8}" y="${y+13}">${label(v)}</text>`;}).join("")}</svg></div>`;
 }
 function datedChart(rows,series,quality=false){
- if(rows.length===1)return datedYearChart(rows,series,quality);
- const q=periodSelections[performanceGranularity],daily=performanceGranularity==="daily",W=640,H=225,left=46,right=16,top=16,base=181,ph=base-top,step=(W-left-right)/rows.length,x=i=>left+step*(i+.5),mx=quality?100:Math.max(60,...series.flatMap(s=>s.values.map(v=>v||0))),max=quality?100:Math.ceil(mx/60/5)*5*60,y=v=>base-v/max*ph;
- let out="",grid="",ticks="";
- for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);grid+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e8eef8"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${quality?v+"%":Number((v/60).toFixed(1))+"h"}</text>`;}
- rows.forEach((r,i)=>{const sel=i===q.selected,cmp=i===q.compare;if(sel||cmp||r.days<r.calendarDays)out+=`<rect data-period-highlight="${i}" x="${x(i)-step/2+2}" y="${top-6}" width="${step-4}" height="${ph+12}" rx="6" fill="${sel?'#e5edff':cmp?'#fff2d9':'#f0f4f8'}" stroke="${sel?'#8ca6f4':cmp?'#d5a64e':'none'}"/>`;
- if(!daily||i===0||i===rows.length-1||i%5===0)ticks+=`<text x="${x(i)}" y="${base+19}" text-anchor="middle" class="${sel?'selected-label':cmp?'compare-label':''}">${r.label}${r.days<r.calendarDays&&!r.label.endsWith("*")?"*":""}</text>`;});
- out+=grid;
- for(const line of series){
- const points=line.values.map((v,i)=>v==null?null:{x:x(i),y:y(v),v});
- for(let i=1;i<points.length;i++)if(points[i-1]&&points[i])out+=`<path d="M${points[i-1].x},${points[i-1].y} L${points[i].x},${points[i].y}" fill="none" stroke="${line.color}" stroke-width="2.5" stroke-linecap="round"/>`;
- points.forEach((p,i)=>{if(!p)return;const selected=i===q.selected||i===q.compare,txt=quality?p.v.toFixed(1)+"%":mH(p.v);out+=`<circle cx="${p.x}" cy="${p.y}" r="${selected?5:3.2}" stroke="${line.color}" stroke-width="1.6" fill="white"><title>${esc(line.name+" · "+periodLong(rows[i])+" · "+txt)}</title></circle>`;if(selected&&line.showValues)out+=`<text class="pvalue" x="${p.x}" y="${i===q.compare&&Math.abs(q.selected-q.compare)<3?Math.min(base-2,p.y+15):Math.max(top+4,p.y-9)}" text-anchor="middle">${txt}</text>`;});
- }
- return `<p class="dated-scroll-hint" aria-hidden="true">Swipe or scroll horizontally for later dates →</p><div class="monthly-scroll" tabindex="0" aria-label="Scrollable dated performance chart"><svg class="dated-chart ${daily?"daily":""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${quality?"First review pass rate":"Approved audio hours and goals"} by dated ${performanceGranularity} periods. Missing samples are not connected."><title>Dated ${performanceGranularity} performance</title>${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${ticks}</svg></div>`;
+  if(rows.length===1)return datedYearChart(rows,series,quality);
+  const chosen=comparisonIndexes(rows,performanceGranularity),daily=performanceGranularity==="daily",W=Math.max(640,Math.min(1760,rows.length*(daily?12:25)+62)),H=225,left=46,right=16,top=16,base=181,ph=base-top,step=(W-left-right)/rows.length,x=i=>left+step*(i+.5),mx=quality?100:Math.max(60,...series.flatMap(s=>s.values.map(v=>v||0))),max=quality?100:Math.ceil(mx/60/5)*5*60,y=v=>base-v/max*ph;
+  let out="",grid="",ticks="";
+  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);grid+=`<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e8eef8"/><text x="${left-6}" y="${yy+4}" text-anchor="end">${quality?v+"%":Number((v/60).toFixed(1))+"h"}</text>`;}
+  const tickEvery=Math.max(1,Math.ceil(rows.length/(Math.floor(W/95))));
+  rows.forEach((r,i)=>{const sel=i===chosen[0],cmp=chosen.includes(i)&&!sel;if(sel||cmp||r.days<r.calendarDays)out+=`<rect data-period-highlight="${i}" x="${x(i)-step/2+Math.min(1,step/4)}" y="${top-6}" width="${Math.max(.5,step-Math.min(2,step/2))}" height="${ph+12}" rx="2" fill="${sel?'#e5edff':cmp?'#fff2d9':'#f0f4f8'}" stroke="${sel?'#8ca6f4':cmp?'#d5a64e':'none'}"/>`;
+    if(i===0||i===rows.length-1||i%tickEvery===0)ticks+=`<text x="${x(i)}" y="${base+19}" text-anchor="${i===0?"start":i===rows.length-1?"end":"middle"}" class="${sel?'selected-label':cmp?'compare-label':''}">${esc(performanceGranularity==='yearly'?r.label:dateISO(r.start).slice(2))}${r.days<r.calendarDays&&!r.label.endsWith("*")?"*":""}</text>`;});
+  out+=grid;
+  for(const line of series){
+    const points=line.values.map((v,i)=>v==null?null:{x:x(i),y:y(v),v});
+    let path="",on=false;for(const p of points){if(p){path+=(on?"L":"M")+p.x+","+p.y+" ";on=true}else on=false}
+    if(path)out+=`<path d="${path}" fill="none" stroke="${line.color}" stroke-width="2" stroke-linecap="round"/>`;
+    points.forEach((p,i)=>{if(!p)return;const active=chosen.includes(i);if(rows.length>45&&!active&&i%tickEvery!==0)return;const txt=quality?p.v.toFixed(1)+"%":mH(p.v);out+=`<circle cx="${p.x}" cy="${p.y}" r="${active?5:2.6}" stroke="${line.color}" stroke-width="1.6" fill="white"><title>${esc(line.name+" · "+periodLong(rows[i])+" · "+txt)}</title></circle>`;});
+  }
+  return `<p class="dated-scroll-hint compare-chart-scroll" aria-hidden="true">Scroll horizontally for earlier or later dates →</p><div class="monthly-scroll comparison-chart-wrap" tabindex="0" aria-label="Scrollable dated performance chart"><svg class="dated-chart comparison-history-svg" style="min-width:${W}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${quality?"First review pass rate":"Approved audio hours and goals"} by dated ${performanceGranularity} periods. Missing samples are not connected."><title>Dated ${performanceGranularity} performance</title>${out}<line x1="${left}" x2="${W-right}" y1="${base}" y2="${base}" stroke="#c4cfe0"/>${ticks}</svg></div>`;
 }
 function datedPerformanceCSVData(){
  const {projects:ps,teams:ts}=monthlyScope(),groups=ps.length>1?[{name:comparisonTotalLabel(),projects:ps},...ps.map(n=>({name:n,projects:[n]}))]:[{name:ps[0],projects:ps}];
@@ -395,43 +508,64 @@ function downloadDatedCSV(){
  const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"',a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob(["\ufeff",datedPerformanceCSVData().map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=(project===globalName?comparisonTotalLabel():project).replace(/[^a-z0-9]+/gi,"-")+"-"+performanceGranularity+"-fixture-DEMO.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
 }
+function datedCountryComparisonTable(rows,series,mode){
+  const chosen=comparisonIndexes(rows,mode);
+  return `<div class="comparison-pilot-table"><h4>Selected periods · approved audio hours by pilot</h4><div class="comparison-tablewrap" role="region" tabindex="0" aria-label="Scrollable pilot period comparison"><table class="comparison-table comparison-country-table"><thead><tr><th scope="col">Observed period</th>${series.map(s=>`<th scope="col">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${chosen.map((i,k)=>`<tr class="${k===0?"compare-reference-row":""}"><th scope="row">${esc(comparisonLabel(rows,i,mode))}${k===0?` <span class="comparison-reference-tag">Reference</span>`:""}</th>${series.map(s=>`<td><span class="comparison-value">${mH(s.values[i])}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+}
 function datedPerformanceView(){
- const {projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],rows=datedPerformanceData(),label=performanceGranularity[0].toUpperCase()+performanceGranularity.slice(1),delivery=[{name:"Approved",color:"#2347eb",values:rows.map(r=>r.output),showValues:true},{name:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),showValues:false}],quality=[{name:"First review pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),showValues:true}],countrySeries=ps.map(name=>({name,color:["#2347eb","#168982","#ae6616","#8652bc"][pilots.indexOf(name)],values:datedPerformanceData(performanceGranularity,{projects:[name],teams:ts}).map(r=>r.output)}));
- return `<section class="monthly-section" aria-labelledby="monthly-title"><div class="monthly-head"><div><h2 id="monthly-title">${label} performance</h2><span class="monthly-period">Dated fictional fixture · 1–29 Dec 2026</span><p>${esc(scope)} · ${esc(ts.length===2?"All teams":teams[ts[0]])}</p></div><button class="btn monthly-export" id="periodCSV">Download all ${performanceGranularity} periods CSV ↓</button></div>
- ${performanceModeControl()}${datedSelection(rows)}
- <div class="dated-scope">Only 29 covered calendar days in 2026; December is partial. November and other prior months have no dated approval/decision coverage. Zero means zero recorded events in a covered fixture window, not actual inactivity. Uncovered dates and years are unavailable, not zero. ${performanceGranularity==="yearly"?"One observed year (2026, 29/365 days). Compact summary bars show recorded values only; no year-to-year trend is available.":performanceGranularity==="weekly"?"Weeks run Monday–Sunday; the first week covers 1–6 Dec and the final week covers 28–29 Dec.":""} Goals are prorated to covered days; difficulty-specific goals are unavailable.</div>
- <div class="monthly-grid"><article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Audio hours per covered period</p><div class="monthly-key"><span><i class="mk dec"></i>Approved</span><span><i class="mk goal"></i>Goal</span></div>${datedChart(rows,delivery)}</article><article class="monthly-card"><h3>First review pass</h3><p class="monthly-sub">First passes / first decisions; no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First review pass</span></div>${datedChart(rows,quality,true)}</article></div>
- ${project===globalName?`<article class="monthly-card monthly-country"><h3>Approved audio by selected pilot</h3><p class="monthly-sub">Absolute audio hours; not a productivity ranking.</p><div class="month-country-legend">${countrySeries.map(o=>`<span><i style="background:${o.color}"></i>${o.name}</span>`).join("")}</div>${datedChart(rows,countrySeries)}</article>`:""}
- <details class="monthly-details"><summary>Exact dated values and coverage</summary><div class="monthly-tablewrap"><table class="monthly-table dated-period-table"><thead><tr><th>Observed window</th><th>Days covered</th><th>Approved</th><th>Goal</th><th>First review pass</th><th>Timing coverage</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${dateISO(r.start)} – ${dateISO(r.end)}</td><td>${r.days}/${r.calendarDays}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)} (${r.pass}/${r.n})</td><td>${r.timed}/${r.approvedCount} fully timed</td></tr>`).join("")}</tbody></table></div><p>Unique approval minutes use approved date; first-pass yield uses first decision date; active effort is the complete approval cohort, not work performed on that date. Project, team, difficulty and selected countries apply. Role and current reporting-period selectors do not restrict these clip cohorts. No illustrative monthly scenario is split across days or rolled into annual history.</p></details></section>`;
+  const {projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],rows=datedPerformanceData(),label=performanceGranularity[0].toUpperCase()+performanceGranularity.slice(1),chosen=comparisonIndexes(rows,performanceGranularity),delivery=[{name:"Approved",color:"#2347eb",values:rows.map(r=>r.output),showValues:true},{name:"Goal",color:"#7c8ba5",values:rows.map(r=>r.goal),showValues:false}],quality=[{name:"First review pass",color:"#117d79",values:rows.map(r=>r.n?100*r.pass/r.n:null),showValues:true}],countrySeries=ps.map(name=>({name,color:["#2347eb","#168982","#ae6616","#8652bc"][pilots.indexOf(name)],values:datedPerformanceData(performanceGranularity,{projects:[name],teams:ts}).map(r=>r.output)}));
+  return `<section class="monthly-section" aria-labelledby="monthly-title"><div class="monthly-head"><div><h2 id="monthly-title">${label} performance</h2><span class="monthly-period">Fictional demo records · ${dateISO(rows[0].start)} – ${dateISO(rows.at(-1).end)}</span><p>${esc(scope)} · ${esc(ts.length===2?"All teams":teams[ts[0]])}</p></div><button class="btn monthly-export" id="periodCSV">Download all ${performanceGranularity} periods CSV ↓</button></div>
+  ${performanceModeControl()}${datedSelection(rows)}
+  <div class="dated-scope">All values are synthetic demonstration records. * indicates an incomplete calendar period; compare covered-day pace where windows differ. Zero means zero recorded events; uncovered or unavailable measures are not zero. ${performanceGranularity==="weekly"?"Weeks run Monday–Sunday.":""} Goals are prorated to covered days; difficulty-specific goals are unavailable.</div>
+  <div class="compare-chart-heading"><div><h3>Performance trends</h3><p>Full dated history, with selection highlighted. Exact selected-period figures above.</p></div><div class="comparison-band-key"><span><i class="ref-band"></i>Reference</span><span><i class="cmp-band"></i>Other selected periods</span></div></div>
+  <div class="monthly-grid${rows.length>12?" comparison-full-width":""}"><article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Audio hours per covered period</p><div class="monthly-key"><span><i class="mk dec"></i>Approved</span><span><i class="mk goal"></i>Goal</span></div>${datedChart(rows,delivery)}</article><article class="monthly-card"><h3>First review pass</h3><p class="monthly-sub">First passes / first decisions; no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First review pass</span></div>${datedChart(rows,quality,true)}</article></div>
+  ${project===globalName?`<article class="monthly-card monthly-country"><h3>Approved audio by selected pilot</h3><p class="monthly-sub">Absolute approved audio hours; not a productivity ranking.</p><div class="month-country-legend">${countrySeries.map(o=>`<span><i style="background:${o.color}"></i>${o.name}</span>`).join("")}</div>${datedChart(rows,countrySeries)}${datedCountryComparisonTable(rows,countrySeries,performanceGranularity)}</article>`:""}
+  <details class="monthly-details"><summary>Exact selected-period values and coverage</summary><div class="monthly-tablewrap"><table class="monthly-table dated-period-table"><thead><tr><th>Observed window</th><th>Days covered</th><th>Approved</th><th>Goal</th><th>First review pass</th><th>Timing coverage</th></tr></thead><tbody>${chosen.map(i=>{const r=rows[i];return `<tr><td>${dateISO(r.start)} – ${dateISO(r.end)}</td><td>${r.days}/${r.calendarDays}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)} (${r.pass}/${r.n})</td><td>${r.timed}/${r.approvedCount} fully timed</td></tr>`}).join("")}</tbody></table></div><p>Unique approval minutes use approved date; first-pass yield uses first decision date; active effort is the complete approval cohort, not work performed on that date. Project, team, difficulty and selected countries apply. Role and current reporting-period selectors do not restrict these clip cohorts. Use the CSV for every dated period in the selected granularity.</p></details></section>`;
 }
-document.addEventListener("change",e=>{
- const id=e.target.id;if(!["performance-granularity","period-selected","period-compare"].includes(id))return;
- if(id==="performance-granularity")performanceGranularity=e.target.value;
- else{const q=periodSelections[performanceGranularity];if(id==="period-selected"){q.selected=+e.target.value;if(q.compare===q.selected)q.compare=null;}else q.compare=e.target.value===""?null:+e.target.value;}
- document.querySelector(".monthly-section").outerHTML=monthlyProgress();el(id)?.focus({preventScroll:true});
-});
-document.addEventListener("click",e=>{if(e.target.id==="periodCSV")downloadDatedCSV()});
+function refreshComparison(focusId){
+  const section=document.querySelector(".monthly-section");
+  if(!section)return;
+  const open=[...section.querySelectorAll("details")].map(x=>x.open);
+  section.outerHTML=monthlyProgress();
+  document.querySelectorAll(".monthly-section details").forEach((d,i)=>d.open=!!open[i]);
+  el(focusId)?.focus({preventScroll:true});
+}
+function changeComparison(action,value,focusId){
+  const mode=performanceGranularity,rows=mode==="monthly"?monthlyData():datedPerformanceData(),cur=comparisonIndexes(rows,mode);
+  let next=cur;
+  if(action==="toggle"){
+    const i=Number(value);
+    if(!Number.isInteger(i)||i<0||i>=rows.length)return;
+    next=cur.includes(i)?(cur.length>1?cur.filter(v=>v!==i):cur):[...cur,i];
+  }else if(action==="add"){const i=Number(value);if(value===""||!Number.isInteger(i)||i<0||i>=rows.length)return;next=[...cur,i]}
+  else{
+    const n=value==="all"?rows.length:value==="latest"?1:Number(value.replace("last",""));
+    if(!Number.isFinite(n)||n<1)return;
+    next=Array.from({length:Math.min(n,rows.length)},(_,j)=>rows.length-Math.min(n,rows.length)+j);
+  }
+  next=[...new Set(next)].sort((a,b)=>a-b);
+  if(mode==="monthly")monthlyChoices=next;else periodSelections[mode]=next;
+  refreshComparison(focusId);
+}
+ document.addEventListener("change",e=>{const id=e.target.id;if(id==="performance-granularity"){performanceGranularity=e.target.value;refreshComparison(id)}else if(id==="compare-add"){changeComparison("add",e.target.value,id)}});
+ document.addEventListener("click",e=>{const pick=e.target.closest("[data-compare-index]"),preset=e.target.closest("[data-compare-preset]");if(pick){changeComparison("toggle",pick.dataset.compareIndex,pick.id);return}if(preset){changeComparison("preset",preset.dataset.comparePreset,preset.id);return}if(e.target.id==="periodCSV")downloadDatedCSV()});
 function monthlyProgress(){
- if(performanceGranularity!=="monthly")return datedPerformanceView();
- const rows=monthlyData(),last=rows.at(-1),current=rows[selectedMonth],{projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],teamName=ts.length===2?"All teams":teams[ts[0]],detail=state.difficulty!=="all";
- const coverageText=selectedMonth===MONTHS.length-1?(last.audio>0?`December fully timed approvals: ${last.timed}/${last.approvedCount} · ${mH(last.effort)} active for ${mH(last.audio)} approved audio · pace ${fmtRatio(last.effort/last.audio)}.`:`December fully timed approvals: ${last.timed}/${last.approvedCount}; no usable full-workflow pace.`):`${monthName(selectedMonth)}: historical effort is not measured.`;
- return `<section class="monthly-section" aria-labelledby="monthly-title">
- <div class="monthly-head"><div><h2 id="monthly-title">Monthly progress</h2><span class="monthly-period">Jun–Dec 2026 · fixed calendar months (independent of reporting period)</span><p>${esc(scope)} · ${esc(teamName)}</p></div><div class="monthly-head-actions"><span class="monthly-badge">Fictional history · Dec* partial</span><button type="button" class="btn monthly-export" id="monthlyCSV">Download all months CSV ↓</button></div></div>
- ${performanceModeControl()}${monthlySelection(rows)}
- <div class="monthly-grid">
- <article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Solid calendar-month trends · audio hours</p><div class="monthly-key"><span><i class="mk dec"></i>Approved audio</span><span><i class="mk goal"></i>Goal</span><span>◇ Dec* partial</span></div>${monthCharts(rows,"delivery")}</article>
- <article class="monthly-card"><h3>First review pass</h3><p class="monthly-sub">Solid calendar-month trend · first-pass yield</p><div class="monthly-key"><span><i class="mk quality"></i>First review pass</span><span>◇ Dec* partial</span></div>${monthCharts(rows,"quality")}</article>
- </div>${project===globalName?monthlyCountryChart(ts):""}<div class="monthly-coverage">${coverageText} No historical effort series (tracking started 29 Dec).</div>
- <p class="monthly-foot">Jun–Nov: fictional illustrative scenarios, not historical records. Dec*: demo through 29 Dec, goal prorated. Blue = performance month; amber = comparison month. ${detail?"Past months and goals are unavailable for a specific difficulty; Dec reflects the selected difficulty.":""}</p>
- <details class="monthly-details"><summary>Exact monthly values and calculation scope</summary><div class="monthly-tablewrap"><table class="monthly-table"><thead><tr><th>Month</th><th>Approved</th><th>Goal</th><th>First review pass</th><th>Basis</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===selectedMonth?'month-row-selected':i===compareMonth?'month-row-compare':''}"><td>${r.label} 2026</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)}${r.n?' ('+r.pass+'/'+r.n+')':''}</td><td>${r.source}</td></tr>`).join("")}</tbody></table></div><p>Months use calendar windows independent of the selected reporting period. Project, team and difficulty are respected; workflow role only filters queue and stage work. All values are fictional, not actual performance or payroll.</p><p>Approval minutes use unique approved clips, once per clip; first-pass yield is first passes divided by first decisions, pooled for global. Goals use sample daily targets (Team A 60 minutes, Team B 30 minutes) scaled by project and calendar days; June–November scenario output and review counts are synthetic, never used in current-period KPIs or current-period PDF/CSV reports.</p></details>
- </section>`;
+  if(performanceGranularity!=="monthly")return datedPerformanceView();
+  const rows=monthlyData(),last=rows.at(-1),chosen=comparisonIndexes(rows,"monthly"),{projects:ps,teams:ts}=monthlyScope(),scope=project===globalName?comparisonTotalLabel():ps[0],teamName=ts.length===2?"All teams":teams[ts[0]],detail=state.difficulty!=="all";
+  const coverage=o=>o.timed==null?"Timing unavailable":o.timed+"/"+o.approvedCount+" fully timed approvals"+(o.audio>0?" · "+mH(o.effort)+" active / "+mH(o.audio)+" audio · "+fmtRatio(o.effort/o.audio)+" pace":" · pace unavailable");
+  return `<section class="monthly-section" aria-labelledby="monthly-title">
+  <div class="monthly-head"><div><h2 id="monthly-title">Monthly progress</h2><span class="monthly-period">${monthName(0)} – ${monthName(rows.length-1)} · calendar months (independent of reporting period)</span><p>${esc(scope)} · ${esc(teamName)}</p></div><div class="monthly-head-actions"><span class="monthly-badge">Fictional history · * partial period</span><button type="button" class="btn monthly-export" id="monthlyCSV">Download all months CSV ↓</button></div></div>
+  ${performanceModeControl()}${monthlySelection(rows)}
+  <div class="compare-chart-heading"><div><h3>Performance trends</h3><p>Full calendar history for context; exact selected-month figures are in the comparison above.</p></div><div class="comparison-band-key"><span><i class="ref-band"></i>Reference</span><span><i class="cmp-band"></i>Other selected months</span><span>◇ Latest partial period</span></div></div>
+  <div class="monthly-grid${rows.length>12?" comparison-full-width":""}">
+  <article class="monthly-card"><h3>Approved audio vs goal</h3><p class="monthly-sub">Calendar-month trends · approved audio hours</p><div class="monthly-key"><span><i class="mk dec"></i>Approved audio</span><span><i class="mk goal"></i>Goal</span></div>${monthCharts(rows,"delivery")}</article>
+  <article class="monthly-card"><h3>First review pass</h3><p class="monthly-sub">First passes / first decisions · no sample = blank</p><div class="monthly-key"><span><i class="mk quality"></i>First review pass</span></div>${monthCharts(rows,"quality")}</article>
+  </div>${project===globalName?monthlyCountryChart(ts):""}
+  <details class="monthly-details"><summary>Timing coverage for selected months</summary><ul class="compare-timing-list">${chosen.map(i=>`<li><strong>${esc(monthName(i))}:</strong> ${coverage(rows[i])}</li>`).join("")}</ul><p>Only complete eligible workflows enter the active/audio ratio. Missing measurements are not backfilled.</p></details>
+  <p class="monthly-foot">All historical values are fictional demonstration data, not actual performance or payroll. Latest December data are partial through 29 Dec 2026. ${detail?"A difficulty filter is applied to the selected data; goals may be unavailable.":""}</p>
+  <details class="monthly-details"><summary>Exact all-month values and calculation scope</summary><div class="monthly-tablewrap"><table class="monthly-table"><thead><tr><th>Month</th><th>Approved</th><th>Goal</th><th>First review pass</th><th>Basis</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===chosen[0]?'month-row-selected':chosen.includes(i)?'month-row-compare':''}"><td>${monthName(i)}</td><td>${mH(r.output)}</td><td>${mH(r.goal)}</td><td>${fmtPct(r.pass,r.n)}${r.n?' ('+r.pass+'/'+r.n+')':''}</td><td>${r.source}</td></tr>`).join("")}</tbody></table></div><p>Months use calendar windows independent of the current reporting period. Project, team and difficulty filters apply; workflow role only filters current queue and stage work. All values are fictional.</p><p>Approval minutes use unique approved clips, once per clip; first-pass yield is first passes divided by first decisions, pooled across selected pilots. Goals combine sample daily targets across eligible teams and covered calendar days; a difficulty-specific goal is unavailable. The history does not change current-period KPIs or current-period PDF/CSV reports.</p></details>
+  </section>`;
 }
-document.addEventListener("change",e=>{
- if(e.target.id!=="month-selected"&&e.target.id!=="month-compare")return;
- const id=e.target.id;if(id==="month-selected"){selectedMonth=+e.target.value;if(selectedMonth===compareMonth)compareMonth=null;}else compareMonth=e.target.value===""?null:+e.target.value;
- const detailsOpen=[...document.querySelectorAll(".monthly-section details")].map(x=>x.open);
- document.querySelector(".monthly-section").outerHTML=monthlyProgress();document.querySelectorAll(".monthly-section details").forEach((d,i)=>d.open=!!detailsOpen[i]);el(id)?.focus({preventScroll:true});
-});
 // Each clip occupies exactly one current status. Work queue entries are stage tasks and can outnumber clips.
 const PIPELINE_STATES=[
  ["approved","Approved","#168457"],["review","QA review","#875dc0"],["tie","Tie-break","#b06c1c"],
@@ -548,8 +682,8 @@ function monthlyCSVData(){
  const series=ps.length>1?[{name:comparisonTotalLabel(),projects:ps},...ps.map(name=>({name,projects:[name]}))]:[{name:ps[0],projects:ps}];
  const head=["Fictional project","View scope","Team scope","Difficulty","Calendar month","Window start","Window end","Source","Approved audio min","Goal audio min","Goal attainment %","First passes","First decisions","First review pass %","Approved clips","Fully timed approvals","Fully timed audio min","Fully timed active min","Active/audio ratio"];
  const lines=series.flatMap(g=>monthlyData({projects:g.projects,teams:ts}).map((r,i)=>{
-   const month=String(6+i).padStart(2,"0"),window="2026-"+month,known=r.output!==null;
-   return [g.name,state.scope,ts.join("+"),state.difficulty,window,window+"-01",window+"-"+String(r.days).padStart(2,"0"),r.source,
+   const window=String(r.year)+"-"+String(r.month).padStart(2,"0"),known=r.output!==null;
+   return [g.name,state.scope,ts.join("+"),state.difficulty,window,dateISO(r.start),dateISO(r.end),r.source,
     r.output,r.goal,r.goal>0&&known?100*r.output/r.goal:null,known?r.pass:null,known?r.n:null,r.n>0?100*r.pass/r.n:null,
     r.approvedCount,r.timed,r.audio,r.effort,r.audio>0?r.effort/r.audio:null];
  }));
@@ -860,12 +994,20 @@ function openDrawer(title,body,trigger){lastFocus=trigger||document.activeElemen
 function closeDrawer(){el("backdrop").classList.remove("show");el("drawer").classList.remove("show");el("drawer").setAttribute("aria-hidden","true");document.body.style.overflow="";lastFocus?.focus?.()}
 
 // Person history is a record-backed, filter-scoped drill-through, not attendance/payroll.
-let personActivity={id:null,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:null,trendGrain:"week",trendMode:"recorded"};
+let personActivity={id:null,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:null,trendGrain:"month",trendMode:"recorded"};
 const fullTaskDate=d=>d==null?"—":new Date(Date.UTC(2026,11,29+d)).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"});
 function activityPerson(id){const p=PEOPLE_MAP[id];return p&&p.project===project&&scopeTeam(p.team)&&(state.scope!=="vendor"||p.project===pilots[0])?p:null}
+function historyDateScope(t){
+ const period=personActivity.period,day=t.state==="Done"?t.doneDay:t.logDay;
+ if(period==="all")return true;
+ if(period==="selected")return timeScope(t);
+ const year=period.match(/^year-(2025|2026)$/);if(year){const y=Number(year[1]);return day!==null&&day>=histDay(y,0,1)&&day<Math.min(1,histDay(y+1,0,1))}
+ const month=period.match(/^month-(\d+)$/);if(month){const m=MONTHS[Number(month[1])];return !!m&&day!==null&&day>=m.start&&day<=m.end}
+ return false;
+}
 function personActivityRows(){
  const p=activityPerson(personActivity.id);if(!p)return [];
- return filtered().clips.flatMap(c=>c.tasks).filter(t=>t.person===p.id&&!t.managerDecision&&roleScope(t)&&(personActivity.period==="all"||timeScope(t)));
+ return (TASKS_BY_PERSON[p.id]||[]).filter(t=>clipScope(CLIP[t.clip])&&!t.managerDecision&&roleScope(t)&&historyDateScope(t));
 }
 function taskActivityRole(t){
  if(t.stage!=="Emotion check")return stageLabel(t.stage);
@@ -876,7 +1018,7 @@ function taskActivityTime(t){return t.active==null?"Not recorded":fmtTime(t.acti
 function personActivityContent(){
  const all=personActivityRows(),done=all.filter(t=>t.state==="Done"),known=all.filter(t=>Number.isFinite(t.active)),unknown=all.length-known.length;
  const clips=new Set(all.map(t=>t.clip)).size,minutes=sum(known,t=>t.active),active=known.length?fmtTime(minutes):"—";
- const scope=personActivity.period==="all"?"All recorded dates":"Selected "+state.range+"-day window";
+ const scope=personActivity.period==="all"?"All recorded dates":personActivity.period==="selected"?"Selected "+state.range+"-day window":personActivity.period.startsWith("year-")?personActivity.period.slice(5)+" calendar year":personActivity.period.startsWith("month-")?monthName(Number(personActivity.period.slice(6))):"Selected dates";
  const stages=STAGES.map(s=>{const r=all.filter(t=>t.stage===s),k=r.filter(t=>Number.isFinite(t.active));return '<div class="history-role">'+stageLabel(s)+'<strong>'+(k.length?fmtTime(sum(k,t=>t.active)):"—")+'</strong>'+r.filter(t=>t.state==="Done").length+' completed · '+r.filter(t=>t.state!=="Done").length+' open'+(r.length>k.length?' · '+(r.length-k.length)+' not timed':'')+'</div>'}).join("");
  const query=personActivity.query.trim().toLowerCase();
  let rows=all.filter(t=>(personActivity.status==="all"||(personActivity.status==="open"?t.state!=="Done":t.state==="Done"))&&(!query||[t.clip,taskActivityRole(t),t.state,t.difficulty,t.id].join(" ").toLowerCase().includes(query)));
@@ -892,14 +1034,12 @@ function trendRoles(p){return p.roles.filter(r=>state.role==="all"||r===state.ro
 function trendDay(y,m,d){return Math.round((Date.UTC(y,m,d)-Date.UTC(2026,11,29))/86400000)}
 const trendRatio=r=>r<1?"<1":fmtRatio(r);
 function trendPeriods(grain){
- const firstRecorded=Math.min(...tasks.filter(t=>t.state==="Done"&&t.doneDay!==null).map(t=>t.doneDay));
- if(grain==="year")return [2024,2025,2026].map(y=>({label:String(y),start:trendDay(y,0,1),end:Math.min(0,trendDay(y+1,0,1)-1),partial:y===2026}));
- if(grain==="month")return [6,7,8,9,10,11].map(m=>({label:new Date(Date.UTC(2026,m,1)).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"}),start:trendDay(2026,m,1),end:Math.min(0,trendDay(2026,m+1,1)-1),partial:m===11||(trendDay(2026,m,1)<firstRecorded&&trendDay(2026,m+1,1)>firstRecorded)}));
- return [-36,-29,-22,-15,-8,-1].map(start=>({label:dayStr(start),start,end:Math.min(0,start+6),partial:start===-1||(start<firstRecorded&&start+6>=firstRecorded)}));
+ const windows=datedWindows({day:"daily",week:"weekly",month:"monthly",year:"yearly"}[grain]||"monthly");
+ return windows.map(w=>({...w,label:String(w.label).replace(/\*$/,""),partial:w.end-w.start+1<w.calendarDays}));
 }
 function individualTrendData(role,grain){
  const p=activityPerson(personActivity.id);if(!p||!trendRoles(p).includes(role))return [];
- const work=filtered().clips.flatMap(c=>c.tasks).filter(t=>t.person===p.id&&t.stage===role&&t.state==="Done"&&!t.managerDecision&&t.doneDay!==null);
+ const work=(TASKS_BY_PERSON[p.id]||[]).filter(t=>clipScope(CLIP[t.clip])&&t.stage===role&&t.state==="Done"&&!t.managerDecision&&t.doneDay!==null);
  return trendPeriods(grain).map(period=>{
   const completed=work.filter(t=>t.doneDay>=period.start&&t.doneDay<=period.end);
   const eligible=completed.filter(t=>Number.isFinite(t.active)&&t.active>0&&t.minutes>0);
@@ -908,23 +1048,23 @@ function individualTrendData(role,grain){
  });
 }
 function scenarioTrendData(grain){
- const ratios=grain==="year"?[5.8,4.7,3.2]:grain==="month"?[5.8,5.2,4.8,4.2,3.8,3.2]:[5.2,4.9,4.7,4.1,3.7,3.2];
- return trendPeriods(grain).map((p,i)=>({...p,partial:false,ratio:ratios[i],completed:null,timed:null,active:null,audio:null}));
+ const periods=trendPeriods(grain),n=Math.max(1,periods.length-1);
+ return periods.map((p,i)=>({...p,partial:false,ratio:5.8-2.6*i/n+.12*Math.sin(i*1.4),completed:null,timed:null,active:null,audio:null}));
 }
 function trendChart(rows,scenario){
- const W=510,H=210,left=42,right=18,top=25,bottom=40,base=H-bottom,pw=W-left-right,ph=base-top;
+ const W=Math.max(510,rows.length*(rows.length>150?13:rows.length>35?23:52)+60),H=210,left=42,right=18,top=25,bottom=40,base=H-bottom,pw=W-left-right,ph=base-top,labelEvery=rows.length>150?14:rows.length>35?4:1;
  const max=Math.max(4,Math.ceil(Math.max(0,...rows.map(r=>r.ratio||0))/4)*4),x=i=>left+pw*(i+.5)/rows.length,y=v=>base-ph*v/max,color=scenario?"#ad782c":"#3454bd";
  let grid="",lines="",points="";
  for(let i=0;i<=4;i++){const v=max*i/4,yy=y(v);grid+='<line x1="'+left+'" x2="'+(W-right)+'" y1="'+yy+'" y2="'+yy+'" stroke="#e6edf6"/><text x="'+(left-6)+'" y="'+(yy+4)+'" text-anchor="end">'+v+'</text>'}
  rows.forEach((r,i)=>{
   const xx=x(i);
-  points+='<text x="'+xx+'" y="'+(base+15)+'" text-anchor="middle">'+esc(r.label)+(r.partial?"*":"")+'</text>';
-  if(r.ratio===null){points+='<text x="'+xx+'" y="'+(base-10)+'" text-anchor="middle">—</text>';return}
+  if(i%labelEvery===0||i===rows.length-1)points+='<text x="'+xx+'" y="'+(base+15)+'" text-anchor="middle">'+esc(r.label)+(r.partial?"*":"")+'</text>';
+  if(r.ratio===null){if(i%labelEvery===0)points+='<text x="'+xx+'" y="'+(base-10)+'" text-anchor="middle">—</text>';return}
   const yy=y(r.ratio),prev=rows[i-1];
   if(prev&&prev.ratio!==null)lines+='<line x1="'+x(i-1)+'" x2="'+xx+'" y1="'+y(prev.ratio)+'" y2="'+yy+'" stroke="'+color+'" stroke-width="2.5" stroke-linecap="round"/>';
-  points+='<circle cx="'+xx+'" cy="'+yy+'" r="4" fill="'+color+'"><title>'+esc(r.label+': '+trendRatio(r.ratio)+(scenario?' illustrative only':' · '+r.timed+' timed of '+r.completed+' completed'))+'</title></circle><text class="trend-point-label" x="'+xx+'" y="'+Math.max(13,yy-9)+'" text-anchor="middle">'+esc(trendRatio(r.ratio))+'</text>';
+  points+='<circle cx="'+xx+'" cy="'+yy+'" r="'+(rows.length>35?3:4)+'" fill="'+color+'"><title>'+esc(r.label+': '+trendRatio(r.ratio)+(scenario?' illustrative only':' · '+r.timed+' timed of '+r.completed+' completed'))+'</title></circle>'+(i%labelEvery===0||i===rows.length-1?'<text class="trend-point-label" x="'+xx+'" y="'+Math.max(13,yy-9)+'" text-anchor="middle">'+esc(trendRatio(r.ratio))+'</text>':'');
  });
- return '<div class="trend-chart" tabindex="0" aria-label="Scrollable individual pace chart"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(scenario?"Illustrative pace scenario, not measured contributor data":"Active hours per source audio hour by period; missing data not connected")+'"><text x="'+left+'" y="12">Active hours / 1 audio hour</text>'+grid+lines+points+'<text x="'+(W/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(scenario?"Illustrative periods (not measured)":"Completion periods · * partial fixture coverage")+'</text></svg></div>';
+ return '<div class="trend-chart" tabindex="0" aria-label="Scrollable individual pace chart"><svg style="min-width:'+Math.min(W,10000)+'px" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+(scenario?"Illustrative pace scenario, not measured contributor data":"Active hours per source audio hour by period; missing data not connected")+'"><text x="'+left+'" y="12">Active hours / 1 audio hour</text>'+grid+lines+points+'<text x="'+(W/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(scenario?"Illustrative periods (not measured)":"Completion periods · * partial fixture coverage")+'</text></svg></div>';
 }
 function individualTrendContent(){
  const scenario=personActivity.trendMode==="scenario",rows=scenario?scenarioTrendData(personActivity.trendGrain):individualTrendData(personActivity.trendRole,personActivity.trendGrain);
@@ -933,19 +1073,19 @@ function individualTrendContent(){
  if(scenario)change="Generic example only — not this person: "+change+" These values are not this contributor’s records.";
  const rowsHTML=rows.map(r=>'<tr><td>'+esc(r.label)+(r.partial?"*":"")+'</td><td>'+(r.ratio===null?"—":esc(trendRatio(r.ratio)))+'</td><td>'+(scenario?"Not measured":r.timed+' / '+r.completed)+'</td><td>'+(r.active===null?"—":r.active+' min')+'</td><td>'+(r.audio===null?"—":r.audio+' min')+'</td></tr>').join("");
  const sample=!scenario&&actual.some(r=>r.timed<5||r.audio<120)?" One or more measured periods has a small sample (fewer than 5 timed tasks or 2 audio hours).":"";
- return '<div class="'+(scenario?"trend-demo":"")+'"><div class="trend-change">'+esc(change)+'</div>'+trendChart(rows,scenario)+'<p class="trend-note">'+(scenario?'Illustrative scenario · amber line · example values are not linked to contributor history; no task or timing evidence and no effect on real totals.':'Recorded fictional task fixture · blue line · gaps/— mean no eligible measured work, not zero. Individual records are only available near the 29 Dec 2026 snapshot; no earlier synthetic personal history is backfilled. Late-November and December fixture coverage is partial; * marks partial observed periods. Chart positions and calculations use exact eligible active/audio minutes; labels display whole numbers (&lt;1 means less than 1 active hour per audio hour).'+sample)+'</p><details class="trend-exact"><summary>Exact period coverage and calculation inputs</summary><div class="table-wrap"><table><thead><tr><th>Period</th><th>Ratio</th><th>Timed / completed</th><th>Active minutes</th><th>Source audio minutes</th></tr></thead><tbody>'+rowsHTML+'</tbody></table></div></details></div>';
+ return '<div class="'+(scenario?"trend-demo":"")+'"><div class="trend-change">'+esc(change)+'</div>'+trendChart(rows,scenario)+'<p class="trend-note">'+(scenario?'Illustrative scenario · amber line · example values are not linked to contributor history; no task or timing evidence and no effect on real totals.':'Recorded fictional task fixture · blue line · gaps/— mean no eligible measured work, not zero. Fictional contributor history covers Jan 2025–29 Dec 2026. Older demo records are generated, not measured employee data. * marks a partial calendar period. Scroll horizontally for all periods. Chart positions and calculations use exact eligible active/audio minutes; labels display whole numbers (&lt;1 means less than 1 active hour per audio hour).'+sample)+'</p><details class="trend-exact"><summary>Exact period coverage and calculation inputs</summary><div class="table-wrap"><table><thead><tr><th>Period</th><th>Ratio</th><th>Timed / completed</th><th>Active minutes</th><th>Source audio minutes</th></tr></thead><tbody>'+rowsHTML+'</tbody></table></div></details></div>';
 }
 function individualTrendPanel(p){
  const roles=trendRoles(p);if(!roles.length)return "";
  if(!roles.includes(personActivity.trendRole))personActivity.trendRole=roles.includes("Annotation")?"Annotation":roles[0];
  const options=(values,selected)=>values.map(([value,label])=>'<option value="'+value+'" '+(selected===value?"selected":"")+'>'+label+'</option>').join("");
- return '<section class="individual-trend" aria-labelledby="individual-trend-title"><h3 id="individual-trend-title" tabindex="-1">Individual pace over time</h3><p class="trend-note">Completed stage tasks only · same contributor, role and '+esc(state.difficulty==="all"?"all difficulties":state.difficulty)+' scope. All recorded dates, independent of the task-list window. Lower time per audio hour does not establish higher quality.</p><div class="trend-controls"><label>Workflow role<select id="trend-role">'+options(roles.map(r=>[r,stageLabel(r)]),personActivity.trendRole)+'</select></label><label>Time grouping<select id="trend-grain">'+options([["week","Weekly"],["month","Monthly"],["year","Yearly"]],personActivity.trendGrain)+'</select></label><label>Data basis<select id="trend-mode">'+options([["recorded","Recorded demo data"],["scenario","Generic example only — not this person"]],personActivity.trendMode)+'</select></label></div><div id="trend-result" aria-live="polite">'+individualTrendContent()+'</div><p class="trend-note">Keep difficulty and role comparable; task mix, handoffs and quality affect pace. Untimed task records and excluded manager decisions are never added to either side. Tie-break timing began 29 Dec 2026; no historical backfill. Active time is an interaction estimate, not payroll.</p></section>';
+ return '<section class="individual-trend" aria-labelledby="individual-trend-title"><h3 id="individual-trend-title" tabindex="-1">Individual pace over time</h3><p class="trend-note">Completed stage tasks only · same contributor, role and '+esc(state.difficulty==="all"?"all difficulties":state.difficulty)+' scope. All recorded dates, independent of the task-list window. Lower time per audio hour does not establish higher quality.</p><div class="trend-controls"><label>Workflow role<select id="trend-role">'+options(roles.map(r=>[r,stageLabel(r)]),personActivity.trendRole)+'</select></label><label>Time grouping<select id="trend-grain">'+options([["day","Daily"],["week","Weekly"],["month","Monthly"],["year","Yearly"]],personActivity.trendGrain)+'</select></label><label>Data basis<select id="trend-mode">'+options([["recorded","Recorded demo data"],["scenario","Generic example only — not this person"]],personActivity.trendMode)+'</select></label></div><div id="trend-result" aria-live="polite">'+individualTrendContent()+'</div><p class="trend-note">Keep difficulty and role comparable; task mix, handoffs and quality affect pace. Untimed task records and excluded manager decisions are never added to either side. Tie-break timing began 29 Dec 2026; no historical backfill. Active time is an interaction estimate, not payroll.</p></section>';
 }
 document.addEventListener("change",e=>{const fields={"trend-role":"trendRole","trend-grain":"trendGrain","trend-mode":"trendMode"};if(fields[e.target.id]){personActivity[fields[e.target.id]]=e.target.value;if(el("trend-result"))el("trend-result").innerHTML=individualTrendContent()}});
 
 function personActivityPanel(){
  const role=state.role==="all"?"All roles":stageLabel(state.role);
- return '<section class="person-history" aria-labelledby="history-title"><h3 id="history-title" tabindex="-1">Individual work history</h3><button class="btn link" data-person-trend-jump>Back to pace trends ↑</button><p class="history-caption">Fictional task records through 29 Dec 2026 · '+esc(role)+' · '+esc(state.difficulty==="all"?"All difficulties":state.difficulty)+'. All recorded dates are the default, subject to current project, team, role and difficulty scope.</p><div class="history-controls"><label>Date scope<select id="activity-period"><option value="all">All recorded dates</option><option value="selected">Selected reporting period</option></select></label><label>Task status<select id="activity-status"><option value="all">All tasks</option><option value="done">Completed tasks</option><option value="open">Open tasks</option></select></label><label>Search clip, role or status<input id="activity-search" type="search" placeholder="e.g. IN- or QA review"></label><label>Sort history<select id="activity-sort"><option value="recent">Latest activity first</option><option value="oldest">Earliest assignment first</option><option value="active">Most tracked time</option></select></label></div><div id="activity-results" aria-live="polite">'+personActivityContent()+'</div><p class="history-policy">Totals and role breakdown follow the date scope; search/status only narrow the task list. Active minutes are interaction estimates, not payroll or attendance; inactivity over 3 minutes is excluded. Missing time is not zero. Tie-break vote timing began 29 Dec 2026, without backfill; manager Decide is excluded. Elapsed time is not active time.</p></section>';
+ return '<section class="person-history" aria-labelledby="history-title"><h3 id="history-title" tabindex="-1">Individual work history</h3><button class="btn link" data-person-trend-jump>Back to pace trends ↑</button><p class="history-caption">Fictional task records from Jan 2025 through 29 Dec 2026 · '+esc(role)+' · '+esc(state.difficulty==="all"?"All difficulties":state.difficulty)+'. All recorded dates are the default, subject to current project, team, role and difficulty scope.</p><div class="history-controls"><label>Date scope<select id="activity-period"><option value="all">All recorded dates</option><option value="selected">Selected reporting period</option><optgroup label="Calendar years"><option value="year-2025">2025</option><option value="year-2026">2026 (through Dec 29)</option></optgroup>'+[2025,2026].map(y=>'<optgroup label="'+y+' months">'+MONTHS.map((m,i)=>m.year===y?'<option value="month-'+i+'">'+esc(monthName(i))+'</option>':"").join("")+'</optgroup>').join("")+'</select></label><label>Task status<select id="activity-status"><option value="all">All tasks</option><option value="done">Completed tasks</option><option value="open">Open tasks</option></select></label><label>Search clip, role or status<input id="activity-search" type="search" placeholder="e.g. IN- or QA review"></label><label>Sort history<select id="activity-sort"><option value="recent">Latest activity first</option><option value="oldest">Earliest assignment first</option><option value="active">Most tracked time</option></select></label></div><div id="activity-results" aria-live="polite">'+personActivityContent()+'</div><p class="history-policy">Totals and role breakdown follow the date scope; search/status only narrow the task list. Active minutes are interaction estimates, not payroll or attendance; inactivity over 3 minutes is excluded. Missing time is not zero. Tie-break vote timing began 29 Dec 2026, without backfill; manager Decide is excluded. Elapsed time is not active time.</p></section>';
 }
 function refreshPersonActivity(){if(el("activity-results"))el("activity-results").innerHTML=personActivityContent()}
 document.addEventListener("input",e=>{if(e.target.id==="activity-search"){personActivity.query=e.target.value;personActivity.page=0;refreshPersonActivity()}});
@@ -953,7 +1093,7 @@ document.addEventListener("change",e=>{const fields={"activity-period":"period",
 
 function openPerson(id,trigger,preserveActivity=false){
  const p=activityPerson(id);if(!p)return;
- if(!preserveActivity||personActivity.id!==id){const entryRole=trigger?.matches?.(".person-time-link")?(state.role==="all"?paceStage:state.role):null;personActivity={id,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:trendRoles(p).includes(entryRole)?entryRole:null,trendGrain:"week",trendMode:"recorded"};}
+ if(!preserveActivity||personActivity.id!==id){const entryRole=trigger?.matches?.(".person-time-link")?(state.role==="all"?paceStage:state.role):null;personActivity={id,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:trendRoles(p).includes(entryRole)?entryRole:null,trendGrain:"month",trendMode:"recorded"};}
  const f=filtered(),r=personRow(p,f),max=Math.max(1,...STAGES.map(s=>r.roles[s].minutes));
  const stageRow=STAGES.map(s=>{const a=r.roles[s];return '<div class="detail-stage"><span>'+ABB[s]+'</span><div><div class="stage-track"><span class="stage-bar" style="width:'+100*a.minutes/max+'%;background:'+COL[s]+'"></span></div><span class="meta">'+a.count+' completed · median elapsed '+fmtElapsed(a.elapsed)+(a.missing?' · '+a.missing+' untracked':'')+'</span></div><b>'+(a.known?fmtTime(a.minutes):"—")+'</b></div>'}).join("");
  const A=annotatedFor(p,f.clips),qa=qaFor(p,f.clips);
@@ -962,7 +1102,7 @@ function openPerson(id,trigger,preserveActivity=false){
  el("activity-period").value=personActivity.period;el("activity-status").value=personActivity.status;el("activity-search").value=personActivity.query;el("activity-sort").value=personActivity.sort;
 }
 function openClip(taskId,trigger){
- const t=tasks.find(a=>a.id===taskId);if(!t||!clipScope(CLIP[t.clip]))return;const c=CLIP[t.clip],timeline=c.tasks.map(a=>'<tr><td>'+ABB[a.stage]+'</td><td>'+esc(a.person?PEOPLE_MAP[a.person].name:a.managerDecision?"Manager Decide":"Unassigned")+'</td><td>'+a.state+'</td><td>'+fmtTime(a.active)+'</td></tr>').join("");
+ const t=TASK_BY_ID[taskId];if(!t||!clipScope(CLIP[t.clip]))return;const c=CLIP[t.clip],timeline=c.tasks.map(a=>'<tr><td>'+ABB[a.stage]+'</td><td>'+esc(a.person?PEOPLE_MAP[a.person].name:a.managerDecision?"Manager Decide":"Unassigned")+'</td><td>'+a.state+'</td><td>'+fmtTime(a.active)+'</td></tr>').join("");
  const vote=c.tasks.find(x=>x.stage==="Tie-break"&&x.state==="Done");
  const info=vote?'<div class="alertbox"><b>'+dayStr(vote.doneDay)+' · '+(vote.managerDecision?"Manager Decide · excluded":vote.vote?"Vote: "+vote.vote.label:"Historical vote · no time backfill")+'</b>'+(vote.vote?'<p>Listened to '+vote.vote.listened+' · saved with this fictional vote.</p><p>22 min interaction window − 4 min without input = 18 min active. Listening duration is separate.</p>':'')+'</div>':"";
  openDrawer("Clip workflow detail",info+(c.qaEvents?'<h3>QA history · '+c.id+'</h3>'+c.qaEvents.map(ev=>'<p>'+dayStr(ev.day)+' · '+ev.label+'</p>').join("")+(c.returned?"<p>Rework effort is included in annotator correction. Separate rework minutes unavailable.</p>":""):"")+'<div class="drawer-person"><span class="avatar">CL</span><div><h2>'+t.clip+'</h2><p>'+teams[c.team]+' · '+c.minutes+' minutes · '+c.difficulty+'</p></div></div><div class="alertbox"><b>'+stageLabel(t.stage)+' · '+t.state+'</b><p>'+esc(t.reason||"No explicit issue reported.")+'</p></div><div class="drawer-metrics"><div class="mini"><p>Stage age</p><b>'+age(t)+'d</b><small>since assignment</small></div><div class="mini"><p>Tracked time</p><b>'+fmtTime(t.active)+'</b><small>active estimate</small></div><div class="mini"><p>Elapsed</p><b>'+fmtElapsed(t.elapsed)+'</b></div></div><div class="detail-section"><h3>Stage history / assignments</h3><div class="detail-table table-wrap"><table><thead><tr><th>Stage</th><th>Person</th><th>Status</th><th>Active</th></tr></thead><tbody>'+timeline+'</tbody></table></div></div><div class="detail-section"><h3>Recommended review</h3><p>'+(t.state==="Blocked"?"Confirm the reported issue, preserve the person’s current assignment, and escalate with clip and reproduction details.":t.state==="Stalled"?"Contact the assignee, check whether they can resume, and use manager re-offer or reassignment only if appropriate.":"Check stage readiness and assign an eligible person if needed.")+'</p><p style="margin-top:8px">In the live system, authorized managers could navigate to Recordings for the official assignment and issue actions. No production action is performed here.</p></div>',trigger);
