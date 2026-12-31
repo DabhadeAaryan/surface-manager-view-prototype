@@ -31,6 +31,9 @@
 </style>
 
 <style>
+.wf-shell{border:1px solid #dce5f3;background:#f8faff;border-radius:14px;padding:18px;min-width:0}.wf-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.wf-head h2{font-size:24px;margin:3px 0}.wf-head p,.wf-scope{color:#52647d;font-size:12px}.wf-scope{margin:10px 0;padding:9px 11px;background:#eaf0fc;border-radius:7px}.wf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.wf-kpis>div{background:#fff;border:1px solid #dfe6f2;border-radius:8px;padding:10px 12px}.wf-kpis b{display:block;font-size:25px;color:#233e77}.wf-kpis span{font-size:12px;color:#52647d}.wf-country{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px;margin:0 0 14px}.wf-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:15px;align-items:start}.wf-flow,.wf-inspector{background:#fff;border:1px solid #dce4f2;border-radius:11px;padding:14px;min-width:0}.wf-flow{display:flex;flex-direction:column;align-items:center;gap:0}.wf-node{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-width:0;width:100%;padding:10px 12px 8px;background:#f6f9ff;border:1px solid #cdd9f2;border-left:4px solid #355be4;border-radius:8px;color:#233655;position:relative}.wf-node:hover,.wf-node[aria-pressed=true]{background:#eaf0ff;border-color:#365de0;box-shadow:0 0 0 1px #365de0}.wf-node strong{font-size:14px}.wf-node small{font-size:12px;color:#405874;margin-top:3px}.wf-node-step{font-size:10px;color:#4c6385;font-weight:650}.wf-node-open{color:#2347bd;font-size:11px;font-weight:650;align-self:flex-end;margin-top:3px}.wf-node.check{border-left-color:#188a8b}.wf-node.decision{border-left-color:#5d63ae;background:#f2f2ff}.wf-node.pass{border-left-color:#168457}.wf-node.tie{border-left-color:#ae6616;background:#fff9ef}.wf-node.logical{border-style:dashed;border-left:4px solid #929eb3;background:#f7f8fb}.wf-arrow{display:flex;flex-direction:column;align-items:center;font-size:18px;line-height:1.1;padding:3px;color:#47648e}.wf-arrow small{font-size:10px;color:#52647d;text-align:center}.wf-pair,.wf-branches{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}.wf-branches>div{display:flex;flex-direction:column;min-width:0}.wf-branches .wf-node{flex:1}.wf-combined{width:100%;background:#f2f5fa;padding:9px;border:1px dashed #9badc9;border-radius:8px}.wf-combined-label{font-size:11px;font-weight:650;color:#415777;margin-bottom:7px}.wf-gate-pair{display:grid;grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr);gap:5px;align-items:stretch}.wf-gate-arrow{font-size:18px;color:#47648e;align-self:center;text-align:center}.wf-return{margin-top:7px}.wf-inspector{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.wf-inspector-head{padding-bottom:9px;border-bottom:1px solid #e5eaf2;margin-bottom:8px}.wf-back-map{display:none;float:right;font-size:11px;padding:4px 7px}.wf-inspector-head h3{font-size:19px;margin:3px 0}.wf-inspector-head p{color:#52647d;font-size:12px}.wf-evidence-count{display:block;font-size:12px;color:#3456b5;margin-top:7px}.wf-select-label{display:block;color:#52647d;font-size:11px;font-weight:600}.wf-inspector select{width:100%;border:1px solid #dce4f2;padding:7px;border-radius:6px;margin:4px 0 10px;background:white;color:#263654;min-width:0}.wf-clip-head{display:flex;flex-direction:column;font-size:17px;color:#243655}.wf-clip-head span{font-size:11px;color:#52647d}.wf-clip-path{background:#edf3ff;border-radius:6px;padding:7px;margin:8px 0;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.wf-task{padding:8px;border:1px solid #dde6f2;border-radius:7px;margin:6px 0;min-width:0}.wf-task>div{display:flex;gap:5px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}.wf-task b{font-size:12px;color:#263b5b}.wf-task p,.wf-task small{font-size:11px;color:#52647d;overflow-wrap:anywhere}.wf-check-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.wf-decision-note,.wf-next,.wf-empty{font-size:12px;padding:8px 9px;border-radius:6px;background:#f1f5fb;color:#405874;margin:7px 0}.wf-next{background:#eef7f2;color:#285c44}.wf-events{font-size:11px;color:#52647d;margin:8px 0}.wf-events summary{cursor:pointer;color:#2347bd;font-weight:650}.wf-sample-list{font-size:12px;margin:0 0 9px;border-bottom:1px solid #e5eaf2;padding-bottom:8px}.wf-sample-list summary{color:#2347bd;font-weight:650;cursor:pointer}.wf-list-scroll{max-height:240px;overflow:auto;margin-top:6px}.wf-list-item{display:block;width:100%;text-align:left;background:white;border:1px solid #e1e7f3;border-radius:5px;margin:4px 0;padding:6px 8px;color:#243655}.wf-list-item b,.wf-list-item small{display:block;font-size:11px}.wf-list-item small{color:#52647d;overflow-wrap:anywhere}.wf-list-item:hover{background:#eef3ff}.wf-policy{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;border-top:1px solid #dfe6f2;padding-top:12px;margin-top:14px;font-size:12px;color:#52647d}.wf-policy summary{color:#2347bd;font-weight:650;cursor:pointer}.wf-policy details{flex:1 1 300px}.wf-policy p{margin:6px 0}
+@media(max-width:850px){.wf-back-map{display:inline-flex}.wf-grid{grid-template-columns:1fr}.wf-inspector{position:static;max-height:none}.wf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-shell{padding:12px}.wf-flow,.wf-inspector{padding:10px}.segmented{flex-wrap:wrap}.segmented button{white-space:normal}.wf-head h2{font-size:20px}}
+</style><style>
 /* Streamlined executive layout: only working navigation and compact decision cues. */
 .shell{display:block;min-height:100vh}.page{max-width:1660px;padding:20px 30px 32px}.workspace-strip{display:flex;align-items:center;gap:12px;margin-bottom:15px;border-bottom:1px solid #dfe5ef;padding-bottom:10px}.workspace-strip .brand{padding:0;margin:0;font-size:15px}.workspace-label{border-left:1px solid #d4dce8;padding-left:12px;color:#596b83;font-size:12px;font-weight:600}.header-row{margin-bottom:10px}.intro{margin:8px 0!important}.tools{margin:8px 0}.brief{margin-bottom:12px}.brief article{padding:14px 16px}.brief strong{font-size:29px;margin:5px 0 3px}.plan{padding:9px 12px;margin:0 0 13px}.plan h3{font-size:15px;margin:0 0 6px}.next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.next-grid .next{background:#f7f9fc;border:1px solid #e4e9f2;border-radius:8px;padding:8px 10px;align-items:flex-start;flex-direction:column;gap:3px;justify-content:space-between}.next-grid .next:first-of-type{background:#eff4ff;border-color:#d6e2ff}.next-grid .next b{font-size:13.5px;line-height:1.3;display:block}.next-grid .next p{font-size:12px;line-height:1.4;margin:3px 0 0}.next-grid .next button{font-size:12px;padding:3px 0;white-space:normal;text-align:left}.next-grid .next:first-of-type button{background:none;color:#2347ce;padding:3px 0}.country-head{display:grid;grid-template-columns:1.2fr repeat(3,1fr) .7fr;gap:12px;padding:8px 12px;color:#52647d;font-size:12px;font-weight:650;border-bottom:1px solid #dfe5ef}.country:not(.total){padding:11px 12px}.country:not(.total) small:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.country:not(.total) b{margin:0 0 3px}.peer-details{border-top:1px solid #e4e9f2;padding-top:10px;margin-top:8px}.peer-details summary{color:#2347bd;cursor:pointer;font-weight:650;font-size:13px;margin-bottom:10px}
 @media(max-width:800px){.page{padding:14px 16px 24px}.next-grid{grid-template-columns:1fr}.next-grid .next{flex-direction:row;align-items:center;gap:12px}.country-head{display:none}.country:not(.total) small:first-child{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}.workspace-strip{margin-bottom:12px}.workspace-label{font-size:11px}.plan{padding:11px}}
@@ -49,7 +52,7 @@
   <div class="intro">
     <div><h2 id="view-title">Team performance</h2><p id="view-subtitle">See who is moving work forward, where effort goes, and what needs support.</p></div>
     <div class="segmented" role="group" aria-label="Overview dashboard view">
-      <button data-view="health">Project health</button><button class="active" data-view="team" aria-pressed="true">Team performance</button><button data-view="queue">Workflow queue</button><button data-view="analysis">Detailed analysis</button>
+      <button data-view="health">Project health</button><button class="active" data-view="team" aria-pressed="true">Team performance</button><button data-view="workflow">Workflow map</button><button data-view="queue">Workflow queue</button><button data-view="analysis">Detailed analysis</button>
     </div>
   </div>
   <div class="demo-banner"><span aria-hidden="true">ℹ</span><span><strong>Illustrative prototype.</strong> All names, clips and figures are fictional. Role permissions are simulated; nothing here connects to Surface production.</span></div>
@@ -95,7 +98,7 @@ for(let j=1;j<4;j++)for(const p of original)PEOPLE.push({...p,id:codes[j]+p.id,n
 let generating=0;
 const PEOPLE_MAP=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
 const teams={A:"Team A",B:"Team B"};
-let project=location.hash==="#pilot-comparison"?globalName:pilots[0];document.getElementById("project").onchange=e=>choosePilot(e.target.value);let seed=62841;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+let project=["#pilot-comparison","#pilot-workflow"].includes(location.hash)?globalName:pilots[0];document.getElementById("project").onchange=e=>choosePilot(e.target.value,state.view==="workflow"?"workflow":"health");let seed=62841;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
 const pick=a=>a[ri(0,a.length-1)];
 const dayStr=d=>{const dt=new Date(Date.UTC(2026,11,29+d));return dt.toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"})};
@@ -219,7 +222,7 @@ function tieInfo(ts){
 }
 function choosePilot(name,view="health"){
  if(state.scope==="vendor"||!options.includes(name))return;
- if(name!==globalName&&location.hash==="#pilot-comparison")history.replaceState(null,"",location.pathname+location.search);
+ if(name!==globalName&&["#pilot-comparison","#pilot-workflow"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
  project=name;state.view=view;state.search="";state.queue="attention";el("filters").open=false;render();window.scrollTo(0,0)
 }
 function portfolio(){
@@ -332,8 +335,101 @@ function pipelineSnapshot(){
  return `<section class="pipeline-panel" aria-labelledby="pipeline-title"><div class="pipeline-title"><div><h3 id="pipeline-title">Workflow pipeline · snapshot</h3><p>Unique clips by current workflow status · 29 Dec 2026</p></div><span class="pipeline-total">${total} clips</span></div>
  <div class="pipeline-bar" role="img" aria-label="${esc(total+" unique clips; "+label)}">${total?rows.filter(r=>r.count).map(r=>`<span style="flex:${r.count};background:${r.color}" title="${r.label}: ${r.count} of ${total} (${(100*r.count/total).toFixed(1)}%)"></span>`).join(""):""}</div>
  <div class="pipeline-legend">${rows.map(r=>`<div class="pipeline-item"><i style="background:${r.color}"></i><span><b>${r.count}</b>${r.label}</span></div>`).join("")}</div>
- <div class="pipeline-foot"><span>One status per clip. Project, team and difficulty filters apply; period and role do not. Open task counts may differ.</span>${project===globalName?'<a href="#pilot-comparison" class="pipeline-action monthly-jump-target">Inspect pilot workflow ›</a>':'<button class="pipeline-action" data-view="queue">Inspect workflow queue ›</button>'}</div></section>`;
+ <div class="pipeline-foot"><span>One status per clip. Project, team and difficulty filters apply; period and role do not. Open task counts may differ.</span>${project===globalName?'<a href="#pilot-workflow" class="pipeline-action monthly-jump-target" data-workflow-open>Inspect pilot workflow ›</a>':'<button class="pipeline-action" data-view="workflow">Inspect pilot workflow ›</button>'}</div></section>`;
 }
+let workflowStage="intake",workflowClipId=null;
+const wfTask=(c,s)=>c.tasks.filter(t=>t.stage===s);
+const wfDone=(c,s)=>wfTask(c,s).some(t=>t.state==="Done");
+const wfChecks=c=>wfTask(c,"Emotion check");
+const wfPaired=c=>wfChecks(c).length===2&&wfChecks(c).every(t=>t.state==="Done")&&new Set(wfChecks(c).map(t=>t.person)).size===2;
+const wfTie=c=>wfTask(c,"Tie-break")[0];
+const wfApproved=c=>c.approvedDay!==null;
+const WF_STAGES=[
+ {id:"intake",title:"Intake & assignment",role:"Manager / vendor lead",desc:"Select and assign an available clip. Awaiting assignment has no annotator.",test:c=>c.status==="ready",metric:cs=>cs.filter(c=>c.status==="ready").length+" awaiting assignment"},
+ {id:"correction",title:"Annotator correction",role:"Annotator",desc:"Correct transcript, speaker attribution and audio segments. This is one stage of full audio annotation.",test:c=>wfTask(c,"Annotation").length>0,metric:cs=>cs.filter(c=>wfDone(c,"Annotation")).length+" corrected"},
+ {id:"check1",title:"Emotion check 1",role:"Independent checker 1",desc:"First checker completes an independent emotion judgement. The first and second checker must be different people.",test:c=>!!wfChecks(c)[0],metric:cs=>cs.filter(c=>wfChecks(c)[0]?.state==="Done").length+" completed"},
+ {id:"check2",title:"Emotion check 2",role:"Independent checker 2",desc:"Second independent check on the same clip. Both decisions are needed before routing.",test:c=>!!wfChecks(c)[1],metric:cs=>cs.filter(c=>wfChecks(c)[1]?.state==="Done").length+" completed"},
+ {id:"agreement",title:"Both checks complete",role:"Agreement decision",desc:"The fixture encodes the disagreement path through a tie-break assignment; agreement is inferred when both checks are complete and no tie-break exists. This is clip routing, not part-level accuracy.",test:wfPaired,metric:cs=>cs.filter(wfPaired).length+" paired clips"},
+ {id:"agree",title:"Agree · bypass tie-break",role:"Direct to Review",desc:"Both checks completed and no tie-break assignment exists in the fixture. Continue straight to review.",test:c=>wfPaired(c)&&!wfTie(c),metric:cs=>cs.filter(c=>wfPaired(c)&&!wfTie(c)).length+" bypassed"},
+ {id:"tie",title:"Disagree · tie-break",role:"Eligible tie-breaker",desc:"Only disagreements require a deciding vote. Original annotator is eligible if role-qualified; neither checker of the same clip may decide. A separate Manager Decide path is excluded from active-time calculations.",test:c=>!!wfTie(c),metric:cs=>cs.filter(c=>!!wfTie(c)).length+" routed · "+cs.filter(c=>wfTie(c)&&wfTie(c).state!=="Done").length+" pending"},
+ {id:"review",title:"Review",role:"Reviewer",desc:"Logical validation gate; review and QA are combined into one QA review event in this fixture. No separate review count, owner or timing is measured.",test:c=>wfTask(c,"QA review").length>0,metric:()=>"Not separately measured"},
+ {id:"qa",title:"QA",role:"Quality assurance",desc:"Validate quality. A returned clip loops back for correction and recheck as required. The demo records combined QA review and resubmission, not individual recheck events.",test:c=>wfTask(c,"QA review").length>0,metric:cs=>cs.filter(c=>wfDone(c,"QA review")).length+" combined approvals"},
+ {id:"rework",title:"Return · correction & recheck",role:"Rework route",desc:"On review return, correct the issue and recheck as required before re-entering Review / QA. Fixture records the first return and resubmission; separate recheck effort is not available.",test:c=>c.returned,metric:cs=>cs.filter(c=>c.returned).length+" returned clips"},
+ {id:"ready",title:"Approved · ready to submit",role:"Handoff",desc:"Full workflow approval recorded; the clip is ready to submit. Approval is not evidence of a completed external submission.",test:wfApproved,metric:cs=>cs.filter(wfApproved).length+" ready"},
+ {id:"submit",title:"Submission",role:"Authorized submission",desc:"Final delivery is a logical gate after approval. No independent submission event, owner or timestamp exists in the fixture.",test:()=>false,metric:()=>"Submission unverified"}
+];
+function workflowEvidenceTasks(c,id){
+ const e=wfChecks(c),tie=wfTie(c);
+ if(id==="intake"||id==="correction")return wfTask(c,"Annotation");
+ if(id==="check1")return e.slice(0,1);
+ if(id==="check2")return e.slice(1,2);
+ if(id==="agreement"||id==="agree")return e;
+ if(id==="tie")return tie?[tie]:[];
+ if(["review","qa","rework","ready"].includes(id))return wfTask(c,"QA review");
+ return [];
+}
+function workflowSnapshot(cs){
+ const pair=cs.filter(wfPaired),routed=cs.filter(c=>!!wfTie(c)),approved=cs.filter(wfApproved);
+ return {total:cs.length,paired:pair.length,agree:pair.filter(c=>!wfTie(c)).length,disagree:routed.length,pending:routed.filter(c=>wfTie(c).state!=="Done").length,approved:approved.length,corrected:cs.filter(c=>wfDone(c,"Annotation")).length,awaiting:cs.filter(c=>c.status==="ready").length,returned:cs.filter(c=>c.returned).length};
+}
+function wfNextAction(c){
+ const blocked=c.tasks.find(t=>t.state==="Blocked"),stalled=c.tasks.find(t=>t.state==="Stalled");
+ if(wfApproved(c))return "Ready for authorized submission; no submission record.";
+ if(blocked)return "Investigate the reported issue, preserve the current assignment and escalate with the clip evidence.";
+ if(stalled)return "Follow up with the assigned person; assess whether a manager re-offer or reassignment is appropriate.";
+ if(c.status==="ready")return "Assign an eligible annotator.";
+ if(c.status==="annotation")return "Complete transcript and speaker correction.";
+ if(c.status==="emotion")return "Complete the outstanding independent emotion check.";
+ if(c.status==="tie")return "Obtain an eligible deciding vote; ask an authorized manager about unresolved decisions.";
+ if(c.status==="review")return "Complete the combined Review / QA checklist; return errors for correction and recheck as needed.";
+ return "Inspect workflow evidence.";
+}
+function workflowSamplePanel(cs){
+ const stage=WF_STAGES.find(s=>s.id===workflowStage)||WF_STAGES[0],matches=cs.filter(stage.test);
+ // Prefer a relevant active sample, otherwise most recent fixture clip.
+ const available=matches.sort((a,b)=>Number(workflowEvidenceTasks(b,stage.id).some(t=>t.state!=="Done"))-Number(workflowEvidenceTasks(a,stage.id).some(t=>t.state!=="Done"))||a.id.localeCompare(b.id));
+ let c=available.find(c=>c.id===workflowClipId)||available[0];workflowClipId=c?.id||null;
+ const person=t=>t.managerDecision?"Manager Decide":t.person?PEOPLE_MAP[t.person]?.name||"Unknown":"Unassigned";
+ const taskCard=(t,label)=>`<div class="wf-task"><div><b>${label}</b><span class="open-pill ${risk(t)?"alert":t.state==="Done"?"good":""}">${t.state}</span></div><p>${esc(person(t))} · ${t.state==="Done"?"Completed "+dayStr(t.doneDay):age(t)+"d since assignment"}</p><small>Active ${t.active===null?(t.managerDecision?"excluded":"not recorded"):fmtTime(t.active)} · elapsed ${fmtElapsed(t.elapsed)}</small>${t.reason?`<p>${esc(t.reason)}</p>`:""}</div>`;
+ let detail="";
+ const evidenceList=available.length?`<details class="wf-sample-list"><summary>Browse all ${available.length} matching clips</summary><div class="wf-list-scroll">${available.map(x=>{const ts=workflowEvidenceTasks(x,stage.id),owner=ts.map(person).join(" / ")||"No measured task",states=ts.map(t=>t.state).join(" / ")||"—",ages=ts.map(t=>t.state==="Done"?"Done":age(t)+"d").join(" / "),act=ts.map(t=>t.active===null?"—":fmtTime(t.active)).join(" / ");return `<button class="wf-list-item" type="button" data-wf-sample="${x.id}"><b>${x.id} · ${x.project} ›</b><small>${esc(owner)} · ${esc(states)} · age ${ages||"—"} · active ${act||"—"}</small></button>`}).join("")}</div></details>`:"";
+ if(c){
+ const e=wfChecks(c),tie=wfTie(c),ann=wfTask(c,"Annotation")[0],qa=wfTask(c,"QA review")[0],observed=workflowEvidenceTasks(c,stage.id);
+ const tieInfoText=tie?(tie.managerDecision?"Manager Decide: time excluded.":tie.state==="Done"&&tie.vote?`Recorded demo vote: ${esc(tie.vote.label)} · listened ${esc(tie.vote.listened)}.`:tie.state==="Done"?"Historical decision; vote detail and active time not backfilled.":"Tie decision pending."):wfPaired(c)?"Agreement route: no tie-break assignment.":"Decision not reached.";
+ detail=`<div class="wf-clip-head"><b>${esc(c.id)}</b><span>${esc(c.project)} · ${esc(teams[c.team])} · ${c.difficulty} · ${c.minutes} min audio</span></div>
+ <div class="wf-clip-path"><span>Current status</span><b>${PIPELINE_STATES.find(x=>x[0]===c.status)?.[1]||c.status}${wfApproved(c)?" · ready to submit":""}</b></div>
+ ${ann?taskCard(ann,"Annotator correction"):""}
+ ${e.length?`<div class="wf-check-pair">${e.map((t,i)=>taskCard(t,"Emotion checker "+(i+1))).join("")}</div>`:""}
+ <p class="wf-decision-note">${tieInfoText}</p>${tie?taskCard(tie,"Tie-break"):""}
+ ${qa?taskCard(qa,"Combined Review / QA event"):""}
+ ${c.qaEvents?`<details class="wf-events"><summary>Review and rework history</summary>${c.qaEvents.map(ev=>`<p>${dayStr(ev.day)} · ${esc(ev.label)}</p>`).join("")}</details>`:""}
+ <p class="wf-next"><b>Next action:</b> ${wfNextAction(c)}</p>
+ ${observed[0]?`<button class="btn" data-clip="${esc(observed[0].id)}">Open recorded task evidence ›</button>`:""}`;
+ }
+ return `<aside class="wf-inspector" id="workflow-inspector" aria-labelledby="wf-inspector-title"><div class="wf-inspector-head"><span class="smalllabel">Selected workflow gate</span><button type="button" class="btn wf-back-map" data-workflow-back>↑ Back to selected stage</button><h3 id="wf-inspector-title" tabindex="-1">${stage.title}</h3><p>${stage.desc}</p><b class="wf-evidence-count">${stage.id==="submit"?"No recorded submission data":available.length+" matching unique clips"}</b></div>
+ ${available.length?`<label class="wf-select-label" for="workflow-clip">Inspect a fictional clip</label><select id="workflow-clip">${available.map(x=>`<option value="${x.id}" ${x.id===workflowClipId?"selected":""}>${x.id} · ${x.project} · ${teams[x.team]}</option>`).join("")}</select>${evidenceList}${detail}`:`<div class="wf-empty">${stage.id==="submit"?"Submission evidence is not available in this prototype. Do not treat approved clips as submitted.":"No clips match this stage and selected filters."}</div>`}
+ </aside>`;
+}
+function workflowView(f){
+ const cs=f.clips,m=workflowSnapshot(cs),global=project===globalName;
+ const node=(id,step,klass="")=>{const x=WF_STAGES.find(s=>s.id===id);return `<button type="button" data-flow-stage="${id}" class="wf-node ${klass}" aria-pressed="${workflowStage===id}"><span class="wf-node-step">${step} · ${x.role}</span><strong>${x.title}</strong><small>${x.metric(cs)}</small><span class="wf-node-open" aria-hidden="true">Inspect ›</span></button>`};
+ const arrow=label=>`<div class="wf-arrow"><span aria-hidden="true">↓</span><small>${label||""}</small></div>`;
+ const scopes=`<div class="wf-scope">Scope: ${esc(project)} · ${esc(state.team==="all"?"All teams":teams[state.team])} · ${esc(state.difficulty==="all"?"All difficulty levels":state.difficulty)} · Snapshot 29 Dec 2026. Unique clip milestones can overlap; role and reporting date do not narrow this lifecycle map.</div>`;
+ return `<section class="wf-shell"><div class="wf-head"><div><span class="smalllabel">Full audio annotation · workflow explorer</span><h2>From assignment to submission</h2><p>Interactive process map with fictional clip evidence. Select any stage or decision route to inspect its records.</p></div><button class="btn" data-view="health">‹ Back to ${global?"Global comparison":"Project health"}</button></div>${scopes}
+ <div class="wf-kpis"><div><b>${m.total}</b><span>Unique clips</span></div><div><b>${m.paired}</b><span>Paired checks complete</span></div><div><b>${m.pending}</b><span>Tie-break pending</span></div><div><b>${m.approved}</b><span>Approved · ready to submit</span></div></div>
+ ${global?`<div class="wf-country"><strong>Pilot drilldown</strong>${pilots.map((n,i)=>`<button type="button" class="btn" data-pilot-map="${i}">${n} · ${cs.filter(c=>c.project===n).length} clips ›</button>`).join("")}</div>`:""}
+ <div class="wf-grid"><div class="wf-flow" aria-label="Process flow diagram">
+ ${node("intake","01")}${arrow("Assign clip")}${node("correction","02")}${arrow("Parallel, independent checks")}
+ <div class="wf-pair">${node("check1","03A","check")}${node("check2","03B","check")}</div>
+ ${arrow("Both decisions required")}${node("agreement","04","decision")}
+ <div class="wf-branches"><div>${arrow("Agree")}${node("agree","A","pass")}</div><div>${arrow("Disagree only")}${node("tie","B","tie")}</div></div>
+ ${arrow("Routes merge after agreement / resolution")}
+ <div class="wf-combined"><div class="wf-combined-label">Review and QA · separate logical gates, one measured demo event<br><b>${cs.filter(c=>c.status==="review").length} clips currently in combined Review / QA</b></div><div class="wf-gate-pair">${node("review","05","logical")}<span class="wf-gate-arrow" aria-label="then">→</span>${node("qa","06")}</div><div class="wf-return">${node("rework","Return ↶","tie")}</div></div>
+ ${arrow("Pass")}${node("ready","07","pass")}${arrow("Authorized delivery")}${node("submit","08","logical")}
+ </div>${workflowSamplePanel(cs)}</div>
+ <div class="wf-policy"><details><summary>Role eligibility, timing and measurement rules</summary><p>Each clip can have two independent checker assignments. Tie-break is only for disagreement; original annotator may tie-break if role-qualified and not one of the two checkers. Manager Decide is a distinct path excluded from active time. Tie-break tracking started 29 Dec; no historic backfill. Active effort excludes gaps over three minutes without input; elapsed includes waiting. Review and QA are logical separate gates but use one fixture event. Returned clips have recorded return/resubmission, not independent recheck timing. Ready for submission is not submitted. Snapshot clip counts are not additive across milestones.</p></details>${global?'<button class="btn" data-view="health">Back to comparison ›</button>':'<button class="btn" data-view="queue">Secondary: inspect open stage tasks ›</button>'}</div></section>`;
+}
+
 // Export exact monthly chart inputs, with a provenance and calendar window for every row.
 function monthlyCSVData(){
  const {projects:ps,teams:ts}=monthlyScope();
@@ -364,7 +460,7 @@ function globalView(){
  <a class="monthly-jump" href="#pilot-comparison">Jump to current pilot comparison ↓</a>
  ${monthlyProgress()}
  ${pipelineSnapshot()}
- <div class="pilot-comparison-label" id="pilot-comparison" tabindex="-1"><h3>Current pilot comparison</h3><p>${esc(el("period").textContent)} · Select any pilot for project details or open its workflow queue.</p><div class="pilot-workflow-choices" role="group" aria-label="Choose a pilot workflow queue"><span>Inspect workflow queue:</span>${pilots.map((name,i)=>`<button type="button" class="btn" data-pilot-queue="${i}" aria-label="Inspect ${name} workflow queue">${name.replace(" Pilot","")} ›</button>`).join("")}</div></div>
+ <div class="pilot-comparison-label" id="pilot-comparison" tabindex="-1"><h3>Current pilot comparison</h3><p>${esc(el("period").textContent)} · Select any pilot for project details or open its workflow map.</p><a href="#pilot-workflow" class="monthly-jump" data-workflow-open>Open full annotation workflow ›</a><div class="pilot-workflow-choices" role="group" aria-label="Choose a pilot workflow map"><span>Inspect workflow map:</span>${pilots.map((name,i)=>`<button type="button" class="btn" data-pilot-map="${i}" aria-label="Inspect ${name} workflow map">${name.replace(" Pilot","")} ›</button>`).join("")}</div></div>
  <div class="country-head" aria-hidden="true"><span>Pilot</span><span>Approved audio</span><span>Audio : human hours</span><span>First review pass</span><span>Overdue</span></div>
  ${rows.map((r,i)=>`<button class="country" data-pilot="${i}"><strong>${r.name} ›</strong>${metrics(r)}</button>`).join("")}
  <p>Target <b>1:4</b> · ${hh(g.effort)} active work for ${hh(g.audio)} fully timed audio. Only overdue counts follow the role filter. Select a pilot for its people, queue and analysis.</p>
@@ -379,16 +475,18 @@ function globalCSV(){
 }
 function jumpToPilotComparison(saveHash=false,inspectWorkflow=false){
  if(state.scope!=="manager")return;
- if(project!==globalName){project=globalName;state.view="health";render()}
+ if(project!==globalName||state.view!=="health"){project=globalName;state.view="health";render()}
  const target=el("pilot-comparison");if(!target)return;
  if(saveHash&&location.hash!=="#pilot-comparison")history.replaceState(null,"",location.pathname+location.search+"#pilot-comparison");
  target.scrollIntoView({block:"start"});
- const focusTarget=inspectWorkflow?target.querySelector("[data-pilot-queue]"):target;
+ const focusTarget=target;
  focusTarget?.focus({preventScroll:true});
 }
 document.addEventListener("click",e=>{
- const queue=e.target.closest("[data-pilot-queue]");
- if(queue){choosePilot(pilots[+queue.dataset.pilotQueue],"queue");return}
+ const map=e.target.closest("[data-pilot-map]");
+ if(map){workflowClipId=null;choosePilot(pilots[+map.dataset.pilotMap],"workflow");return}
+ const open=e.target.closest("[data-workflow-open]");
+ if(open&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();openWorkflow(true);return}
  const pilot=e.target.closest("[data-pilot]");
  if(pilot){choosePilot(pilots[+pilot.dataset.pilot]);return}
  const jump=e.target.closest(".monthly-jump,.monthly-jump-target");
@@ -396,7 +494,13 @@ document.addEventListener("click",e=>{
  if(e.target.id==="summaryCSV")globalCSV();
  if(e.target.id==="monthlyCSV")downloadMonthlyCSV();
 });
-window.addEventListener("hashchange",()=>{if(location.hash==="#pilot-comparison")jumpToPilotComparison()});
+function openWorkflow(saveHash=false){
+ if(state.scope==="manager"&&location.hash==="#pilot-workflow")project=globalName;
+ state.view="workflow";workflowClipId=null;el("filters").open=false;
+ if(saveHash&&project===globalName&&location.hash!=="#pilot-workflow")history.replaceState(null,"",location.pathname+location.search+"#pilot-workflow");
+ render();window.scrollTo(0,0);el("content").focus({preventScroll:true});
+}
+window.addEventListener("hashchange",()=>{if(location.hash==="#pilot-comparison")jumpToPilotComparison();else if(location.hash==="#pilot-workflow"&&state.scope==="manager")openWorkflow()});
 function executive(){
  const f=filtered(),{approved,complete,audio,effort,delta,stage,ranked,hours}=pacePanel(f,true);
  const ann=f.clips.filter(c=>inPeriod(c.annotatedDay)),alerts=f.queue.filter(risk).sort((a,b)=>statusRank[a.state]-statusRank[b.state]||age(b)-age(a));
@@ -609,7 +713,7 @@ function render(){
  el("project").innerHTML=(vendor?[pilots[0]]:options).map(n=>'<option>'+n+'</option>').join("");
  el("project").value=project;el("project").disabled=vendor;
  document.querySelector(".intro").style.setProperty("display",global?"none":"flex","important");
- if(global)state.view="health";
+ if(global&&state.view!=="workflow")state.view="health";
  el("drawer-body").innerHTML="";el("drawer-title").textContent="";
  
  document.body.classList.toggle("deep",state.view==="analysis");
@@ -617,9 +721,9 @@ function render(){
  
  el("range").value=state.range;el("scope").value=state.scope;el("team").value=state.team;el("role").value=state.role;el("difficulty").value=state.difficulty;el("team").disabled=state.scope==="vendor";el("header-role").textContent=state.scope==="vendor"?"Vendor lead view":"Manager view";
  el("period").textContent=dayStr(-(state.range-1))+"–29 Dec 2026";
- const labels={analysis:["Detailed analysis",""],health:["Project health","Track overall progress and quality across the project."],team:["Team performance","See who is moving work forward, where effort goes, and what needs support."],queue:["Workflow queue","Find work that needs attention without relying on a single productivity score."]};el("view-title").textContent=labels[state.view][0];el("view-subtitle").textContent=labels[state.view][1];
+ const labels={workflow:["Workflow map","Explore the complete annotation lifecycle and inspect each gate."],analysis:["Detailed analysis",""],health:["Project health","Track overall progress and quality across the project."],team:["Team performance","See who is moving work forward, where effort goes, and what needs support."],queue:["Workflow queue","Find work that needs attention without relying on a single productivity score."]};el("view-title").textContent=labels[state.view][0];el("view-subtitle").textContent=labels[state.view][1];
  document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===state.view);b.setAttribute("aria-pressed",String(b.dataset.view===state.view))});
- const f=filtered();el("content").innerHTML=global?globalView():state.view==="team"?renderTeam(f):state.view==="health"?landing(f):state.view==="analysis"?analysisView(f):renderQueue(f);
+ const f=filtered();el("content").innerHTML=state.view==="workflow"?workflowView(f):global?globalView():state.view==="team"?renderTeam(f):state.view==="health"?landing(f):state.view==="analysis"?analysisView(f):renderQueue(f);
  if(state.view==="team"){el("table-count").textContent=rowsFor(f).length+" people shown · "+personRows(f).length+" in current scope";el("person-search").addEventListener("input",e=>{state.search=e.target.value;updatePeople(filtered())});el("export").onclick=()=>csvExport(f)}
 }
 function openDrawer(title,body,trigger){lastFocus=trigger||document.activeElement;el("drawer-title").textContent=title;el("drawer-body").innerHTML=body;el("backdrop").classList.add("show");el("drawer").classList.add("show");el("drawer").setAttribute("aria-hidden","false");el("drawer").scrollTop=0;document.body.style.overflow="hidden";el("close").focus()}
@@ -657,8 +761,12 @@ el("view-as").onclick=()=>{state.scope=state.scope==="manager"?"vendor":"manager
 el("definitions").onclick=e=>openDefinitions(e.currentTarget);
 el("close").onclick=closeDrawer;el("backdrop").onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&el("drawer").classList.contains("show"))closeDrawer();if(e.key==="Tab"&&el("drawer").classList.contains("show")){let focusables=[...el("drawer").querySelectorAll("button,a,input,select,[tabindex]:not([tabindex='-1'])")].filter(x=>!x.disabled),first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.addEventListener("change",e=>{if(e.target.id==="workflow-clip"){workflowClipId=e.target.value;el("workflow-inspector").outerHTML=workflowSamplePanel(filtered().clips);el("workflow-clip")?.focus()}});
 document.addEventListener("click",e=>{
- const view=e.target.closest("[data-view]");if(view){state.view=view.dataset.view;el("filters").open=false;render();window.scrollTo(0,0);if(state.view==="analysis")el("content").focus({preventScroll:true});return}
+ const back=e.target.closest("[data-workflow-back]");if(back){const target=document.querySelector("[data-flow-stage=\""+workflowStage+"\"]");target?.scrollIntoView({block:"center"});target?.focus({preventScroll:true});return}
+ const sample=e.target.closest("[data-wf-sample]");if(sample){workflowClipId=sample.dataset.wfSample;el("workflow-inspector").outerHTML=workflowSamplePanel(filtered().clips);el("workflow-clip")?.focus();return}
+ const node=e.target.closest("[data-flow-stage]");if(node){workflowStage=node.dataset.flowStage;workflowClipId=null;document.querySelectorAll("[data-flow-stage]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.flowStage===workflowStage)));el("workflow-inspector").outerHTML=workflowSamplePanel(filtered().clips);if(innerWidth<=850){el("workflow-inspector").scrollIntoView({block:"start"});el("wf-inspector-title").focus({preventScroll:true})}return}
+ const view=e.target.closest("[data-view]");if(view){if(view.dataset.view==="workflow"){openWorkflow(project===globalName);return}if(location.hash==="#pilot-workflow")history.replaceState(null,"",location.pathname+location.search);state.view=view.dataset.view;el("filters").open=false;render();window.scrollTo(0,0);if(state.view==="analysis")el("content").focus({preventScroll:true});return}
  const sort=e.target.closest("[data-sort]");if(sort){const key=sort.dataset.sort;state.dir=state.sort===key?-state.dir:key==="name"?1:-1;state.sort=key;updatePeople(filtered());return}
  const person=e.target.closest("[data-person]");if(person){openPerson(person.dataset.person,person.querySelector?.("button")||person);return}
  const clip=e.target.closest("[data-clip]");if(clip){const origin=clip.closest("#drawer")&&clip.matches(".proof")?lastFocus:null;openClip(clip.dataset.clip,origin||clip);if(origin){const back=document.createElement("button");back.className="btn";back.textContent="‹ Back to evidence";back.onclick=()=>origin.click();el("drawer-body").prepend(back)}return}
@@ -666,7 +774,7 @@ document.addEventListener("click",e=>{
  const mock=e.target.closest("[data-mock]");if(mock){toast(mock.dataset.mock+" belongs to the existing Surface interface. This concept extends Overview only.");return}
 });
 render();
-if(location.hash==="#pilot-comparison")requestAnimationFrame(()=>jumpToPilotComparison());
+if(location.hash==="#pilot-comparison")requestAnimationFrame(()=>jumpToPilotComparison());else if(location.hash==="#pilot-workflow")requestAnimationFrame(()=>openWorkflow());
 </script>
 </body>
 </html>
