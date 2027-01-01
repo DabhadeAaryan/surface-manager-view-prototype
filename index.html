@@ -68,26 +68,35 @@
 .unified-people{margin-bottom:16px;min-width:0}.unified-people .people-head{display:flex;align-items:flex-start;gap:10px;padding:16px 18px}.unified-people .people-head h3{font-size:18px}.unified-controls{display:grid;grid-template-columns:minmax(150px,1fr) minmax(150px,1fr) minmax(160px,1.2fr);gap:10px;padding:0 18px 12px}.unified-controls label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#52647d}.unified-controls select,.unified-controls input{width:100%;min-width:0;background:#fff;color:#243657;border:1px solid #d2dce8;border-radius:7px;padding:8px;font-size:13px}.unified-explain{margin:0 18px 12px;padding:10px 12px;border-radius:7px;background:#edf3fd;color:#30466c;font-size:12px;line-height:1.5}.unified-notes{padding:10px 18px 14px;color:#53647a;font-size:12px;line-height:1.55}.unified-people>details{margin-right:18px!important;margin-left:18px!important}.unified-table{min-width:100%;border-collapse:separate;border-spacing:0}.unified-table th,.unified-table td{vertical-align:middle;white-space:normal;min-width:95px;padding:10px 9px}.unified-table th:first-child,.unified-table td:first-child{position:sticky;left:0;background:#fff;min-width:165px;z-index:1;border-right:1px solid #e3e9f2}.unified-table th:first-child{background:#f4f7fb;z-index:2}.unified-table th button{white-space:normal;text-align:left;line-height:1.35}.unified-table td.unified-total{background:#f0f5fd;color:#263f70}.unified-table td.unified-selected{background:#edf7f6;color:#176865}.unified-table td .meta{font-size:11px;line-height:1.35;white-space:normal}.unified-table .person-cell .avatar{flex:0 0 auto}.unified-table-wrap{max-width:100%;overflow-x:auto}.unified-table-hint{display:none;padding:0 12px 6px;color:#52647d;font-size:11px}.unified-table .value{white-space:nowrap}.unified-table td:nth-last-child(2){min-width:118px}.unified-table td:last-child{min-width:90px}
 @media(max-width:600px){.unified-people .people-head{padding:12px;align-items:center}.unified-people .people-head h3{font-size:16px}.unified-controls{padding:0 12px 10px;grid-template-columns:1fr 1fr;gap:8px}.unified-controls label:last-child{grid-column:1/-1}.unified-explain{margin:0 12px 8px}.unified-notes{padding:10px 12px}.unified-table th:first-child,.unified-table td:first-child{min-width:120px;max-width:135px;padding:9px 7px}.unified-table .avatar{display:none}.unified-table td,.unified-table th{padding:8px 7px;min-width:98px}.unified-table td:nth-last-child(2){min-width:100px}.unified-table td:last-child{min-width:75px}.unified-table .person-name{min-width:0}.unified-people .tfoot-note{display:grid;gap:4px}.unified-table-hint{display:block!important}}
 </style>
+<style>
+.persona-control{display:grid;gap:4px;min-width:230px;justify-items:start}
+.persona-control label{color:#52647d;font-size:11px;font-weight:650}
+.persona-control select{width:100%;min-height:40px;border:1px solid #aabbd7;background:white;color:#243a62;border-radius:8px;padding:8px 12px;font-weight:650;font-size:13px}
+.persona-context{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 13px;border:1px solid #d6e2f4;border-radius:9px;background:#eff4fd;margin:0 0 16px;color:#344f77;font-size:12px;line-height:1.5}
+.persona-context b{font-size:12px;color:#243f73;font-weight:700}
+.persona-context .scope-lock{display:inline-flex;gap:6px;align-items:center;border:1px solid #cbd8ed;background:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:650;white-space:nowrap}
+@media(max-width:700px){.header-row{flex-wrap:wrap;gap:12px}.header-actions,.persona-control{width:100%;min-width:0}.header-actions{display:flex!important}.persona-context{padding:9px 11px;font-size:11.5px}.persona-context .scope-lock{white-space:normal}.persona-control select{width:100%}}
+</style>
 </head>
 <body>
 <div class="shell">
 <main class="page">
-  <div class="workspace-strip"><div class="brand"><span class="brandmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 13c5 1 8-3 9-10M22 9c-5 0-9 2-10 12M5 5c3 5 9 10 15 13"/></svg></span>Surface Scholars</div> <span class="workspace-label">Manager analytics</span></div>
+  <div class="workspace-strip"><div class="brand"><span class="brandmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 13c5 1 8-3 9-10M22 9c-5 0-9 2-10 12M5 5c3 5 9 10 15 13"/></svg></span>Surface Scholars</div> <span class="workspace-label" id="workspace-label">Executive analytics</span></div>
   <div class="crumbs"><span>Projects</span><span>›</span><span><span id="crumb">India Pilot</span> (demo)</span></div>
   <header class="header-row">
     <div class="project-title"><h1><select aria-label="Project" id="project"><option>India Pilot</option></select></h1><span class="badge">Demo data · Simulated access</span></div>
-    <div class="header-actions"><button class="btn" id="view-as" aria-label="Switch demonstration access scope"><span id="header-role">Manager view</span> <span aria-hidden="true">⇄</span></button></div>
+    <div class="header-actions"><div class="persona-control" id="view-as"><label for="scope">Preview access role (demo only)</label><select id="scope" aria-describedby="persona-details"><option value="manager">Executive / Leadership</option><option value="country">Operations / Country Manager</option><option value="vendor">Vendor Lead</option></select></div></div>
   </header>
+  <div class="persona-context" id="persona-details" role="status" aria-live="polite"><b id="header-role"></b><span class="scope-lock" id="persona-assignment"></span><span id="persona-explanation"></span></div>
   <div class="intro">
     <div><h2 id="view-title">Team performance</h2><p id="view-subtitle">See who is moving work forward, where effort goes, and what needs support.</p></div>
     <div class="segmented" role="group" aria-label="Overview dashboard view">
       <button data-view="health">Project health</button><button class="active" data-view="team" aria-pressed="true">Team performance</button><button data-view="workflow">Workflow map</button><button data-view="queue">Workflow queue</button><button data-view="analysis">Detailed analysis</button>
     </div>
   </div>
-  <div class="demo-banner"><span aria-hidden="true">ℹ</span><span><strong>Illustrative prototype.</strong> All names, clips and figures are fictional. Two years of synthetic history are included; recent sample and current workflow are separate. Role permissions are simulated; nothing here connects to Surface production.</span></div>
+  <div class="demo-banner"><span aria-hidden="true">ℹ</span><span><strong>Illustrative prototype.</strong> All names, clips and figures are fictional. Two years of synthetic history are included; recent sample and current workflow are separate. The preview role selector simulates different access views; it is not login or authentication. Nothing here connects to Surface production.</span></div>
   <div class="tools"><details id="filters"><summary>Filters <span id="context"></span></summary><section class="filterbar" aria-label="Dashboard filters">
     <div class="filter date"><label for="range">Reporting period</label><select id="range"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option></select></div>
-    <div class="filter scope"><label for="scope">View as (demo)</label><select id="scope"><option value="manager">Manager · all teams</option><option value="vendor">Vendor lead · Team A</option></select></div>
     <div class="filter"><label for="team">Team</label><select id="team"><option value="all">All teams</option><option value="A">Team A</option><option value="B">Team B</option></select></div>
     <div class="filter"><label for="role">Workflow role</label><select id="role"><option value="all">All roles</option><option value="Annotation">Annotator</option><option value="Emotion check">Emotion check</option><option value="Tie-break">Tie-break</option><option value="Review">Reviewer</option><option value="QA review">QA</option></select></div>
     <div class="filter"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="all">All levels</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></div>
@@ -137,7 +146,15 @@ for(let j=0;j<pilots.length;j++)for(let k=0;k<2;k++)PEOPLE.push({id:(j?codes[j]:
 let generating=0;
 const PEOPLE_MAP=Object.fromEntries(PEOPLE.map(p=>[p.id,p]));
 const teams={A:"Team A",B:"Team B"};
-let project=["#pilot-comparison","#pilot-workflow"].includes(location.hash)?globalName:pilots[0];document.getElementById("project").onchange=e=>choosePilot(e.target.value,state.view==="workflow"?"workflow":"health");let seed=62841;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+// All personas are illustrative and deliberately contain NO real platform authorization.
+const DEMO_ACCESS={
+ manager:{label:"Executive / Leadership",workspace:"Executive analytics",key:"executive",projects:pilots,teams:["A","B"],assignment:"All pilots · all teams",explanation:"View every pilot and compare selected countries across the full portfolio."},
+ country:{label:"Operations / Country Manager",workspace:"Country operations",key:"country",projects:[pilots[0]],teams:["A","B"],assignment:"Assigned: India Pilot · all teams",explanation:"Operate within your assigned country. Country comparisons and company-wide metrics are outside this view."},
+ vendor:{label:"Vendor Lead",workspace:"Vendor operations",key:"vendor",projects:[pilots[0]],teams:["A"],assignment:"Assigned: India Pilot · Team A",explanation:"Review only your assigned vendor team’s work, contributors and quality. Other teams and countries are outside this view."}
+};
+const requestedView=new URLSearchParams(location.search).get("view");
+const initialPersona=Object.keys(DEMO_ACCESS).find(k=>DEMO_ACCESS[k].key===requestedView)||"manager";
+let project=initialPersona==="manager"&&(requestedView==="executive"||["#pilot-comparison","#pilot-workflow"].includes(location.hash))?globalName:pilots[0];document.getElementById("project").onchange=e=>choosePilot(e.target.value,state.view==="workflow"?"workflow":"health");let seed=62841;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
 const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1));
 const pick=a=>a[ri(0,a.length-1)];
 const dayStr=d=>{const dt=new Date(Date.UTC(2026,11,29+d));return dt.toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"})};
@@ -284,13 +301,27 @@ const coverage=t=>t.filter(x=>x.stage==="Tie-break"&&x.active===null&&!x.manager
 const esc=s=>String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const el=id=>document.getElementById(id);
 let selectedCountries=new Set(pilots);
-function comparisonPilots(){return pilots.filter(name=>selectedCountries.has(name))}
+function comparisonPilots(){return state.scope==="manager"?pilots.filter(name=>selectedCountries.has(name)):[]}
 function comparisonTotalLabel(){const ps=comparisonPilots();return ps.length===pilots.length?"All pilots":ps.length===1?ps[0]+" selected":ps.map(n=>n.replace(" Pilot","")).join(" + ")+" combined"}
 function isCustomPortfolio(){return comparisonPilots().length!==pilots.length}
-let state={view:"health",range:14,scope:"manager",team:"all",role:"all",difficulty:"all",search:"",sort:"total",dir:-1,queue:"attention"};
+let state={view:"health",range:14,scope:initialPersona,team:initialPersona==="vendor"?"A":"all",role:"all",difficulty:"all",search:"",sort:"total",dir:-1,queue:"attention"};
 let lastFocus=null,toastTimer;
-function scopeTeam(t){return state.scope==="vendor"?t==="A":state.team==="all"||t===state.team}
-function clipScope(c){return (state.scope==="vendor"?c.project===pilots[0]:project===globalName?comparisonPilots().includes(c.project):c.project===project)&&scopeTeam(c.team)&&(state.difficulty==="all"||c.difficulty===state.difficulty)}
+function persona(){return DEMO_ACCESS[state.scope]||DEMO_ACCESS.vendor}
+function canSeeProject(name){return persona().projects.includes(name)||(state.scope==="manager"&&name===globalName)}
+function canSeeTeam(t){return persona().teams.includes(t)}
+function personWithinAccess(p){return !!p&&persona().projects.includes(p.project)&&canSeeTeam(p.team)}
+function scopeTeam(t){return canSeeTeam(t)&&(state.team==="all"||t===state.team)}
+function clipWithinAccess(c){
+ // The synthetic fixture keeps every stage within the source clip’s country and team. Fail closed for mixed-access clips, rather than expose restricted actors or publish misleading partial workflow totals.
+ return !!c&&persona().projects.includes(c.project)&&canSeeTeam(c.team)&&c.tasks.every(t=>canSeeTeam(t.team)&&(!t.person||personWithinAccess(PEOPLE_MAP[t.person])));
+}
+function clipScope(c){return clipWithinAccess(c)&&(project===globalName?comparisonPilots().includes(c.project):c.project===project)&&scopeTeam(c.team)&&(state.difficulty==="all"||c.difficulty===state.difficulty)}
+function enforcePersonaScope(){
+ if(!canSeeProject(project))project=persona().projects[0];
+ if(persona().teams.length===1)state.team=persona().teams[0];
+ else if(state.team!=="all"&&!canSeeTeam(state.team))state.team="all";
+ if(state.scope!=="manager"&&["#pilot-comparison","#pilot-workflow"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
+}
 function timeScope(t){return (t.state==="Done"?t.doneDay:t.logDay)>=-(state.range-1)&&(t.state==="Done"?t.doneDay:t.logDay)<=0}
 function roleScope(t){return state.role==="all"||t.stage===state.role}
 const inPeriod=d=>d!==null&&d>=-(state.range-1)&&d<=0;
@@ -307,7 +338,7 @@ function contributorSummary(p,f){
  return {all,scoped,done,known,allKnown,selectedTime:known.length?sum(known,t=>t.active):null,allTime:allKnown.length?sum(allKnown,t=>t.active):null,
  selectedPace:timedDone.length?60*sum(timedDone,t=>t.active)/sum(timedDone,t=>t.minutes):null,inWindowOpen:scoped.length-done.length,completedAudio:sum(audioIds,id=>CLIP[id].minutes),completedClips:audioIds.length,queue:snapshot,alerts:snapshot.filter(risk).length};
 }
-function personRows(f){return PEOPLE.filter(p=>p.project===project&&scopeTeam(p.team)&&(state.role==="all"||p.roles.includes(state.role))).map(p=>personRow(p,f))}
+function personRows(f){return PEOPLE.filter(p=>personWithinAccess(p)&&p.project===project&&scopeTeam(p.team)&&(state.role==="all"||p.roles.includes(state.role))).map(p=>personRow(p,f))}
 function svgIcon(kind){const paths={wave:'<path d="M2 11h2l2-6 3 14 3-13 3 8h3"/>',clock:'<circle cx="10" cy="10" r="7.5"/><path d="M10 5v5l4 2"/>',check:'<circle cx="10" cy="10" r="7.5"/><path d="m6 10 3 3 5-6"/>',alert:'<path d="M10 2 19 17H1zM10 7v4m0 3v1"/>',search:'<circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/>',arrow:'<path d="M5 10h10m-4-4 4 4-4 4"/>',download:'<path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/>',users:'<circle cx="7" cy="7" r="3"/><circle cx="15" cy="7" r="2.5"/><path d="M1 17c0-6 12-6 12 0m0-4c3-2 6 0 6 4"/>'};return '<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(paths[kind]||paths.wave)+'</svg>'}
 function kpi(label,value,desc,kind="",cls="",action=""){
  return '<div class="kpi '+cls+'"><div class="kpi-title"><span>'+label+'</span>'+svgIcon(kind)+'</div><div class="kpi-value">'+value+'</div><p>'+desc+'</p>'+action+'</div>';
@@ -331,12 +362,12 @@ function tieInfo(ts){
  return `<details style="margin:12px 0;padding:12px;background:white;border:1px solid #dae2ef;border-radius:10px"><summary style="cursor:pointer;color:#2347bd">Tie-break time · ${timed.length?fmtTime(sum(timed,t=>t.active))+" tracked on votes":"No timed votes"} · ${open} min on open tasks · ${past} historical · ${decide} Decide excluded</summary><p>${tieRule}</p>${ties.sort((a,b)=>b.doneDay-a.doneDay||Number(a.managerDecision)-Number(b.managerDecision)).map(t=>`<button class="proof" data-clip="${t.id}">${dayStr(t.doneDay)} · ${t.clip} · ${t.managerDecision?"Manager Decide · excluded":PEOPLE_MAP[t.person].name+" · "+(t.active===null?"Before tracking":fmtTime(t.active)+" active")} ›</button>`).join("")}</details>`;
 }
 function choosePilot(name,view="health"){
- if(state.scope==="vendor"||!options.includes(name))return;
+ if(!canSeeProject(name))return;
  if(name!==globalName&&["#pilot-comparison","#pilot-workflow"].includes(location.hash))history.replaceState(null,"",location.pathname+location.search);
  project=name;state.view=view;state.search="";state.queue="attention";el("filters").open=false;render();window.scrollTo(0,0)
 }
 function portfolio(){
- if(state.scope!=="manager")return [];
+ if(state.scope!=="manager"||project!==globalName)return [];
  const f=filtered();
  return [...comparisonPilots(),globalName].map(name=>{
  const cs=f.clips.filter(c=>name===globalName||c.project===name);
@@ -356,19 +387,19 @@ const MONTHS=Array.from({length:24},(_,i)=>{
  return {year,month,label:name+" "+String(year).slice(-2)+(end<naturalEnd?"*":""),start,end,days,calendarDays:naturalEnd-start+1,partial:end<naturalEnd};
 });
 function monthGoal(name,team,days){return days*(team==="A"?60:30)*factor(name)}
-function monthlyScope(){return{projects:state.scope==="vendor"?[pilots[0]]:project===globalName?comparisonPilots():[project],teams:state.scope==="vendor"?["A"]:state.team==="all"?["A","B"]:[state.team]}}
+function monthlyScope(){return{projects:(project===globalName?comparisonPilots():[project]).filter(n=>persona().projects.includes(n)),teams:persona().teams.filter(scopeTeam)}}
 const dateMetrics=["output","n","pass","approvedCount","timed","audio","effort"];
 const completeApproval=c=>c.minutes>0&&c.tasks.every(t=>t.state==="Done"&&Number.isFinite(t.active)&&t.active>0)&&["Annotation","Review","QA review"].every(stage=>c.tasks.some(t=>t.stage===stage))&&new Set(c.tasks.filter(t=>t.stage==="Emotion check").map(t=>t.person).filter(Boolean)).size===2;
 const DATED_CACHE=new Map();
 function periodAggregate(windows,override){
- const {projects:ps,teams:ts}=override||monthlyScope(),all=state.difficulty==="all";
- const key=ps.join("|")+";"+ts.join("|")+";"+state.difficulty;
+ const req=override||monthlyScope(),ps=req.projects.filter(n=>persona().projects.includes(n)),ts=req.teams.filter(canSeeTeam),all=state.difficulty==="all";
+ const key=state.scope+";"+ps.join("|")+";"+ts.join("|")+";"+state.difficulty;
  let daily=DATED_CACHE.get(key);
  if(!daily){
    daily=Array.from({length:1-HIST_START},()=>Object.fromEntries(dateMetrics.map(k=>[k,0])));
    const row=d=>d===null||d<HIST_START||d>0?null:daily[d-HIST_START];
    for(const c of ALL_DATED_CLIPS){
-     if(!ps.includes(c.project)||!ts.includes(c.team)||(!all&&c.difficulty!==state.difficulty))continue;
+     if(!clipWithinAccess(c)||!ps.includes(c.project)||!ts.includes(c.team)||(!all&&c.difficulty!==state.difficulty))continue;
      const a=row(c.approvedDay);if(a){a.output+=c.minutes;a.approvedCount++;if(completeApproval(c)){a.timed++;a.audio+=c.minutes;a.effort+=c.tasks.reduce((s,t)=>s+t.active,0)}}
      const d=row(c.firstDecisionDay);if(d){d.n++;if(c.firstPass)d.pass++}
    }
@@ -534,7 +565,7 @@ function datedPerformanceCSVData(){
 }
 function downloadDatedCSV(){
  const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"',a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob(["\ufeff",datedPerformanceCSVData().map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=(project===globalName?comparisonTotalLabel():project).replace(/[^a-z0-9]+/gi,"-")+"-"+performanceGranularity+"-fixture-DEMO.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+ a.href=URL.createObjectURL(new Blob(["\ufeff",datedPerformanceCSVData().map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=(project===globalName?comparisonTotalLabel():project).replace(/[^a-z0-9]+/gi,"-")+"-"+(state.team==="all"?"All-teams":teams[state.team].replaceAll(" ","-"))+"-"+performanceGranularity+"-fixture-DEMO.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
 }
 function datedCountryComparisonTable(rows,series,mode){
   const chosen=comparisonIndexes(rows,mode);
@@ -725,20 +756,22 @@ function downloadMonthlyCSV(){
  const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  const body=monthlyCSVData().map(r=>r.map(quote).join(",")).join("\r\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",body],{type:"text/csv;charset=utf-8"}));
- a.download=(project===globalName?(isCustomPortfolio()?comparisonTotalLabel().replace(/[^a-z0-9]+/gi,"-"):"Global"):project.replace(/[^a-z0-9]+/gi,"-"))+"-monthly-progress-DEMO.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+ a.download=(project===globalName?(isCustomPortfolio()?comparisonTotalLabel().replace(/[^a-z0-9]+/gi,"-"):"Global"):project.replace(/[^a-z0-9]+/gi,"-"))+"-"+(state.team==="all"?"All-teams":teams[state.team].replaceAll(" ","-"))+"-monthly-progress-DEMO.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000);
 }
 function countryComparisonControls(){
+ if(state.scope!=="manager")return "";
  const ps=comparisonPilots();
  return `<fieldset class="country-mode"><legend>Choose countries to compare</legend><div class="country-pills">${pilots.map(n=>`<label class="country-choice"><input type="checkbox" data-country-select value="${n}" ${ps.includes(n)?"checked":""} ${ps.length===1&&ps[0]===n?"disabled":""}><span>${n.replace(" Pilot","")}</span></label>`).join("")}</div><button type="button" class="btn" id="country-reset" ${ps.length===pilots.length?"disabled":""}>Select all pilots</button><p><b>${ps.length} of ${pilots.length} selected.</b> Current totals, monthly charts, pipeline, workflow and exports use only selected pilots. At least one must remain selected.</p></fieldset>`;
 }
 document.addEventListener("change",e=>{
- if(!e.target.matches("[data-country-select]"))return;
+ if(state.scope!=="manager"||!e.target.matches("[data-country-select]"))return;
  const name=e.target.value;if(!pilots.includes(name))return;
  if(e.target.checked)selectedCountries.add(name);else if(selectedCountries.size>1)selectedCountries.delete(name);
  workflowClipId=null;render();[...document.querySelectorAll("[data-country-select]")].find(x=>x.value===name)?.focus({preventScroll:true});
 });
-document.addEventListener("click",e=>{if(e.target.id==="country-reset"){selectedCountries=new Set(pilots);workflowClipId=null;render();document.querySelector("[data-country-select]")?.focus({preventScroll:true});}});
+document.addEventListener("click",e=>{if(state.scope==="manager"&&e.target.id==="country-reset"){selectedCountries=new Set(pilots);workflowClipId=null;render();document.querySelector("[data-country-select]")?.focus({preventScroll:true});}});
 function globalView(){
+ if(state.scope!=="manager"||project!==globalName)return "";
  const rows=portfolio(),g=rows.pop();
  const shortfall=rows.slice().sort((a,b)=>(a.output/a.goal)-(b.output/b.goal))[0],overdue=rows.slice().sort((a,b)=>b.late-a.late)[0];
  const cell=(title,v,sub)=>`<div><small>${title}</small><b>${v}</b><small>${sub}</small></div>`;
@@ -792,8 +825,12 @@ function openWorkflow(saveHash=false){
  if(saveHash&&project===globalName&&location.hash!=="#pilot-workflow")history.replaceState(null,"",location.pathname+location.search+"#pilot-workflow");
  render();window.scrollTo(0,0);el("content").focus({preventScroll:true});
 }
-window.addEventListener("hashchange",()=>{if(location.hash==="#pilot-comparison")jumpToPilotComparison();else if(location.hash==="#pilot-workflow"&&state.scope==="manager")openWorkflow()});
+window.addEventListener("hashchange",()=>{
+ if(state.scope!=="manager"&&["#pilot-comparison","#pilot-workflow"].includes(location.hash)){enforcePersonaScope();toast("This demo view is limited to its assigned scope.");return}
+ if(location.hash==="#pilot-comparison")jumpToPilotComparison();else if(location.hash==="#pilot-workflow")openWorkflow()
+});
 function executive(){
+ enforcePersonaScope();
  const f=filtered(),{approved,complete,audio,effort,delta,stage,ranked,hours}=pacePanel(f,true);
  const ann=f.clips.filter(c=>inPeriod(c.annotatedDay)),alerts=f.queue.filter(risk).sort((a,b)=>statusRank[a.state]-statusRank[b.state]||age(b)-age(a));
  const team=state.scope==="vendor"?"Team A":teams[state.team]||"All teams";
@@ -804,9 +841,9 @@ function executive(){
   y-=size+7;
  }
  function section(value){y-=13;line(value,14)}
- line("SURFACE    /    MANAGER OVERVIEW                                          DEMO DATA    /    01",11);
- y-=10;line("Executive summary",24);
- line((project===globalName&&isCustomPortfolio()?comparisonTotalLabel():project)+" | "+el("period").textContent+"   |   "+team+"   |   "+state.scope+"   |   "+(state.difficulty==="all"?"All levels":state.difficulty)+"   |   "+(state.role==="all"?"All roles":state.role));
+ line("SURFACE    /    "+(state.scope==="manager"?"EXECUTIVE OVERVIEW":state.scope==="country"?"COUNTRY OPERATIONS":"VENDOR OPERATIONS")+"                                          DEMO DATA    /    01",11);
+ y-=10;line(state.scope==="manager"?"Executive summary":state.scope==="country"?"Country operations report":"Vendor team report",24);
+ line((project===globalName&&isCustomPortfolio()?comparisonTotalLabel():project)+" | "+el("period").textContent+"   |   "+team+"   |   "+persona().label+"   |   "+(state.difficulty==="all"?"All levels":state.difficulty)+"   |   "+(state.role==="all"?"All roles":state.role));
  line("Generated "+new Date().toISOString().slice(0,10)+" UTC    /    Fictional contributors and estimated active time",10);
  if(project===globalName){
  const rows=portfolio();
@@ -854,7 +891,7 @@ function executive(){
  let pdf="%PDF-1.4\n",xref="xref\n0 7\n0000000000 65535 f \n";
  objects.forEach((o,i)=>{xref+=String(pdf.length).padStart(10,"0")+" 00000 n \n";pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
  pdf+=xref+"trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n"+pdf.length+"\n%%EOF";
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="Surface-Executive-"+(project===globalName&&isCustomPortfolio()?comparisonTotalLabel():project)+"-"+team.replaceAll(" ","-")+"-"+state.range+"d.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));a.download="Surface-"+(state.scope==="manager"?"Executive":state.scope==="country"?"Country-Operations":"Vendor-Team")+"-"+(project===globalName&&isCustomPortfolio()?comparisonTotalLabel():project)+"-"+team.replaceAll(" ","-")+"-"+state.range+"d.pdf";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 el("executive").onclick=executive;
 
@@ -917,7 +954,7 @@ function pacePanel(f,report=false){
  const audio=sum(complete,c=>c.minutes), effort=sum(complete,c=>sum(c.tasks,t=>t.active)), delta=effort-4*audio;
  const hours=m=>(m/60).toFixed(2)+" h";
  const stage=state.role==="all"?paceStage:state.role;
- const rows=PEOPLE.filter(p=>p.project===project&&scopeTeam(p.team)&&p.roles.includes(stage)).map(p=>{
+ const rows=PEOPLE.filter(p=>personWithinAccess(p)&&p.project===project&&scopeTeam(p.team)&&p.roles.includes(stage)).map(p=>{
   const work=f.tasks.filter(t=>t.difficulty===(state.difficulty==="all"?"Medium":state.difficulty)&&t.person===p.id&&t.stage===stage&&t.state==="Done");
   const a=sum(work,t=>t.minutes),h=sum(work,t=>t.active),qa=work.map(t=>CLIP[t.clip]).filter(c=>inPeriod(c.firstDecisionDay)&&c.firstPass!==null);
   return {p,a,h,n:work.length,x:h/a,ok:work.every(timed)&&a>=120&&work.length>=5,quality:qa.length?qa.filter(c=>c.firstPass).length+"/"+qa.length:"—"};
@@ -986,7 +1023,7 @@ function operations(f){
  <p>Clearance assumes no arrivals and unchanged staffing. Stages run in parallel. Select a stage to inspect age, elapsed time and owners.</p></details>
  <details><summary>Metric dictionary &amp; assumptions</summary>
  <p><b>Priority.</b> Most open tasks aged 3+ calendar days since assignment, then largest queue. This illustrative SLA applies to each stage. Queue age uses the snapshot date, independent of reporting period.</p>
- <p><b>Capacity.</b> Arrivals count stage assignments in the period. Illustrative daily audio goal is 1 h for A and 0.5 h for B, scaled to 75% for China and Brazil and 50% for Indonesia. Open tasks ÷ completed tasks per calendar day, rounded up. Each emotion check is a task. Below 5 completions we withhold estimates. Confidence is moderate from 20 completions over at least 14 days, otherwise low. This heuristic ignores new work, complexity changes and downstream demand.</p>
+ <p><b>Capacity.</b> Arrivals count stage assignments in the period. Illustrative daily audio goal uses only the selected team capacity within this project. Open tasks ÷ completed tasks per calendar day, rounded up. Each emotion check is a task. Below 5 completions we withhold estimates. Confidence is moderate from 20 completions over at least 14 days, otherwise low. This heuristic ignores new work, complexity changes and downstream demand.</p>
  <p><b>Time.</b> Elapsed runs from assignment to completion. Non-active time subtracts tracked labor and includes breaks and off-hours. It cannot isolate avoidable waiting.</p>
  <p><b>Yield.</b> First-pass approvals ÷ approvals. Quality-adjusted minutes count only first-pass audio divided by all active hours on fully timed approvals, including reworked clips. Missing time can bias this sample. QA decisions below use decision dates.</p></details></section>`
 }
@@ -1063,13 +1100,19 @@ function renderQueue(f){
 }
 function updatePeople(f){if(!el("person-table"))return;el("person-table").innerHTML=renderPersonTable(f);el("table-count").textContent=rowsFor(f).length+" people shown · "+personRows(f).length+" in current scope";}
 function render(){
- const vendor=state.scope==="vendor";
- if(vendor){project=pilots[0];state.team="A"}
- const global=project===globalName;
- document.title="Surface Scholars | "+project;
+ enforcePersonaScope();
+ const vendor=state.scope==="vendor",restricted=state.scope!=="manager",global=project===globalName,a=persona();
+ document.title="Surface Scholars | "+project+" · "+a.label;
+ document.body.dataset.accessScope=a.key;
+ el("workspace-label").textContent=a.workspace;
+ el("header-role").textContent=a.label;
+ el("persona-assignment").textContent=a.assignment;
+ el("persona-explanation").textContent=a.explanation;
  el("crumb").textContent=project;
- el("project").innerHTML=(vendor?[pilots[0]]:options).map(n=>'<option>'+n+'</option>').join("");
- el("project").value=project;el("project").disabled=vendor;
+ el("project").innerHTML=(restricted?a.projects:options).map(n=>'<option>'+n+'</option>').join("");
+ el("project").value=project;el("project").disabled=restricted;
+ el("team").innerHTML=(vendor?[]:['<option value="all">All teams</option>']).concat(a.teams.map(t=>'<option value="'+t+'">'+teams[t]+'</option>')).join("");
+ el("executive").textContent=(state.scope==="manager"?"Current-period executive":state.scope==="country"?"Current-period country":"Current-period vendor team")+" PDF ↓";
  document.querySelector(".intro").style.setProperty("display",global?"none":"flex","important");
  if(global&&state.view!=="workflow")state.view="health";
  el("drawer-body").innerHTML="";el("drawer-title").textContent="";
@@ -1077,7 +1120,7 @@ function render(){
  document.body.classList.toggle("deep",state.view==="analysis");
  el("context").textContent=[state.view==="health"?"":dayStr(1-state.range)+"–29 Dec 2026",state.scope==="vendor"?"Vendor · A":teams[state.team]||"All teams",state.role==="all"?"":stageLabel(state.role),state.difficulty==="all"?"":state.difficulty].filter(Boolean).join(" · ");
  
- el("range").value=state.range;el("scope").value=state.scope;el("team").value=state.team;el("role").value=state.role;el("difficulty").value=state.difficulty;el("team").disabled=state.scope==="vendor";el("header-role").textContent=state.scope==="vendor"?"Vendor lead view":"Manager view";
+ el("range").value=state.range;el("scope").value=state.scope;el("team").value=state.team;el("role").value=state.role;el("difficulty").value=state.difficulty;el("team").disabled=vendor;
  el("period").textContent=dayStr(-(state.range-1))+"–29 Dec 2026";
  const labels={workflow:["Workflow map","Explore the complete annotation lifecycle and inspect each gate."],analysis:["Detailed analysis",""],health:["Project health","Track overall progress and quality across the project."],team:["Team performance","See who is moving work forward, where effort goes, and what needs support."],queue:["Workflow queue","Find work that needs attention without relying on a single productivity score."]};el("view-title").textContent=labels[state.view][0];el("view-subtitle").textContent=labels[state.view][1];
  document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("active",b.dataset.view===state.view);b.setAttribute("aria-pressed",String(b.dataset.view===state.view))});
@@ -1090,7 +1133,7 @@ function closeDrawer(){el("backdrop").classList.remove("show");el("drawer").clas
 // Person history is a record-backed, filter-scoped drill-through, not attendance/payroll.
 let personActivity={id:null,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:null,trendGrain:"month",trendMode:"recorded"};
 const fullTaskDate=d=>d==null?"—":new Date(Date.UTC(2026,11,29+d)).toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"});
-function activityPerson(id){const p=PEOPLE_MAP[id];return p&&p.project===project&&scopeTeam(p.team)&&(state.scope!=="vendor"||p.project===pilots[0])?p:null}
+function activityPerson(id){const p=PEOPLE_MAP[id];return personWithinAccess(p)&&p.project===project&&scopeTeam(p.team)?p:null}
 function historyDateScope(t){
  const period=personActivity.period,day=t.state==="Done"?t.doneDay:t.logDay;
  if(period==="all")return true;
@@ -1228,25 +1271,38 @@ function openClip(taskId,trigger){
  const info=vote?'<div class="alertbox"><b>'+dayStr(vote.doneDay)+' · '+(vote.managerDecision?"Manager Decide · excluded":vote.vote?"Vote: "+vote.vote.label:"Historical vote · no time backfill")+'</b>'+(vote.vote?'<p>Listened to '+vote.vote.listened+' · saved with this fictional vote.</p><p>22 min interaction window − 4 min without input = 18 min active. Listening duration is separate.</p>':'')+'</div>':"";
  openDrawer("Clip workflow detail",info+(c.qaEvents?'<h3>QA history · '+c.id+'</h3>'+c.qaEvents.map(ev=>'<p>'+dayStr(ev.day)+' · '+ev.label+'</p>').join("")+(c.returned?"<p>Rework effort is included in annotator correction. Separate rework minutes unavailable.</p>":""):"")+'<div class="drawer-person"><span class="avatar">CL</span><div><h2>'+t.clip+'</h2><p>'+teams[c.team]+' · '+c.minutes+' minutes · '+c.difficulty+'</p></div></div><div class="alertbox"><b>'+stageLabel(t.stage)+' · '+t.state+'</b><p>'+esc(t.reason||"No explicit issue reported.")+'</p></div><div class="drawer-metrics"><div class="mini"><p>Stage age</p><b>'+age(t)+'d</b><small>since assignment</small></div><div class="mini"><p>Tracked time</p><b>'+fmtTime(t.active)+'</b><small>active estimate</small></div><div class="mini"><p>Elapsed</p><b>'+fmtElapsed(t.elapsed)+'</b></div></div><div class="detail-section"><h3>Stage history / assignments</h3><div class="detail-table table-wrap"><table><thead><tr><th>Stage</th><th>Person</th><th>Status</th><th>Active</th></tr></thead><tbody>'+timeline+'</tbody></table></div></div><div class="detail-section"><h3>Recommended review</h3><p>'+(t.state==="Blocked"?"Confirm the reported issue, preserve the person’s current assignment, and escalate with clip and reproduction details.":t.state==="Stalled"?"Contact the assignee, check whether they can resume, and use manager re-offer or reassignment only if appropriate.":"Check stage readiness and assign an eligible person if needed.")+'</p><p style="margin-top:8px">In the live system, authorized managers could navigate to Recordings for the official assignment and issue actions. No production action is performed here.</p></div>',trigger);
 }
-function openDefinitions(trigger){openDrawer("Metric definitions",'<dl class="definition-list"><div><dt>Corrected / approved audio</dt><dd>Sum each completed clip’s duration once for the selected team, difficulty and completion date; approval completes the full audio annotation process; correction is the initial step. Two checkers do not create twice the delivered audio.</dd></div><div><dt>Tracked work by role</dt><dd>Sum recorded active minutes linked to task/role and person, excluding gaps longer than 3 minutes. Includes accrued time on current work whose latest activity is inside the selected period. This is an estimate, not attendance, payroll or proof of productivity.</dd></div><div><dt>Tie-break coverage</dt><dd>'+tieRule+' A dash is unmeasured or not applicable, not automatically zero. Demonstration records mirror this boundary.</dd></div><div><dt>Elapsed versus pace</dt><dd>Elapsed is time since stage assignment, including waiting or breaks. Annotator correction pace (minutes per 5 minutes of source audio) uses timed correction active minutes divided by the corresponding source audio minutes, multiplied by five. This is correction only; the 1:4 target covers the full workflow, not correction alone. Compare like difficulty and role.</dd></div><div><dt>QA first-pass rate</dt><dd>Number of corrected clips accepted on first QA decision divided by reviewed clips attributed to that annotator, with review in the period. Sample of fewer than five is flagged; zero reviewed is unknown.</dd></div><div><dt>Open alerts / queue</dt><dd>Count outstanding blocked or stalled stage tasks as of the snapshot rather than the reporting window. A clip may have more than one emotion assignment; each is a separate task. Validate the reason before intervention.</dd></div><div><dt>Role and vendor access</dt><dd>Manager view can inspect both fictional teams; vendor lead sees only Team A in the simulation. Production authorization must be enforced server-side and mirrored in exports.</dd></div><div><dt>Demo data</dt><dd>All values are generated from the same fictional clip and task records. This is a design demonstration, not a live integration or evaluation of real colleagues.</dd></div></dl>',trigger)}
+function openDefinitions(trigger){openDrawer("Metric definitions",'<dl class="definition-list"><div><dt>Corrected / approved audio</dt><dd>Sum each completed clip’s duration once for the selected team, difficulty and completion date; approval completes the full audio annotation process; correction is the initial step. Two checkers do not create twice the delivered audio.</dd></div><div><dt>Tracked work by role</dt><dd>Sum recorded active minutes linked to task/role and person, excluding gaps longer than 3 minutes. Includes accrued time on current work whose latest activity is inside the selected period. This is an estimate, not attendance, payroll or proof of productivity.</dd></div><div><dt>Tie-break coverage</dt><dd>'+tieRule+' A dash is unmeasured or not applicable, not automatically zero. Demonstration records mirror this boundary.</dd></div><div><dt>Elapsed versus pace</dt><dd>Elapsed is time since stage assignment, including waiting or breaks. Annotator correction pace (minutes per 5 minutes of source audio) uses timed correction active minutes divided by the corresponding source audio minutes, multiplied by five. This is correction only; the 1:4 target covers the full workflow, not correction alone. Compare like difficulty and role.</dd></div><div><dt>QA first-pass rate</dt><dd>Number of corrected clips accepted on first QA decision divided by reviewed clips attributed to that annotator, with review in the period. Sample of fewer than five is flagged; zero reviewed is unknown.</dd></div><div><dt>Open alerts / queue</dt><dd>Count outstanding blocked or stalled stage tasks as of the snapshot rather than the reporting window. A clip may have more than one emotion assignment; each is a separate task. Validate the reason before intervention.</dd></div><div><dt>Role and vendor access</dt><dd>Executive / Leadership may inspect all pilots and teams. Operations / Country Manager sees only its assigned India Pilot teams. Vendor Lead sees only its assigned India Team A. Mixed-access clips would be excluded rather than display other teams or incomplete workflow totals. Scope applies to charts, drill-downs and reports. The selector demonstrates views using public fictional fixtures; it is not authentication. Real access needs server-side identity, assignment-based authorization, and scoped data retrieval and export.</dd></div><div><dt>Demo data</dt><dd>All values are generated from the same fictional clip and task records. This is a design demonstration, not a live integration or evaluation of real colleagues.</dd></div></dl>',trigger)}
 function csvExport(f){let rows=rowsFor(f),head=["Project","Person","Team","Role scope","Correction active min","Correction completed","Emotion active min","Emotion completed","Tie-break active min","Tie-break completed","Tie-break completed without time","Review active min","Review completed","QA active min","QA completed","Selected scope active min","Selected scope completed","Unique corrected minutes","Passed at first decision","First QA decisions","Open tasks (snapshot)","Alerts (snapshot)","Data snapshot","Reporting period","Scope","Difficulty"];const unassigned=Object.keys(teams).filter(scopeTeam).map(team=>({team,tasks:f.queue.filter(t=>!t.person&&t.team===team)})).filter(x=>x.tasks.length);
  const subtotal=unassigned.map(x=>[project,"Unassigned (open only)",teams[x.team],state.role,...Array(16).fill(""),x.tasks.length,x.tasks.filter(risk).length,"DEMO 2026-12-29",state.range+" days",state.scope,state.difficulty]);
  head.push("Timed tie-break votes from 29 Dec 2026","Completed vote active min","Open tie-break active min","Time policy","All-role active min (same scope)","Completed-task unique source audio min (selected roles)","Completed-task distinct clips (selected roles)","Open tasks with in-period activity (selected roles)","Role pace active min per source audio h (timed completions only)");
  const policy="No backfill | Manager Decide excluded | Click/key gaps over 3 min excluded | Not payroll";
  subtotal.forEach(row=>row.push("","","",policy,"","","","",""));
- let content=[head,...rows.map(r=>[project,r.p.name,teams[r.p.team],state.role,...STAGES.flatMap(s=>{const m=r.roles[s],v=[m.known?m.minutes:"",m.count];if(s==="Tie-break")v.push(m.missing);return v}),r.pt.some(t=>t.active!==null)?r.total:"",r.completed,(state.role==="all"||state.role==="Annotation")?r.audio:"",r.first,r.qaN,r.open.length,r.alerts,"DEMO 2026-12-29",state.range+" days",state.scope,state.difficulty,tieStats(r.pt).timed.length,tieStats(r.pt).timed.length?sum(tieStats(r.pt).timed,t=>t.active):"",tieStats(r.pt).open||"",policy,r.contributor.allTime??"",r.contributor.completedAudio,r.contributor.completedClips,r.contributor.inWindowOpen,state.role==="all"?"":r.contributor.selectedPace===null?"":Math.round(r.contributor.selectedPace)]),...subtotal].map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"\x27"+m).replaceAll('"','""')+'"').join(",")).join("\n");const blob=new Blob(["\ufeff"+content],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Surface-team-performance-DEMO.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast("Exported "+rows.length+" people plus scoped unassigned tasks.")}
+ let content=[head,...rows.map(r=>[project,r.p.name,teams[r.p.team],state.role,...STAGES.flatMap(s=>{const m=r.roles[s],v=[m.known?m.minutes:"",m.count];if(s==="Tie-break")v.push(m.missing);return v}),r.pt.some(t=>t.active!==null)?r.total:"",r.completed,(state.role==="all"||state.role==="Annotation")?r.audio:"",r.first,r.qaN,r.open.length,r.alerts,"DEMO 2026-12-29",state.range+" days",state.scope,state.difficulty,tieStats(r.pt).timed.length,tieStats(r.pt).timed.length?sum(tieStats(r.pt).timed,t=>t.active):"",tieStats(r.pt).open||"",policy,r.contributor.allTime??"",r.contributor.completedAudio,r.contributor.completedClips,r.contributor.inWindowOpen,state.role==="all"?"":r.contributor.selectedPace===null?"":Math.round(r.contributor.selectedPace)]),...subtotal].map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,m=>"\x27"+m).replaceAll('"','""')+'"').join(",")).join("\n");const blob=new Blob(["\ufeff"+content],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Surface-"+project.replaceAll(" ","-")+"-"+(state.team==="all"?"All-teams":teams[state.team].replaceAll(" ","-"))+"-team-performance-DEMO.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast("Exported "+rows.length+" people plus scoped unassigned tasks.")}
 function toast(str){clearTimeout(toastTimer);el("toast").textContent=str;el("toast").classList.add("show");toastTimer=setTimeout(()=>el("toast").classList.remove("show"),3500)}
 el("range").onchange=e=>{state.range=+e.target.value;render()};
-el("scope").onchange=e=>{state.scope=e.target.value;if(state.scope==="vendor")state.team="A";else state.team="all";state.search="";closeDrawer();render()};
+function setPersona(key){
+ if(!Object.hasOwn(DEMO_ACCESS,key)||key===state.scope)return;
+ if(el("drawer").classList.contains("show"))closeDrawer();
+ lastFocus=null;el("drawer-body").innerHTML="";
+ Object.assign(state,{scope:key,view:"health",range:14,team:key==="vendor"?"A":"all",role:"all",difficulty:"all",search:"",sort:"total",dir:-1,queue:"attention"});
+ project=key==="manager"?globalName:DEMO_ACCESS[key].projects[0];
+ selectedCountries=new Set(pilots);workflowStage="intake";workflowClipId=null;
+ personActivity={id:null,period:"all",status:"all",query:"",sort:"recent",page:0,trendRole:null,trendGrain:"month",trendMode:"recorded"};
+ paceStage="Annotation";stageTimeSort="desc";stageBudget=BUDGET_PRESETS.balanced.slice();budgetPreset="balanced";
+ performanceGranularity="monthly";monthlyChoices=[MONTHS.length-1];periodSelections={daily:null,weekly:null,yearly:null};
+ DATED_CACHE.clear();
+ const url=new URL(location.href);url.searchParams.set("view",DEMO_ACCESS[key].key);url.hash="";history.replaceState(null,"",url.href);
+ el("filters").open=false;render();window.scrollTo(0,0);el("scope").focus({preventScroll:true});
+}
+el("scope").onchange=e=>setPersona(e.target.value);
 el("team").onchange=e=>{state.team=e.target.value;state.search="";render()};
 el("role").onchange=e=>{setContributorRole(e.target.value)};
 el("difficulty").onchange=e=>{state.difficulty=e.target.value;render()};
 el("reset").onclick=()=>{paceStage="Annotation";stageTimeSort="desc";Object.assign(state,{range:14,team:state.scope==="vendor"?"A":"all",role:"all",difficulty:"all",search:"",sort:"total",dir:-1,queue:"attention"});render()};
-el("view-as").onclick=()=>{state.scope=state.scope==="manager"?"vendor":"manager";state.team=state.scope==="vendor"?"A":"all";state.search="";render();toast(state.scope==="vendor"?"Vendor lead simulation: Team A only.":"Manager simulation: all teams.")}
 el("definitions").onclick=e=>openDefinitions(e.currentTarget);
 el("close").onclick=closeDrawer;el("backdrop").onclick=closeDrawer;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&el("drawer").classList.contains("show"))closeDrawer();if(e.key==="Tab"&&el("drawer").classList.contains("show")){let focusables=[...el("drawer").querySelectorAll("button,a,input,select,[tabindex]:not([tabindex='-1'])")].filter(x=>!x.disabled),first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-document.addEventListener("change",e=>{if(e.target.id==="workflow-clip"){workflowClipId=e.target.value;el("workflow-inspector").outerHTML=workflowSamplePanel(filtered().clips);el("workflow-clip")?.focus()}});
+document.addEventListener("change",e=>{if(e.target.id==="workflow-clip"){workflowClipId=clipScope(CLIP[e.target.value])?e.target.value:null;el("workflow-inspector").outerHTML=workflowSamplePanel(filtered().clips);el("workflow-clip")?.focus()}});
 document.addEventListener("click",e=>{
  const jump=e.target.closest("[data-person-history-jump],[data-person-trend-jump]");if(jump){const target=el(jump.hasAttribute("data-person-history-jump")?"history-title":"individual-trend-title");target?.scrollIntoView({block:"start"});target?.focus({preventScroll:true});return}
  const ap=e.target.closest("[data-activity-page]");if(ap){personActivity.page+=Number(ap.dataset.activityPage);refreshPersonActivity();el("activity-results")?.querySelector("[data-activity-page]:not(:disabled)")?.focus();return}
@@ -1262,7 +1318,7 @@ document.addEventListener("click",e=>{
  const mock=e.target.closest("[data-mock]");if(mock){toast(mock.dataset.mock+" belongs to the existing Surface interface. This concept extends Overview only.");return}
 });
 render();
-if(location.hash==="#pilot-comparison")requestAnimationFrame(()=>jumpToPilotComparison());else if(location.hash==="#pilot-workflow")requestAnimationFrame(()=>openWorkflow());
+if(state.scope==="manager"){if(location.hash==="#pilot-comparison")requestAnimationFrame(()=>jumpToPilotComparison());else if(location.hash==="#pilot-workflow")requestAnimationFrame(()=>openWorkflow());}
 </script>
 </body>
 </html>
